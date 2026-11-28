@@ -9765,6 +9765,195 @@
     },
     "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAkAA4BaJZQAOAADcGmBBVqLYADid8H8PRRFb2WuIxizUq3GFPL/i95mdml+Hvwe0/luD1o4sWurPCLBlJBTR1bga0+NbwAAAA=="
   },
+  "wp-content/uploads/news/12.jpg": {
+    "width": 3136,
+    "height": 2000,
+    "alpha": false,
+    "hash": "c11be189",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAoAA4BaJQBOj+ABReeMAAD+YSzsR4rIPMDnJ6AhaNcC9+y/I/d0nzB6NUb7LKv2Z1YM7Wrjn/MpeIsNXluqgbX73i6RszrmzwpAAAA="
+  },
+  "wp-content/uploads/news/9.jpg": {
+    "width": 3136,
+    "height": 2000,
+    "alpha": false,
+    "hash": "be2e3516",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQAAoAA4BaJYgCdAEYBf2QbAPw84AA/uHk61DkrL4csebbwSOm4HohoyULfSYVlG158K0seva16fw1gTeGnYzBv/RnqFM+ImE9uLePyeQi2AAA"
+  },
+  "wp-content/uploads/news/aurea.jpg": {
+    "width": 2400,
+    "height": 3000,
+    "alpha": false,
+    "hash": "921428c2",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBdgBA1//Pz6XPAIfDyQ0wAA/njCkHA3Aqd9Out9ecMzTRhe/HNS469CbNsTUsw6y+HawaCR8VKAvtcb34Sgmoqx/GVjpdMMLT9umB8ZK10GOX/EMmKfNHPECZK92rxjVZ0ecz/YYAAA"
+  },
+  "wp-content/uploads/news/openart-image_1783062879881_874764f6_1783062880328_0d6aef10-1-.jpg": {
+    "width": 2528,
+    "height": 1696,
+    "alpha": false,
+    "hash": "3a9aa868",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJQBOgMXcyUocWHgAAP704BabQlE/kWNi0C/dLQT92+fbt6c0q9jY47lBq/yc6evtvHt0p/8Avu/Crxcvn0CDWj7QjTMSXaRBaAYAAAA="
+  },
+  "wp-content/uploads/news/photo-04-11-2026-1-40-04-pm.jpg": {
+    "width": 2268,
+    "height": 4032,
+    "alpha": false,
+    "hash": "0632c793",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2268
+      ],
+      "jpg": [
+        640,
+        1600,
+        2268
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JZQDCgBndUl0QBzzLQmN32AAAzjGaun619m75vcAxXBvJ4+eQxSua3p0UB+UutMVKKF3a1/sW3eTJvZOKNjbY2ft73+9vvcVRf/PzYyAOy0T27lUQiz/yvY/X1sPidbVUIVYv9pVYoE5RciZ7l8xy3BaW2L+UEel6a11bGWDfoZzbuThMaVRizpth3tAA"
+  },
+  "wp-content/uploads/news/photo-20-08-2026-9-04-16-am.jpg": {
+    "width": 4032,
+    "height": 2268,
+    "alpha": false,
+    "hash": "b5533eb8",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAQCdASoQAAkAA4BaJZwAAOqGAAD+mOqDVPmRUQu6olt2YI6B02sGEkSr7Et1YmWB3f5PiGUZkNc3PY6svX1to8x8FpkAAAA="
+  },
+  "wp-content/uploads/news/photo_04-11-2026-_1_38_31_pm-1-.jpg": {
+    "width": 5712,
+    "height": 3213,
+    "alpha": false,
+    "hash": "aa9b437e",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoQAAkAA4BaJZQCdABhH38AAPRTaKSqjdc9uuzxOSZh9TaO1+CwZ0m25m+Wb09nS3R3WXC0bY+khufWw/I93EgD9ztmOqbwp9gJgNgA"
+  },
+  "wp-content/uploads/news/photo_5424893451674785811_w.jpg": {
+    "width": 2560,
+    "height": 1636,
+    "alpha": false,
+    "hash": "2cb06e64",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAoAA4BaJYwCdADJwa6TrAAA/gEm1b9IA2rvSMIxDJpzLfPfQb4q4jlnP06aG3JaqZkMuuzGwaQTlqF2f+OsAAA="
+  },
+  "wp-content/uploads/news/untitled-design-14-.jpg": {
+    "width": 3840,
+    "height": 2160,
+    "alpha": false,
+    "hash": "2d918695",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAQCdASoQAAkAA4BaJYgCdACW3c8gAPa+wexF1Yo34P+pWI/MP50FJUef9Vd/szkqj69NL8tNF4iBdFm7nOUcdnno1JvlYebwdZ1k79YAAA=="
+  },
   "wp-content/uploads/projects/bd02_2104.jpg": {
     "width": 4000,
     "height": 2250,
