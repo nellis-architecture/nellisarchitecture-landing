@@ -7,7 +7,8 @@ const news = require('../build/lib/pages/news');
 const { PAGES, renderPages } = require('../build/lib/pages');
 const { loadProjects } = require('../build/lib/projects');
 const { readManifest, SLOTS } = require('../build/lib/images');
-const { escAttr } = require('../build/lib/html');
+const { escText, escAttr } = require('../build/lib/html');
+const { titleOf } = require('../build/lib/seo');
 const {
   loadPosts, sitemap, pruneNews, refreshNewsLists,
 } = require('../build-news');
@@ -114,9 +115,9 @@ test('item text is escaped and $& stays literal', () => {
 test('the /news/ page has its own title, meta, canonical and schema', () => {
   const html = render(POSTS);
   const url = `${DOMAIN}/news/`;
-  const title = content.seo.title.replace(/&/g, '&amp;');
-  assert.ok(html.includes(`<title>${title}</title>`));
-  assert.ok(html.includes(`<meta name="description" content="${content.seo.description}" />`));
+  const description = escAttr(content.seo.description);
+  assert.ok(html.includes(`<title>${escText(titleOf(content))}</title>`));
+  assert.ok(html.includes(`<meta name="description" content="${description}" />`));
   assert.ok(html.includes(`<link rel="canonical" href="${url}" />`));
   assert.ok(html.includes(`<meta property="og:url" content="${url}" />`));
   assert.ok(html.includes('<meta property="og:type" content="website" />'));
@@ -132,7 +133,7 @@ test('the /news/ page has its own title, meta, canonical and schema', () => {
     [1, 'Home', `${DOMAIN}/`], [2, 'News', undefined],
   ]);
   assert.ok(html.includes('<span aria-current="page">News</span>'));
-  assert.equal(count(html, '<h2 class="categoryTitle">News</h2>'), 1);
+  assert.equal(count(html, `<h2 class="categoryTitle">${escText(content.h1)}</h2>`), 1);
 });
 
 test('the /news/ page throws without posts', () => {

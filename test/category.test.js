@@ -8,7 +8,8 @@ const {
   loadProjects, CATEGORY_KEYS, inCategory, listImage,
 } = require('../build/lib/projects');
 const { sitemap } = require('../build-news');
-const { organization } = require('../build/lib/seo');
+const { organization, titleOf } = require('../build/lib/seo');
+const { escText, escAttr } = require('../build/lib/html');
 
 const ROOT = path.join(__dirname, '..');
 const DOMAIN = 'https://nellisarchitecture.com';
@@ -189,8 +190,8 @@ test('the hub crumb ends at Projects and its JSON-LD has Home › Projects', () 
 test('the hub head has its own SEO tags and an absolute og:image', () => {
   const url = `${DOMAIN}/projects/`;
   const html = render(hubContent, 'all');
-  const { title, description } = hubContent.seo;
-  assert.ok(html.includes(`<title>${title}</title>`));
+  const description = escAttr(hubContent.seo.description);
+  assert.ok(html.includes(`<title>${escText(titleOf(hubContent))}</title>`));
   assert.ok(html.includes(`<meta name="description" content="${description}" />`));
   assert.ok(html.includes(`<link rel="canonical" href="${url}" />`));
   assert.ok(html.includes(`<meta property="og:url" content="${url}" />`));

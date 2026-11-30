@@ -4,8 +4,10 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-  LOGO, customSchema, organization, pageUrl, sameAs, seoTokens, withOrganization, yoastPage,
+  LOGO, customSchema, organization, pageUrl, sameAs, seoTokens, titleOf, withOrganization,
+  yoastPage,
 } = require('../build/lib/seo');
+const { escText, escAttr } = require('../build/lib/html');
 const { PAGES, readContent, renderPages } = require('../build/lib/pages');
 // eslint-disable-next-line import-x/no-useless-path-segments -- Home page module
 const index = require('../build/lib/pages/index');
@@ -23,17 +25,17 @@ const INDEX_ROBOTS = "<meta name='robots' content='index, follow, max-image-prev
 
 test('an empty SEO title falls back to the page title, then to the h1', () => {
   const expected = {
-    index: 'Award-Winning Architect in Dubai',
+    index: read('index').h1,
     studio: read('studio').h1,
-    people: 'People | Nellis Architecture Studio Team &amp; Experts',
-    privacy: 'Privacy policy',
+    people: read('people').h1,
+    privacy: read('privacy').title,
   };
   Object.entries(expected).forEach(([name, title]) => {
     const content = read(name);
     content.seo = { ...content.seo, title: '', og_title: '' };
     const t = seoTokens(content, pageOf(name));
-    assert.equal(t.TITLE, title, name);
-    assert.equal(t.OG_TITLE, title.replace(/"/g, '&quot;'), name);
+    assert.equal(t.TITLE, escText(title), name);
+    assert.equal(t.OG_TITLE, escAttr(title), name);
   });
   assert.equal(seoTokens({ h1: 'H' }, { slug: 'x' }).TITLE, 'H');
 });
@@ -53,8 +55,9 @@ test('Home and Studio: the WebPage node and og tags equal the title and descript
     const { html } = pages.find((p) => p.file === file);
     const title = unHtml(html.match(/<title>([^<]+)<\/title>/)[1]);
     const description = metaOf(html, 'name', 'description');
-    assert.equal(title, read(name).seo.title, name);
-    assert.equal(metaOf(html, 'property', 'og:title'), title, name);
+    const content = read(name);
+    assert.equal(title, titleOf(content), name);
+    assert.equal(metaOf(html, 'property', 'og:title'), content.seo.og_title || title, name);
     assert.equal(metaOf(html, 'property', 'og:description'), description, name);
     const webPage = JSON.parse(ldRaw(html))['@graph'].find((n) => n['@type'] === 'WebPage');
     assert.deepEqual([webPage.name, webPage.description], [title, description], name);

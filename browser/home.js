@@ -130,23 +130,40 @@ test('home: /#<category> redirects to the category page', async () => {
   });
 });
 
-test('home: every card fills the column with a 16:9 image (LND-122)', async () => {
-  const v = await visit('/', { width: 2560, height: 1300 });
-  await check(v, 'home-card-shape', async () => {
-    const boxes = await v.page.evaluate(() => [...document
-      .querySelectorAll('.center .container .project__item')].map((item) => {
-      const img = item.querySelector('img').getBoundingClientRect();
-      return {
-        name: item.querySelector('.project__name').textContent,
-        item: Math.round(item.getBoundingClientRect().width),
-        width: Math.round(img.width),
-        ratio: img.width / img.height,
-      };
-    }));
-    assert.equal(boxes.length, PROJECTS);
-    boxes.forEach((b) => {
-      assert.ok(Math.abs(b.width - b.item) <= 1, `${b.name}: image ${b.width}px, card ${b.item}px`);
-      assert.ok(Math.abs(b.ratio - 16 / 9) < 0.02, `${b.name}: ratio ${b.ratio.toFixed(2)}`);
+const CARD_PAGES = [
+  ['/', PROJECTS],
+  ['/projects/', PROJECTS],
+  ['/projects/architecture/',
+    filterHrefs('architecture_0.html').length + filterHrefs('architecture_1.html').length],
+  ['/projects/architecture/zoya/', PROJECTS],
+];
+
+/* 1180 px is the breakpoint of the 16:9 rule. At 2560 px the column is wider than some files. */
+CARD_PAGES.forEach(([pathname, count]) => [1180, 2560].forEach((width) => {
+  test(`cards: each one fills the column with a 16:9 image (${pathname}, ${width})`, async () => {
+    const v = await visit(pathname, { width, height: 1300 });
+    await check(v, `card-shape${pathname.replaceAll('/', '-')}${width}`, async () => {
+      const boxes = await v.page.evaluate(() => [...document
+        .querySelectorAll('.center .container .project__item')].map((item) => {
+        const img = item.querySelector('img');
+        const box = img.getBoundingClientRect();
+        return {
+          name: item.querySelector('.project__name').textContent,
+          item: Math.round(item.getBoundingClientRect().width),
+          width: Math.round(box.width),
+          ratio: box.width / box.height,
+          fit: getComputedStyle(img).objectFit,
+        };
+      }));
+      assert.equal(boxes.length, count);
+      boxes.forEach((b) => {
+        assert.ok(
+          Math.abs(b.width - b.item) <= 1,
+          `${b.name}: image ${b.width}px, card ${b.item}px`,
+        );
+        assert.ok(Math.abs(b.ratio - 16 / 9) < 0.02, `${b.name}: ratio ${b.ratio.toFixed(2)}`);
+        assert.equal(b.fit, 'cover', b.name);
+      });
     });
   });
-});
+}));
