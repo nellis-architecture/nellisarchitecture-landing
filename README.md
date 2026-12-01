@@ -21,6 +21,7 @@ index.html, {studio,people,privacy,contact}/index.html             # pages (gene
 news/index.html                                                    # news index: all articles, newest first (generated)
 news/<slug>/index.html                                             # 58 articles (generated)
 news/category/<slug>/index.html                                    # 5 news category pages (generated)
+people/<slug>/index.html                                             # author pages (generated, only for authors of a post)
 <slug>/index.html                                                  # landing pages (generated from content/landing/*.md)
 projects/index.html                                                # projects hub: all projects + category links (generated)
 projects/<category>/index.html                                     # 4 category pages (generated)
