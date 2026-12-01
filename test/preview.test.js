@@ -228,6 +228,51 @@ test('patchCms: the image widget and the body preview show an unpublished upload
   assert.deepEqual([image.schema, markdown.schema], [{ s: 1 }, { s: 2 }]);
 });
 
+/* LND-126: after Save, Decap gives a draft file as displayURL "blob:..." without a url, and
+   a published file with a displayURL object. */
+test('a saved draft upload shows in the control, the preview and the page template', () => {
+  const draft = '/wp-content/uploads/pages/draft-new.jpg';
+  const data = content('studio');
+  data.intro.photo.src = draft;
+  const media = [{ path: draft.slice(1), displayURL: 'blob:x/2' }];
+  const entry = { get: (key) => ({ toJS: () => (key === 'mediaFiles' ? media : data) }) };
+  const getAsset = (p) => p;
+  const cms = fakeCms();
+  run({ CMS: cms, h: (type, props) => ({ type, props }) });
+  const { image, markdown } = cms.widgets;
+  [
+    image.control({ getEntry: () => entry, getAsset }),
+    image.preview({ entry, getAsset }),
+    markdown.preview({ entry, getAsset }),
+  ].forEach((out) => assert.equal(out.props.getAsset(draft), 'blob:x/2', out.type));
+  const { srcDoc } = cms.templates.studio({ entry, getAsset }).props;
+  assert.ok(srcDoc.includes('src="blob:x/2"'));
+});
+
+test('the control reads a published upload of the entry from the backend', () => {
+  const p = '/wp-content/uploads/news/new.jpg';
+  const media = [{ path: p.slice(1), displayURL: { id: 'sha', path: p.slice(1) } }];
+  const entry = { get: (key) => (key === 'mediaFiles' ? { toJS: () => media } : undefined) };
+  const calls = [];
+  const getAsset = (...args) => {
+    calls.push(args);
+    return 'asset';
+  };
+  const cms = fakeCms();
+  run({ CMS: cms, h: (type, props) => ({ type, props }) });
+  const { image, markdown } = cms.widgets;
+  const control = image.control({ getEntry: () => entry, getAsset });
+  const previews = [image, markdown].map((w) => w.preview({ entry, getAsset }));
+  [control, ...previews].forEach((out) => {
+    assert.equal(out.props.getAsset(p, 'f'), 'asset', out.type);
+  });
+  assert.deepEqual(calls, [[p.slice(1), 'f'], [p, 'f'], [p, 'f']]);
+  calls.length = 0;
+  const other = '/wp-content/uploads/news/other.jpg';
+  control.props.getAsset(other, 'f');
+  assert.deepEqual(calls, [[other, 'f']]);
+});
+
 test('patchCms: "---" is a block that keeps its blank line', () => {
   const cms = fakeCms();
   run({ CMS: cms, h: () => null });

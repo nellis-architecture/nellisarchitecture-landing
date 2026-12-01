@@ -60,6 +60,28 @@ test('heroPath keeps local images and drops video, missing and foreign heroes', 
   assert.equal(news.heroPath({ hero: 'https://example.com/x.jpg' }), null);
 });
 
+test('heroPath takes a CMS upload with and without a leading slash, and no foreign path', () => {
+  const rel = '/wp-content/uploads/news/a b-é.png';
+  [rel, rel.slice(1), DOMAIN + rel].forEach((hero) => {
+    assert.equal(news.heroPath({ hero }), rel, hero);
+  });
+  [
+    '/wp-content/uploads/news/v.mp4', 'wp-content/uploads/news/v.mp4', 'x.jpg',
+    '//example.com/x.jpg', `${DOMAIN}//example.com/x.jpg`, '/\\example.com/x.jpg',
+    `${DOMAIN}.example.com/x.jpg`, `https://example.com/${DOMAIN}/x.jpg`,
+    'http://example.com/wp-content/uploads/x.jpg', '/../x.jpg', '/wp-content/../../x.jpg',
+    'wp-content/uploads/../../x.jpg', `${DOMAIN}/../x.jpg`, '/a/..\\x.jpg',
+  ].forEach((hero) => assert.equal(news.heroPath({ hero }), null, hero));
+});
+
+test('a card shows an uploaded hero, with and without a leading slash', () => {
+  const rel = '/wp-content/uploads/news/no-such-file.jpg';
+  [rel, rel.slice(1)].forEach((hero) => {
+    const html = render([post({ hero })]);
+    assert.ok(html.includes(`<img src="${rel}"`), hero);
+  });
+});
+
 test('each item shows the hero, else minis.png, with the hero alt or the title', () => {
   const html = render([
     post({ slug: 'a', hero: `${UP}/a.jpg`, hero_alt: 'Alt "q"' }),

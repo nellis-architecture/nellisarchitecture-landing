@@ -168,7 +168,7 @@ function articleSchema(p, imageUrl) {
 function ogImage(p) {
   const rel = heroPath(p);
   const size = rel && imageSize(path.join(ROOT, rel));
-  return size ? { url: p.hero, ...size } : FALLBACK_IMG;
+  return size ? { url: DOMAIN + rel, ...size } : FALLBACK_IMG;
 }
 
 function readingTime(html) {

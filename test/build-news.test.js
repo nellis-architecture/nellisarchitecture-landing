@@ -283,6 +283,18 @@ test('renderPost falls back to minis.png without a hero or with an unreadable on
   });
 });
 
+test('an uploaded hero gives an absolute og:image and schema image', () => {
+  const hero = `${UP}/2025/12/25-questions.jpg`;
+  const rel = hero.slice(SITE.length);
+  [rel, rel.slice(1)].forEach((h) => {
+    const html = renderPost(TEMPLATE, post({ hero: h }), '');
+    assert.deepEqual(meta(html, 'og:image'), [hero], h);
+    assert.deepEqual(meta(html, 'og:image:width'), ['1187'], h);
+    const ld = html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/)[1];
+    assert.equal(JSON.parse(ld)['@graph'][0].image, hero, h);
+  });
+});
+
 test('every real post renders exactly one og:image that exists on disk', () => {
   loadPosts(path.join(ROOT, 'content', 'news')).forEach((p) => {
     const html = renderPost(TEMPLATE, p, '');

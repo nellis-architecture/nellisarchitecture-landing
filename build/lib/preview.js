@@ -173,34 +173,46 @@ function forPreview(html, manifest, getAsset) {
   });
 }
 
-/* The blob: URL of an upload of the entry that is not published yet, else null.
+/* The media files of the entry with the public path p. */
+function entryFiles(entry, p) {
+  const files = entry && entry.get('mediaFiles');
+  const list = files && files.toJS ? files.toJS() : [];
+  return (Array.isArray(list) ? list : [])
+    .filter((f) => f.path && `/${f.path.replace(/^\//, '')}` === p);
+}
+
+/* The blob: URL of an upload of the entry that is not published yet, else null: url before
+   the save, displayURL of a saved draft (an object on a published file, LND-126).
    Decap 3.10+ takes a root-relative value such as /wp-content/uploads/news/x.jpg for a
    published URL (decap-cms #7639), so it does not find the upload in memory. */
 function draftUrl(entry, p) {
-  const files = entry && entry.get('mediaFiles');
-  const list = files && files.toJS ? files.toJS() : [];
-  const file = (Array.isArray(list) ? list : [])
-    .find((f) => f.url && f.path && `/${f.path.replace(/^\//, '')}` === p);
-  return file ? file.url : null;
+  return entryFiles(entry, p)
+    .map((f) => f.url || (typeof f.displayURL === 'string' && f.displayURL))
+    .find(Boolean) || null;
 }
 
 /* Workarounds for Decap bugs (LND-035):
    - the image widget (its thumbnail and preview) and the body preview show an unpublished
-     upload: draftUrl first, then Decap's getAsset;
+     upload: draftUrl first, then Decap's getAsset. The control asks for a file of the entry
+     without the leading slash: Decap then reads it from the backend, before the deploy
+     (LND-126). Not the preview pane: it showed a placeholder;
    - "---" is a block component. Most posts start with "---": Decap's Slate serializer reads
      a leading bare thematic break as inline content and empties the body on any Rich Text
      edit. toBlock keeps the blank line before it: a body that starts with "---" does not
      save (gray-matter reads it as front matter). */
 function patchCms(cms, h) {
-  const withDrafts = (widget, entryOf) => (props) => h(widget, {
+  const withDrafts = (widget, entryOf, control) => (props) => h(widget, {
     ...props,
-    getAsset: (p, field) => draftUrl(entryOf(props), p) || props.getAsset(p, field),
+    getAsset: (p, field) => draftUrl(entryOf(props), p) || props.getAsset(
+      control && entryFiles(entryOf(props), p).length ? p.slice(1) : p,
+      field,
+    ),
   });
   const wrap = (name, entryOfControl) => {
     const w = cms.getWidget(name);
     cms.registerWidget({
       name,
-      controlComponent: entryOfControl ? withDrafts(w.control, entryOfControl) : w.control,
+      controlComponent: entryOfControl ? withDrafts(w.control, entryOfControl, true) : w.control,
       previewComponent: withDrafts(w.preview, (props) => props.entry),
       schema: w.schema,
       allowMapValue: w.allowMapValue,
@@ -260,6 +272,7 @@ ${pathShim}
 ${virtualFs}
 ${loader}
 ${renderPage}
+${entryFiles}
 ${draftUrl}
 ${forPreview}
 ${register}

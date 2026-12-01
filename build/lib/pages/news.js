@@ -43,11 +43,12 @@ const NEWS_CATEGORIES = {
 };
 const categoryHref = (slug) => `/news/category/${slug}/`;
 
-/* Root-relative path of a local image hero (CMS heroes are absolute URLs); else null. */
+/* Root-relative path of a local image hero; else null. Old heroes are absolute URLs, a CMS
+   upload is /wp-content/... or wp-content/... */
 function heroPath(p) {
-  const hero = p.hero || '';
-  if (!hero.startsWith(`${DOMAIN}/`) || !/\.(jpe?g|png|webp|gif)$/i.test(hero)) return null;
-  return hero.slice(DOMAIN.length);
+  const rel = (p.hero || '').replace(`${DOMAIN}/`, '/').replace(/^wp-content\//, '/$&');
+  const local = /^\/[^/\\][^\\]*\.(jpe?g|png|webp|gif)$/i.test(rel);
+  return local && !rel.split('/').includes('..') ? rel : null;
 }
 
 /* Plain text, max 160 characters, cut at a word boundary. Not escaped. */
