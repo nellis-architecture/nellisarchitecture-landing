@@ -254,7 +254,12 @@ function patchCms(cms, h, { mdToHtml, tableCells, TABLE }) {
         + 'Google Sheets. The first row is the header. No line breaks inside a cell.',
     }],
     pattern: TABLE,
-    fromBlock: ([block]) => ({ rows: block.split('\n').filter((l, i) => i !== 1).join('\n') }),
+    /* toBlock drops a delimiter line 2: keep one when the first data row looks like it. */
+    fromBlock: ([block]) => {
+      const lines = block.split('\n');
+      lines.splice(1, 1, ...(delimiter(lines[2] || '') ? ['---'] : []));
+      return { rows: lines.join('\n') };
+    },
     toBlock,
     toPreview: (data) => mdToHtml(toBlock(data)),
   });

@@ -312,6 +312,8 @@ test('patchCms: "Table" writes the rows as a table block', () => {
     ['a | b\n--- | :---:\n1 | 2', '| a | b |\n| --- | --- |\n| 1 | 2 |'],
     ['a\tb\n---\t---', '| a | b |\n| --- | --- |\n| --- | --- |'],
     ['a\tb\n\t---', '| a | b |\n| --- | --- |\n|  | --- |'],
+    ['a | b\nx | ---', '| a | b |\n| --- | --- |\n| x | --- |'],
+    ['a | b\n1 | 2\n--- | ---', '| a | b |\n| --- | --- |\n| 1 | 2 |\n| --- | --- |'],
     ['a\n-\nb', '| a |\n| --- |\n| - |\n| b |'],
     ['', ''], [' \n\n', ''], [undefined, ''], [null, ''],
   ].forEach(([rows, block]) => assert.equal(toBlock({ rows }), block, JSON.stringify(rows)));
@@ -325,12 +327,13 @@ test('patchCms: a Rich Text save does not change a table', () => {
     '| a | b |\n| --- | --- |\n| x\ty | 2 |', '|  | b |\n| --- | --- |\n| 1 |  |',
     '| a |\n| --- |\n| b\\| |', '| a |\n| --- |\n| b\\ |',
     '| a | b |\n| --- | --- |\n| - | - |\n| 1 | 2 |',
+    '| a | b |\n| --- | --- |\n| --- | --- |\n| 1 | 2 |', '| a |\n| --- |\n| --- |\n| 1 |',
     '| a | b |\n| --- | --- |\n| 1 |\n| 1 | 2 | 3 |',
     '| **a** |\n| --- |\n| [x](/studio/) \\| <b> |',
   ].forEach((block) => {
     assert.equal(toBlock(fromBlock(block.match(pattern))), block);
   });
-  assert.equal(fromBlock('|a|b|\n|:-|-:|\n|1|2|'.match(pattern)).rows, '|a|b|\n|1|2|');
+  assert.equal(fromBlock('|a|b|\n|:---|---:|\n|1|2|'.match(pattern)).rows, '|a|b|\n|1|2|');
 });
 
 test('patchCms: the preview of "Table" shows header cells', () => {

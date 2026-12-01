@@ -165,6 +165,7 @@ test('mdToHtml: a table keeps the column count of its header', () => {
   assert.equal(mdToHtml('| a | b |\n|---|---|'), table(['a', 'b']));
   assert.equal(mdToHtml('|  | b |\n|---|---|\n|  | 2 |'), table(['', 'b'], ['', '2']));
   assert.equal(mdToHtml('| a |\n|---|\n| b\\|'), table(['a'], ['b|']));
+  assert.equal(mdToHtml('| a |  \n| --- |  \n| 1 |  \n| 2 |'), table(['a'], ['1'], ['2']));
 });
 
 test('mdToHtml: a table ends at the blank line', () => {
@@ -186,7 +187,8 @@ test('mdToHtml: a table cell is safe text', () => {
 
 test('mdToHtml: "|" without a delimiter row is not a table', () => {
   [
-    '- a | b\n- c | d', 'text a | b', '| a |', '| a |\n| b |', '| a |\n| - item one |\n| x |',
+    '- a | b\n- c | d', 'text a | b', '| a |', '| a |\n| b |', '| a |\n|  |',
+    '| a |\n| - item one |\n| x |',
     '| a |\n|---|\ntext', 'text\n| a |\n|---|', '| a |\n| -5 | -6 |', '| a |\n| -5 | -6 |\n| x |',
   ].forEach((md) => {
     const html = mdToHtml(md);
@@ -603,6 +605,8 @@ test('inlineMd and mdToHtml: an upload image becomes a lazy picture with local v
   assert.ok(!html.includes(SITE));
   assert.equal(mdToHtml(`![a](${BODY})`, MANIFEST), html.replace('A &quot;b&quot;', 'a'));
   assert.match(mdToHtml(`text ![a](${BODY})`, MANIFEST), /^<p>text <picture /);
+  assert.ok(mdToHtml(`| a |\n|---|\n| ![a](${BODY}) |`, MANIFEST)
+    .includes(`<td>${html.replace('A &quot;b&quot;', 'a')}</td>`));
 });
 
 test('inlineMd: an upload without a manifest entry is the img of the original in a picture', () => {
