@@ -11,7 +11,7 @@ const config = fs.readFileSync(path.join(ROOT, 'admin', 'config.yml'), 'utf8');
 
 /* Source (without extension) → preview_path of each folder collection and each file. */
 const paths = Object.fromEntries(config.split(/^(?= {2}- | {6}- )/m).flatMap((block) => {
-  const source = block.match(/^(?: {4}folder| {8}file): "([^"]+?)(?:\.\w+)?"$/m);
+  const source = block.match(/^(?: {4}folder| {8}file): "(content\/[^"]+?)(?:\.\w+)?"$/m);
   const preview = block.match(/^(?: {4}| {8})preview_path: "([^"]+)"$/m);
   return source ? [[source[1], preview ? preview[1] : undefined]] : [];
 }));
