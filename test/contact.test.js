@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const contact = require('../build/lib/pages/contact');
-const { sameAs } = require('../build/lib/seo');
+const { sameAs, titleOf } = require('../build/lib/seo');
+const { escText, escAttr } = require('../build/lib/html');
 const { PAGES, renderPages } = require('../build/lib/pages');
 const { loadProjects } = require('../build/lib/projects');
 const { sitemap } = require('../build-news');
@@ -24,8 +25,9 @@ const ldJson = (html) => JSON.parse(
 
 test('the /contact/ page has its own title, description, canonical and Open Graph tags', () => {
   const html = render();
-  assert.ok(html.includes(`<title>${content.seo.title}</title>`));
-  assert.ok(html.includes(`<meta name="description" content="${content.seo.description}" />`));
+  assert.ok(html.includes(`<title>${escText(titleOf(content))}</title>`));
+  const description = escAttr(content.seo.description);
+  assert.ok(html.includes(`<meta name="description" content="${description}" />`));
   assert.ok(html.includes(`<link rel="canonical" href="${URL}" />`));
   assert.ok(html.includes(`<meta property="og:url" content="${URL}" />`));
   assert.ok(html.includes('<meta property="og:type" content="website" />'));
@@ -44,7 +46,7 @@ test('the page form posts natively to the Worker; only the modal form keeps the 
 test('the page shows the address, a Google Maps link and the email, and loads no map frame', () => {
   const html = render();
   const query = encodeURIComponent(content.address);
-  assert.ok(html.includes(`<address class="contactAddress">${content.address}</address>`));
+  assert.ok(html.includes(`<address class="contactAddress">${escText(content.address)}</address>`));
   const maps = 'https://www.google.com/maps/search/?api=1&amp;query=';
   assert.ok(html.includes(`href="${maps}${query}" target="_blank" rel="noopener"`));
   assert.ok(html.includes(`href="mailto:${site.forms.contact.email}"`));
@@ -96,7 +98,7 @@ test('the contact address matches the footer office address', () => {
   const file = path.join(ROOT, 'build', 'lib', 'partials', 'footer.html');
   const footer = fs.readFileSync(file, 'utf8');
   const text = footer.match(/<span class="discription"\s*>([^<]+)<\/span/)[1].trim();
-  assert.equal(content.address, text);
+  assert.equal(escText(content.address), text);
 });
 
 test('the sitemap lists /contact/ once', () => {

@@ -57,6 +57,13 @@ function pickBrowser(env = process.env, isThere = exists) {
 /* A child that a signal killed closes with code null. That is a failure. */
 const exitCode = (code) => code ?? 1;
 
+/* A child that a signal killed keeps exitCode null and sets signalCode; its exit event
+   does not come again. */
+const gone = (proc) => (proc.exitCode === null && proc.signalCode === null
+  ? new Promise((resolve) => {
+    proc.on('exit', resolve);
+  }) : Promise.resolve());
+
 function ping() {
   return new Promise((resolve) => {
     const req = http.get(BASE, (res) => {
@@ -114,10 +121,6 @@ async function main() {
   const server = spawn(process.execPath, [SERVE, '-l', '8000'], { cwd: ROOT, stdio: 'ignore' });
   let browserServer = null;
   let tests = null;
-  const gone = (proc) => (proc.exitCode === null
-    ? new Promise((resolve) => {
-      proc.on('exit', resolve);
-    }) : Promise.resolve());
   /* Signals cannot wait: kill the browser hard, then let the loop drain. */
   const abort = (code) => {
     if (tests) tests.kill('SIGTERM');
@@ -151,7 +154,7 @@ async function main() {
 }
 
 module.exports = {
-  CHROMIUM, WEBKIT, USAGE, pickBrowser, exitCode,
+  CHROMIUM, WEBKIT, USAGE, pickBrowser, exitCode, gone,
 };
 
 if (require.main === module) {

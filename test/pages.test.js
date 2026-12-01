@@ -14,6 +14,7 @@ const {
 } = require('../build/lib/pages');
 const { loadProjects } = require('../build/lib/projects');
 const { markdownPage } = require('../build/lib/markdown');
+const { escText, escAttr } = require('../build/lib/html');
 const { loadPosts } = require('../build-news');
 
 const ROOT = path.join(__dirname, '..');
@@ -69,7 +70,7 @@ test('the 4 Studio service pages: breadcrumb, own SEO, a link to their projects'
       const content = readContent(ROOT, `studio-${slug}`);
       const canonical = `https://nellisarchitecture.com/studio/${slug}/`;
       assert.ok(html.includes('<a href="/studio/">Studio</a>'), slug);
-      assert.ok(html.includes(`<h1>${content.title}</h1>`), slug);
+      assert.ok(html.includes(`<h1>${escText(content.title)}</h1>`), slug);
       assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`), slug);
       assert.ok(html.includes(`<a href="/projects/${cat}/">`), slug);
       assert.ok(content.seo.title.length <= 60, slug);
@@ -453,12 +454,19 @@ function assertNoResult(html, name) {
 }
 
 test('a .md page: the first "# " line is the title, flat front matter becomes seo', () => {
-  const page = readContent(ROOT, 'privacy');
-  assert.equal(page.title, 'Privacy policy');
-  assert.equal(page.h1, 'Privacy Policy');
-  assert.ok(page.body.startsWith('We respect your privacy'));
-  assert.equal(page.seo.title, 'Privacy Policy | Data Protection & User Privacy');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'page-'));
+  fs.mkdirSync(path.join(dir, 'content', 'pages'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'content', 'pages', 'x.md'), '---\nh1: "Privacy & <Policy>"\n'
+    + 'seo_title: \'Privacy "Policy" | Data & <User>\'\nnoindex: false\n---\n\n'
+    + '# Privacy "policy" & <b>\n\nWe respect your privacy\n');
+  const page = readContent(dir, 'x');
+  assert.equal(page.title, 'Privacy "policy" & <b>');
+  assert.equal(page.h1, 'Privacy & <Policy>');
+  assert.equal(page.body, 'We respect your privacy');
+  assert.equal(page.seo.title, 'Privacy "Policy" | Data & <User>');
   assert.equal(page.seo.noindex, false);
+  fs.rmSync(dir, { recursive: true });
+  assert.equal(readContent(ROOT, 'privacy').seo.noindex, false);
   const cms = markdownPage({ h1: 'H', noindex: true, seo_title: 'S' }, '# T\n\nText\n\n## A');
   assert.deepEqual(cms, {
     h1: 'H',
@@ -512,8 +520,8 @@ test('the privacy page: meta, og and JSON-LD description are the one English val
   const { html } = renderPages(ROOT).find((p) => p.file === 'privacy/index.html');
   const { description } = readContent(ROOT, 'privacy').seo;
   assert.match(description, /^Read the Nellis Architecture privacy policy/);
-  assert.ok(html.includes(`<meta name="description" content="${description}" />`));
-  assert.ok(html.includes(`<meta property="og:description" content="${description}" />`));
+  assert.ok(html.includes(`<meta name="description" content="${escAttr(description)}" />`));
+  assert.ok(html.includes(`<meta property="og:description" content="${escAttr(description)}" />`));
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/)[1]);
   assert.equal(ld['@graph'].find((n) => n['@type'] === 'WebPage').description, description);
   assert.ok(!html.includes('Lees het'));
@@ -521,7 +529,9 @@ test('the privacy page: meta, og and JSON-LD description are the one English val
 
 test('the privacy page heading and breadcrumb say Privacy Policy', () => {
   const { html } = renderPages(ROOT).find((p) => p.file === 'privacy/index.html');
-  assert.ok(html.includes('<h1 class="visually-hidden">Privacy Policy</h1>'));
+  const { h1 } = readContent(ROOT, 'privacy');
+  assert.notEqual(h1.trim(), '');
+  assert.ok(html.includes(`<h1 class="visually-hidden">${escText(h1)}</h1>`));
   const ld = html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/)[1];
   const crumbs = JSON.parse(ld)['@graph'].find((n) => n['@type'] === 'BreadcrumbList');
   assert.deepEqual(crumbs.itemListElement.map((i) => i.name), ['Home', 'Privacy Policy']);

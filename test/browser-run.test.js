@@ -1,7 +1,9 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { spawn } = require('node:child_process');
+const { once } = require('node:events');
 const {
-  CHROMIUM, USAGE, pickBrowser, exitCode,
+  CHROMIUM, USAGE, pickBrowser, exitCode, gone,
 } = require('../browser/run');
 
 const there = () => true;
@@ -85,4 +87,36 @@ test('pickBrowser: HEADED=1 launches visibly, any other value stays headless', (
   assert.equal(pickBrowser({ BROWSER: 'brave', HEADED: '0' }, there).options.headless, true);
   assert.equal(pickBrowser({ BROWSER: 'brave', HEADED: 'true' }, there).options.headless, true);
   assert.equal(pickBrowser({ BROWSER: 'brave' }, there).options.headless, true);
+});
+
+/* A pending gone() leaves the event loop empty: the runner then exits 0. */
+const settles = (promise) => Promise.race([
+  promise.then(() => true),
+  new Promise((resolve) => {
+    setTimeout(resolve, 1000, false);
+  }),
+]);
+
+test('gone: answers for a child that a signal killed before, and for one that exited', async () => {
+  const killed = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)']);
+  killed.kill('SIGTERM');
+  await once(killed, 'exit');
+  assert.equal(killed.exitCode, null);
+  assert.equal(await settles(gone(killed)), true);
+  const exited = spawn(process.execPath, ['-e', '']);
+  await once(exited, 'exit');
+  assert.equal(await settles(gone(exited)), true);
+});
+
+test('gone: waits for a child that still runs', async (t) => {
+  const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)']);
+  t.after(() => child.kill('SIGTERM'));
+  let done = false;
+  const end = gone(child).then(() => {
+    done = true;
+  });
+  await once(child, 'spawn');
+  assert.equal(done, false);
+  child.kill('SIGTERM');
+  assert.equal(await settles(end), true);
 });
