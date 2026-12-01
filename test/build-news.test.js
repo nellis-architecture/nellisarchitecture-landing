@@ -390,6 +390,72 @@ test('renderPost writes the reading time and keeps the author', () => {
   assert.deepEqual(meta(html, 'author'), ['Santaclaus']);
 });
 
+const AUTHOR = { name: 'A $& "B" </script>', slug: 'ann-lee', role: 'Architect' };
+
+test('renderPost with an author: the section, the meta tags and the schema Person', () => {
+  const html = renderPost(TEMPLATE, post({ author: AUTHOR }), '');
+  assert.ok(html.includes('<div class="NewsContent">\n<p>x</p><aside class="NewsAuthor"><hr /><p>'
+    + 'Written by <a href="/people/ann-lee/">A $&amp; "B" &lt;/script&gt;</a>, Architect</p>'
+    + '</aside>\n        </div>'));
+  const name = 'A $&amp; &quot;B&quot; &lt;/script&gt;';
+  assert.deepEqual(meta(html, 'author'), [name]);
+  assert.deepEqual(meta(html, 'twitter:data1'), [name]);
+  const ld = html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/)[1];
+  assert.deepEqual(JSON.parse(ld)['@graph'][0].author, {
+    '@type': 'Person',
+    '@id': `${SITE}/people/ann-lee/#person`,
+    name: AUTHOR.name,
+    url: `${SITE}/people/ann-lee/`,
+  });
+});
+
+test('renderPost without an author: no section, the Organization, the same page for empty', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'posts-'));
+  const read = (line) => {
+    fs.writeFileSync(path.join(dir, 'p.md'), `---\ntitle: T\nslug: p\n${line}`
+      + 'category: interior-design\ndate: May 2, 2026\n---\nBody\n');
+    return loadPosts(dir)[0];
+  };
+  const none = read('');
+  const html = renderPost(TEMPLATE, none, '');
+  ['author: ""\n', 'author:\n', "author: ''\n"].forEach((line) => {
+    const empty = read(line);
+    assert.equal(renderPost(TEMPLATE, empty, ''), html, line);
+    assert.deepEqual(newsJsonEntry(empty, {}), newsJsonEntry(none, {}), line);
+  });
+  fs.rmSync(dir, { recursive: true });
+  assert.ok(html.includes('<div class="NewsContent">\n<p>Body</p>\n        </div>'));
+  assert.ok(html.includes('"author":{"@type":"Organization","name":"Nellis Architecture"}'));
+  assert.ok(!html.includes('NewsAuthor') && !html.includes('/people/p'));
+});
+
+test('renderPost keeps $& literal and escapes </script> in the schema; $& in the text', () => {
+  const title = 'T $& </script>';
+  const html = renderPost(TEMPLATE, post({ title, html: "<p>a $& $' b</p>" }), '');
+  const ld = html.match(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/)[1];
+  assert.equal(JSON.parse(ld)['@graph'][0].headline, title);
+  assert.ok(html.includes("<div class=\"NewsContent\">\n<p>a $& $' b</p>\n"));
+});
+
+test('the author section counts for no reading time, and p.html stays as it is', () => {
+  const role = 'word '.repeat(300);
+  const p = post({ html: `<p>${'w '.repeat(199)}</p>`, author: { ...AUTHOR, role } });
+  const { html } = p;
+  assert.deepEqual(meta(renderPost(TEMPLATE, p, ''), 'twitter:data2'), ['1 minute']);
+  newsJsonEntry(p, {});
+  assert.equal(p.html, html);
+});
+
+test('newsJsonEntry ends the content with the author section and adds no key', () => {
+  const { success, data } = newsJsonEntry(post({ author: AUTHOR }), {});
+  assert.equal(success, true);
+  assert.equal(data.content, '<p>x</p><aside class="NewsAuthor"><hr /><p>Written by '
+    + '<a href="/people/ann-lee/">A $&amp; "B" &lt;/script&gt;</a>, Architect</p></aside>');
+  assert.deepEqual(Object.keys(data), ['title', 'content', 'data', 'img', 'imgalt', 'picture',
+    'link', 'slug', 'category', 'category_href']);
+  assert.equal(newsJsonEntry(post(), {}).data.content, '<p>x</p>');
+});
+
 test('loadPosts reads noindex as a boolean and refuses other values', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'posts-'));
   const file = path.join(dir, 'p.md');

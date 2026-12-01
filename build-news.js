@@ -22,12 +22,13 @@
  *  10. Writes feed.xml (RSS 2.0, 10 newest posts; build/redirects.txt serves it at /feed/)
  *  11. Writes robots.txt from content/robots.json (plus the Sitemap line)
  *  12. Builds <slug>/index.html from content/landing/*.md, deletes the stale landing folders
+ *  13. Builds people/<slug>/index.html for each author of a post, deletes the stale ones
  *  First, on Workers Builds only: makes the image variants that build/images.json lacks
  *  (build/lib/images.js)
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { readSite, writePages } = require('./build/lib/pages');
+const { readContent, readSite, writePages } = require('./build/lib/pages');
 const { writePreview } = require('./build/lib/preview');
 const {
   customSchema, pageUrl, DOMAIN, INDEX, LOGO, NOINDEX,
@@ -35,6 +36,9 @@ const {
 const redirects = require('./build/lib/redirects');
 const { loadProjects, checkUploads, CATEGORY_KEYS } = require('./build/lib/projects');
 const project = require('./build/lib/pages/project');
+const {
+  authorSection, authorsOf, authorUrl, personId,
+} = require('./build/lib/pages/author');
 const { filterFiles, searchJson } = require('./build/lib/pages/grid');
 const { rss } = require('./build/lib/feed');
 const { robots } = require('./build/lib/robots');
@@ -111,7 +115,24 @@ function newsList(posts) {
           </div>`).join('\n');
 }
 
-function loadPosts(dir, manifest = {}) {
+/* The person whose slug is the `author` of the post, else null. */
+function findAuthor(slug, people, file) {
+  if (!slug) return null;
+  const found = people.filter((person) => person.slug === slug);
+  if (!found.length) {
+    console.log(`${file}: no person has the author slug "${slug}"`);
+    return null;
+  }
+  if (found.length > 1) {
+    throw new Error(`${file}: more than one person has the author slug "${slug}"`);
+  }
+  if (!SLUG.test(slug)) {
+    throw new Error(`${file}: author slug must be lowercase letters, digits and dashes: "${slug}"`);
+  }
+  return found[0];
+}
+
+function loadPosts(dir, manifest = {}, people = readContent(ROOT, 'people').people) {
   const posts = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => {
     const file = path.join(dir, f);
     const { fm, body } = parseFrontMatter(fs.readFileSync(file, 'utf8'), file);
@@ -130,6 +151,7 @@ function loadPosts(dir, manifest = {}) {
     fm.filename = f.slice(0, -3);
     fm.html = mdToHtml(body, manifest);
     fm.dateObj = parseDate(fm.date);
+    fm.author = findAuthor(fm.author, people, file);
     return fm;
   });
   return posts.sort((a, b) => (b.dateObj - a.dateObj) || (idNum(b) - idNum(a)));
@@ -146,7 +168,12 @@ function articleSchema(p, imageUrl) {
         image: imageUrl,
         datePublished: p.dateObj.toISOString(),
         mainEntityOfPage: `${DOMAIN}/news/${p.slug}/`,
-        author: { '@type': 'Organization', name: 'Nellis Architecture' },
+        author: p.author ? {
+          '@type': 'Person',
+          '@id': personId(p.author),
+          name: p.author.name,
+          url: authorUrl(p.author),
+        } : { '@type': 'Organization', name: 'Nellis Architecture' },
         publisher: { '@type': 'Organization', name: 'Nellis Architecture', logo: LOGO },
       },
       {
@@ -161,7 +188,7 @@ function articleSchema(p, imageUrl) {
           { '@type': 'ListItem', position: 3, name: p.title }],
       },
     ],
-  });
+  }).replace(/</g, '\\u003c');
 }
 
 /* og:image = the hero when it is a local JPEG/PNG; else the theme image. */
@@ -214,7 +241,8 @@ function renderPost(template, p, list, manifest = {}, site = readSite(ROOT)) {
     .replaceAll('{{OG_IMAGE_HEIGHT}}', img.height)
     .replaceAll('{{OG_IMAGE_TYPE}}', img.type)
     .replaceAll('{{READ_TIME}}', readingTime(p.html))
-    .replaceAll('{{SCHEMA}}', articleSchema(p, img.url))
+    .replaceAll('{{AUTHOR}}', () => escAttr(p.author ? p.author.name : 'Santaclaus'))
+    .replaceAll('{{SCHEMA}}', () => articleSchema(p, img.url))
     .replaceAll('{{NEWS_IMG}}', newsImg(p, manifest))
     .replaceAll('{{IMAGES_CSS}}', loadPartial('images-css'))
     .replaceAll('{{ANALYTICS}}', () => loadPartial('analytics'))
@@ -222,7 +250,7 @@ function renderPost(template, p, list, manifest = {}, site = readSite(ROOT)) {
     .replaceAll('{{DATE}}', p.date || '')
     .replaceAll('{{CATEGORY_HREF}}', categoryHref(p.category))
     .replaceAll('{{CATEGORY}}', esc(NEWS_CATEGORIES[p.category].name))
-    .replaceAll('{{CONTENT}}', `\n${p.html}\n        `)
+    .replaceAll('{{CONTENT}}', () => `\n${p.html}${authorSection(p.author)}\n        `)
     .replaceAll('{{NEWS_BTN}}', newsBtn)
     .replaceAll('{{NEWSLIST}}', list)
     .replaceAll('{{TURNSTILE_SITEKEY}}', sitekey())
@@ -241,7 +269,7 @@ function newsJsonEntry(p, manifest) {
     success: true,
     data: {
       title: p.title,
-      content: p.html,
+      content: p.html + authorSection(p.author),
       data: p.date || '',
       img: p.hero || '',
       imgalt: p.hero_alt || p.title,
@@ -318,6 +346,19 @@ function pruneProjects(root, list) {
     if (!CATEGORY_KEYS.includes(cat)) remove(cat);
     else dirs(cat).filter((d) => !keep.has(d)).forEach(remove);
   });
+}
+
+/* Only folders directly inside people/ are deleted. Run before writeRedirects: a stale folder
+   would fail a manual 301. */
+function pruneAuthors(root, authors) {
+  const peopleRoot = path.join(root, 'people');
+  const slugs = new Set(authors.map((person) => person.slug));
+  fs.readdirSync(peopleRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !slugs.has(d.name))
+    .forEach((d) => {
+      fs.rmSync(path.join(peopleRoot, d.name), { recursive: true });
+      console.log(`deleted stale people/${d.name}/`);
+    });
 }
 
 function writeProjects(root, list, manifest, site) {
@@ -398,6 +439,7 @@ function build(manifest = readManifest(ROOT)) {
   checkUploads(ROOT, projects);
   const pages = writePages(ROOT, projects, posts, manifest, landing);
   pruneLanding(ROOT, landing);
+  pruneAuthors(ROOT, authorsOf(posts));
   writeProjects(ROOT, projects, manifest, site);
   writeProjectData(ROOT, projects, manifest);
   writePreview(ROOT, manifest);
@@ -430,6 +472,7 @@ module.exports = {
   newsList,
   readingTime,
   pruneNews,
+  pruneAuthors,
   refreshNewsLists,
   pruneProjects,
   writeProjectData,

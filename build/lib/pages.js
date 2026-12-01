@@ -9,6 +9,7 @@ const category = require('./pages/category');
 const news = require('./pages/news');
 const contact = require('./pages/contact');
 const service = require('./pages/service');
+const author = require('./pages/author');
 const { CATEGORY_KEYS, loadProjects } = require('./projects');
 const { readManifest } = require('./images');
 const { parseFrontMatter, markdownPage } = require('./markdown');
@@ -137,7 +138,11 @@ function renderPages(
   landing = loadLanding(root),
 ) {
   const site = readSite(root);
-  return [...PAGES.filter((p) => posts || p.module !== news), ...landing].map((p) => {
+  return [
+    ...PAGES.filter((p) => posts || p.module !== news),
+    ...author.authorPages(posts || []),
+    ...landing,
+  ].map((p) => {
     const content = p.data || readContent(root, p.content);
     return {
       file: pageFile(p.slug),

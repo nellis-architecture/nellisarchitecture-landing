@@ -9,7 +9,8 @@ const {
   CATEGORY_KEYS, inCategory, loadProjects,
 } = require('../build/lib/projects');
 const service = require('../build/lib/pages/service');
-const { readSite } = require('../build/lib/pages');
+const author = require('../build/lib/pages/author');
+const { readContent, readSite } = require('../build/lib/pages');
 const { readManifest } = require('../build/lib/images');
 const { markdownPage } = require('../build/lib/markdown');
 const { MARK } = require('../build/lib/landing');
@@ -17,6 +18,7 @@ const { MARK } = require('../build/lib/landing');
 const ROOT = path.join(__dirname, '..');
 const LIST = loadProjects(ROOT);
 const FIXTURE = path.join(ROOT, 'landing-sweep');
+const AUTHOR_FIXTURE = path.join(ROOT, 'people', 'author-sweep');
 const FIXTURE_BODY = `Intro with **bold**, *italic* and [a link](/contact/).
 
 ## Second level
@@ -34,8 +36,8 @@ const FIXTURE_BODY = `Intro with **bold**, *italic* and [a link](/contact/).
 
 ![Sweep](/wp-content/uploads/2024/01/Untitled-design-1.jpg)`;
 
-/* No landing page is in the repo: the sweep renders one. A crashed run leaves the folder, and
-   test/assets-deny.test.js then fails. */
+/* The sweep renders a landing page and an author page: the repo can have none. A crashed run
+   leaves the folders: test/assets-deny.test.js then fails, and the build deletes both. */
 before(() => {
   const content = {
     ...markdownPage({ h1: 'Landing sweep', noindex: 'true' }, FIXTURE_BODY),
@@ -48,9 +50,15 @@ before(() => {
   });
   fs.mkdirSync(FIXTURE, { recursive: true });
   fs.writeFileSync(path.join(FIXTURE, 'index.html'), html);
+  const person = { ...readContent(ROOT, 'people').people[0], slug: 'author-sweep' };
+  fs.mkdirSync(AUTHOR_FIXTURE, { recursive: true });
+  fs.writeFileSync(path.join(AUTHOR_FIXTURE, 'index.html'), author.render(person, {
+    site: readSite(ROOT), page: { slug: 'people/author-sweep' }, manifest: readManifest(ROOT),
+  }));
 });
 
-after(() => fs.rmSync(FIXTURE, { recursive: true, force: true }));
+after(() => [FIXTURE, AUTHOR_FIXTURE]
+  .forEach((dir) => fs.rmSync(dir, { recursive: true, force: true })));
 
 const MENU = {
   Projects: '/projects/',
@@ -64,7 +72,7 @@ const SWEEP = ['/', '/projects/', ...CATEGORY_KEYS.map((cat) => `/projects/${cat
   '/projects/architecture/zoya/', '/news/', '/news/category/interior-design/',
   '/news/ai-in-home-design-useful-or-hype/',
   '/contact/', '/studio/', '/studio/architecture-design/', '/studio/landscape-architecture/',
-  '/people/', '/privacy/', '/landing-sweep/'];
+  '/people/', '/people/author-sweep/', '/privacy/', '/landing-sweep/'];
 
 const VIEWPORTS = [['desktop', DESKTOP], ['mobile', MOBILE]];
 

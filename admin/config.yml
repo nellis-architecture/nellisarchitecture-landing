@@ -54,6 +54,17 @@ collections:
           - { label: "Landscape & Outdoor Living", value: "landscape-outdoor-living" }
           - { label: "Dubai Lifestyle & Trends", value: "dubai-lifestyle-trends" }
           - { label: "Studio News & Culture", value: "studio-news-culture" }
+      - label: "Author"
+        name: "author"
+        widget: "relation"
+        required: false
+        collection: "pages"
+        file: "people"
+        value_field: "people.*.slug"
+        display_fields: ["people.*.name"]
+        search_fields: ["people.*.name"]
+        options_length: 100
+        hint: "Optional. The list shows published people only. Reload the page after you publish a new person."
       - { label: "SEO title", name: "seo_title", widget: "string", required: false, hint: "Browser tab / Google result title. Leave empty to use the article title." }
       - { label: "Social title (og:title)", name: "og_title", widget: "string", required: false, hint: "Title for shared links. Leave empty to use the SEO title." }
       - { label: "Custom JSON-LD", name: "schema", widget: "text", required: false, hint: "Optional. Extra JSON-LD, added after the generated schema. Must be a JSON object or array. Write the JSON on more than one line." }
@@ -233,6 +244,7 @@ collections:
             hint: "The page shows the people in this order. Drag an item to move it."
             fields:
               - { label: "Name", name: "name", widget: "string" }
+              - { label: "URL slug", name: "slug", widget: "string", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, digits and single dashes only"], hint: "The page URL: /people/<slug>/ (the page of a news author). Do not change it after use: the posts of this person lose their author." }
               - { label: "Role", name: "role", widget: "string" }
               - { label: "Photo", name: "photo", widget: "object", fields: *page_image }
               - { label: "Bio", name: "bio", widget: "text", hint: "Plain text, no HTML. The page joins the lines into one paragraph." }

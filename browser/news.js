@@ -82,6 +82,37 @@ VIEWPORTS.forEach(([label, viewport]) => {
       );
     });
   });
+
+  test(`news: the author section shows with its post only (${label})`, async () => {
+    const v = await visit(POST, viewport);
+    await check(v, `news-author-${label}`, async () => {
+      const ids = await v.page.evaluate(() => [...document.querySelectorAll('.NewsListItem')]
+        .filter((el) => !el.classList.contains('Active')).slice(0, 2)
+        .map((el) => el.getAttribute('data-id')));
+      const [by, plain] = ids;
+      const json = structuredClone(NEWS);
+      json[by].data.content = '<p>Text one</p><aside class="NewsAuthor"><hr /><p>Written by '
+        + '<a href="/people/ann-lee/">Ann Lee</a>, Architect</p></aside>';
+      json[plain].data.content = '<p>Text two</p>';
+      await v.page.route('**/data/news.json', (route) => route.fulfill({ json }));
+      /* static-backend.js keeps the first news.json: load it again through the route. */
+      await v.page.reload({ waitUntil: 'domcontentloaded' });
+      const open = async (id, text) => {
+        await v.page.locator(`.NewsListItem[data-id="${id}"]`).first().click();
+        await v.page.waitForFunction(
+          (t) => document.querySelector('.NewsContent').textContent.includes(t),
+          text,
+        );
+      };
+      const section = v.page.locator('.NewsContent .NewsAuthor');
+      await open(by, 'Text one');
+      assert.ok(await section.isVisible());
+      assert.equal((await section.textContent()).trim(), 'Written by Ann Lee, Architect');
+      assert.equal(await section.locator('a').getAttribute('href'), '/people/ann-lee/');
+      await open(plain, 'Text two');
+      assert.equal(await section.count(), 0);
+    });
+  });
 });
 
 test('news: a category page lists its posts; the post category link opens its page', async () => {

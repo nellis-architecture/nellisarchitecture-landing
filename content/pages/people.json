@@ -16,6 +16,7 @@
   "people": [
     {
       "name": "Anna Saunkina",
+      "slug": "anna-saunkina",
       "role": "Creative Curator",
       "photo": {
         "src": "/wp-content/uploads/2025/02/IMG_5420-1.jpg",
@@ -27,6 +28,7 @@
     },
     {
       "name": "Ashley Bothma",
+      "slug": "ashley-bothma",
       "role": "Associate Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/02/Ashley.png",
@@ -38,6 +40,7 @@
     },
     {
       "name": "Austine Lizarondo",
+      "slug": "austine-lizarondo",
       "role": "Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/12/Austine.png",
@@ -49,6 +52,7 @@
     },
     {
       "name": "Fiona Webb-Johnston",
+      "slug": "fiona-webb-johnston",
       "role": "Interior Architecture Lead",
       "photo": {
         "src": "/wp-content/uploads/2026/03/Fiona.jpg",
@@ -60,6 +64,7 @@
     },
     {
       "name": "Franklin De Guzman",
+      "slug": "franklin-de-guzman",
       "role": "Visual Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Franklin-De-Guzman-Visual-Architect.jpg",
@@ -71,6 +76,7 @@
     },
     {
       "name": "Ilia Mishchenko",
+      "slug": "ilia-mishchenko",
       "role": "Senior Interior Designer",
       "photo": {
         "src": "/wp-content/uploads/2026/05/Ilia-Senior-Interior-Designer.jpg",
@@ -82,6 +88,7 @@
     },
     {
       "name": "Ivy Corpuz",
+      "slug": "ivy-corpuz",
       "role": "Technical Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Ivy-Corpus-Architect.jpg",
@@ -93,6 +100,7 @@
     },
     {
       "name": "Kateryna Shekhovtsova",
+      "slug": "kateryna-shekhovtsova",
       "role": "Studio Narrative Curator",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Kateryna-Shekhovtsova-Executive-Assistant.jpg",
@@ -104,6 +112,7 @@
     },
     {
       "name": "Lee Nellis",
+      "slug": "lee-nellis",
       "role": "Principal Architect and Founder",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Lee-Nellis-Principal-Architect-Founder.jpg",
@@ -115,6 +124,7 @@
     },
     {
       "name": "Margarita Ataekgaeva",
+      "slug": "margarita-ataekgaeva",
       "role": "3D Visualizer",
       "photo": {
         "src": "/wp-content/uploads/2026/03/Margo.jpg",
@@ -126,6 +136,7 @@
     },
     {
       "name": "Matas Belevicius",
+      "slug": "matas-belevicius",
       "role": "Associate Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/11/Untitled-design-3.png",
@@ -137,6 +148,7 @@
     },
     {
       "name": "Mohamed Shamel",
+      "slug": "mohamed-shamel",
       "role": "Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Mohamed-Shamel-Architect.jpg",
@@ -148,6 +160,7 @@
     },
     {
       "name": "Paul Mjaes",
+      "slug": "paul-mjaes",
       "role": "Visual Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Paul-Mjaes-Architect.jpg",
@@ -159,6 +172,7 @@
     },
     {
       "name": "Pieter Delport",
+      "slug": "pieter-delport",
       "role": "Senior Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Pieter-Delport-Senior-Architect.jpg",
@@ -170,6 +184,7 @@
     },
     {
       "name": "Quinton Murdoch",
+      "slug": "quinton-murdoch",
       "role": "Associate Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Untitled-design-2.png",
@@ -181,6 +196,7 @@
     },
     {
       "name": "Ramel Borres",
+      "slug": "ramel-borres",
       "role": "Craft Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/12/Ram.png",
@@ -192,6 +208,7 @@
     },
     {
       "name": "Sasha Kiseleva",
+      "slug": "sasha-kiseleva",
       "role": "Operations and Culture",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Sasha-Kiseleva-Executive-Director.jpg",
@@ -203,6 +220,7 @@
     },
     {
       "name": "Siebert Labuschagne",
+      "slug": "siebert-labuschagne",
       "role": "Interior Design & Architectural Technician",
       "photo": {
         "src": "/wp-content/uploads/2026/03/Siebert.jpg",
@@ -214,6 +232,7 @@
     },
     {
       "name": "Shaheen Ibrahim",
+      "slug": "shaheen-ibrahim",
       "role": "Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Shaheen-Ibrahim-Architect.jpg",
@@ -225,6 +244,7 @@
     },
     {
       "name": "Valentina Ezhova",
+      "slug": "valentina-ezhova",
       "role": "Architect",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Valentina-Ezhova-Architect.jpg",
@@ -236,6 +256,7 @@
     },
     {
       "name": "Viktoriia Sikorska",
+      "slug": "viktoriia-sikorska",
       "role": "Studio Curator",
       "photo": {
         "src": "/wp-content/uploads/2025/01/Viktoriia-Sikorska-Studio-Curator.jpg",
