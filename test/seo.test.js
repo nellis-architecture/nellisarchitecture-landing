@@ -30,6 +30,7 @@ test('an empty SEO title falls back to the page title, then to the h1', () => {
     privacy: read('privacy').title,
   };
   Object.entries(expected).forEach(([name, title]) => {
+    assert.notEqual((title || '').trim(), '', name);
     const content = read(name);
     content.seo = { ...content.seo, title: '', og_title: '' };
     const t = seoTokens(content, pageOf(name));

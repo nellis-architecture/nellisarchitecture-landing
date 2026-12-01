@@ -132,6 +132,7 @@ test('the /news/ page has its own title, meta, canonical and schema', () => {
     [1, 'Home', `${DOMAIN}/`], [2, 'News', undefined],
   ]);
   assert.ok(html.includes('<span aria-current="page">News</span>'));
+  assert.notEqual((content.h1 || '').trim(), '');
   assert.equal(count(html, `<h2 class="categoryTitle">${escText(content.h1)}</h2>`), 1);
 });
 
