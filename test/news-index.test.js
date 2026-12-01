@@ -65,12 +65,15 @@ test('heroPath takes a CMS upload with and without a leading slash, and no forei
   [rel, rel.slice(1), DOMAIN + rel].forEach((hero) => {
     assert.equal(news.heroPath({ hero }), rel, hero);
   });
+  const dots = '/wp-content/uploads/news/a..b.jpg';
+  assert.equal(news.heroPath({ hero: dots }), dots);
   [
     '/wp-content/uploads/news/v.mp4', 'wp-content/uploads/news/v.mp4', 'x.jpg',
     '//example.com/x.jpg', `${DOMAIN}//example.com/x.jpg`, '/\\example.com/x.jpg',
     `${DOMAIN}.example.com/x.jpg`, `https://example.com/${DOMAIN}/x.jpg`,
     'http://example.com/wp-content/uploads/x.jpg', '/../x.jpg', '/wp-content/../../x.jpg',
     'wp-content/uploads/../../x.jpg', `${DOMAIN}/../x.jpg`, '/a/..\\x.jpg',
+    '/\t/example.com/x.jpg', '/\n/example.com/x.jpg', '/wp-content/uploads/news/x.jpg?v=1',
   ].forEach((hero) => assert.equal(news.heroPath({ hero }), null, hero));
 });
 

@@ -47,7 +47,7 @@ const categoryHref = (slug) => `/news/category/${slug}/`;
    upload is /wp-content/... or wp-content/... */
 function heroPath(p) {
   const rel = (p.hero || '').replace(`${DOMAIN}/`, '/').replace(/^wp-content\//, '/$&');
-  const local = /^\/[^/\\][^\\]*\.(jpe?g|png|webp|gif)$/i.test(rel);
+  const local = /^\/[^/\\\s][^\\]*\.(jpe?g|png|webp|gif)$/i.test(rel);
   return local && !rel.split('/').includes('..') ? rel : null;
 }
 

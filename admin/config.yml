@@ -60,10 +60,10 @@ collections:
       - { label: "Meta description", name: "description", widget: "text", required: false, hint: "150–160 characters shown under the title in Google. Also shows as the excerpt on /news/." }
       - { label: "Hide from search (noindex)", name: "noindex", widget: "boolean", default: false, required: false, hint: "On: Google does not show the article, and the sitemap does not list it. The article stays on the site and in the news list." }
       # Cloudflare allows 25 MiB per asset; Decap refuses a file with size > max_file_size.
-      - { label: "Hero image", name: "hero", widget: "image", required: false, media_library: &upload_limit { config: { max_file_size: 26214399 } }, hint: "Files must be smaller than 25 MB (26214 kB)." }
+      - { label: "Hero image", name: "hero", widget: "image", required: false, media_library: &upload_limit { config: { max_file_size: 26214399 } }, hint: "Files must be smaller than 25 MB (26214 kB). The file name must have Latin letters or digits." }
       - { label: "Hero image alt text", name: "hero_alt", widget: "string", required: false }
       - { label: "External link (optional)", name: "link", widget: "string", required: false, hint: "If set, a MORE INFO button appears under the article pointing here." }
-      - { label: "Body", name: "body", widget: "markdown", media_library: *upload_limit, hint: "To add an image, use Rich Text, then +, then Image. Files must be smaller than 25 MB (26214 kB)." }
+      - { label: "Body", name: "body", widget: "markdown", media_library: *upload_limit, hint: "To add an image, use Rich Text, then +, then Image. Files must be smaller than 25 MB (26214 kB). The file name must have Latin letters or digits." }
 
   - name: "pages"
     label: "Pages"
