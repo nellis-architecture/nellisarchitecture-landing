@@ -6,6 +6,9 @@
   <meta name="robots" content="noindex" />
   <title>Nellis Architecture — News Manager</title>
   <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+  <!-- Redirects build no page: hide their View Live link. Only that link opens the bare site_url
+       (pinned Decap: the header link has another rel, and each other entry has a preview_path). -->
+  <style>a[rel="noopener noreferrer"][target="_blank"][href="https://nellisarchitecture.com"] { display: none; }</style>
 </head>
 <body>
   <!-- Decap CMS: the news editing interface for the SEO team. Pinned: preview.js patches its

@@ -30,6 +30,7 @@ collections:
     label: "News"
     label_singular: "News article"
     folder: "content/news"
+    preview_path: "news/{{fields.slug}}/"
     create: true
     slug: "{{fields.slug}}"
     sortable_fields: ["date", "title"]
@@ -72,6 +73,7 @@ collections:
       - name: "site"
         label: "Shared (affiliations, forms)"
         file: "content/pages/site.json"
+        preview_path: "/"
         fields:
           - label: "Affiliations"
             name: "affiliations"
@@ -127,6 +129,7 @@ collections:
       - name: "index"
         label: "Home"
         file: "content/pages/index.json"
+        preview_path: "/"
         fields:
           - { label: "H1 (hidden heading)", name: "h1", widget: "string" }
           - label: "SEO"
@@ -143,6 +146,7 @@ collections:
       - name: "studio"
         label: "Studio"
         file: "content/pages/studio.json"
+        preview_path: "studio/"
         fields:
           - { label: "H1 (hidden heading)", name: "h1", widget: "string" }
           - label: "SEO"
@@ -207,6 +211,7 @@ collections:
       - name: "people"
         label: "People"
         file: "content/pages/people.json"
+        preview_path: "people/"
         fields:
           - { label: "H1 (hidden heading)", name: "h1", widget: "string" }
           - label: "SEO"
@@ -234,6 +239,7 @@ collections:
       - name: "projects"
         label: "Projects: All"
         file: "content/pages/projects.json"
+        preview_path: "projects/"
         fields: &category_fields
           - { label: "H1 (page heading)", name: "h1", widget: "string" }
           - { label: "Intro", name: "intro", widget: "text", hint: "Plain text, no HTML. Shows above the project list." }
@@ -245,22 +251,27 @@ collections:
       - name: "projects-architecture"
         label: "Projects: Architecture"
         file: "content/pages/projects-architecture.json"
+        preview_path: "projects/architecture/"
         fields: *category_fields
       - name: "projects-master-planning"
         label: "Projects: Master Planning"
         file: "content/pages/projects-master-planning.json"
+        preview_path: "projects/master-planning/"
         fields: *category_fields
       - name: "projects-interior-design"
         label: "Projects: Interior Design"
         file: "content/pages/projects-interior-design.json"
+        preview_path: "projects/interior-design/"
         fields: *category_fields
       - name: "projects-landscape"
         label: "Projects: Landscape"
         file: "content/pages/projects-landscape.json"
+        preview_path: "projects/landscape/"
         fields: *category_fields
       - name: "news"
         label: "News: index"
         file: "content/pages/news.json"
+        preview_path: "news/"
         fields:
           - { label: "H1 (page heading)", name: "h1", widget: "string" }
           - { label: "Intro", name: "intro", widget: "text", hint: "Plain text, no HTML. Shows above the news list." }
@@ -272,6 +283,7 @@ collections:
       - name: "contact"
         label: "Contact"
         file: "content/pages/contact.json"
+        preview_path: "contact/"
         fields:
           - { label: "H1 (page heading)", name: "h1", widget: "string" }
           - { label: "Intro", name: "intro", widget: "text", hint: "Plain text, no HTML. Shows above the address and the form." }
@@ -284,6 +296,7 @@ collections:
       - name: "robots"
         label: "robots.txt"
         file: "content/robots.json"
+        preview_path: "robots.txt"
         fields:
           - { label: "Rules", name: "rules", widget: "text", hint: "Crawl rules for https://nellisarchitecture.com/robots.txt. The build adds the Sitemap line; a Sitemap line typed here is dropped." }
 
@@ -296,6 +309,7 @@ collections:
       - name: "privacy"
         label: "Privacy"
         file: "content/pages/privacy.md"
+        preview_path: "privacy/"
         fields:
           - { label: "H1 (hidden heading)", name: "h1", widget: "string" }
           - { label: "SEO title", name: "seo_title", widget: "string", required: false, hint: "Browser tab and Google result title. Leave empty to use the page title. Page URL: https://nellisarchitecture.com/privacy/ (fixed)." }
@@ -308,6 +322,7 @@ collections:
       - name: "studio-architecture-design"
         label: "Studio service: Architecture"
         file: "content/pages/studio-architecture-design.md"
+        preview_path: "studio/architecture-design/"
         fields: &service_fields
           - { label: "H1 (hidden heading)", name: "h1", widget: "string" }
           - { label: "SEO title", name: "seo_title", widget: "string", required: false, hint: "Browser tab and Google result title. Leave empty to use the page title. Page URL: /studio/<service>/ (fixed)." }
@@ -320,14 +335,17 @@ collections:
       - name: "studio-interior-design"
         label: "Studio service: Interior Design"
         file: "content/pages/studio-interior-design.md"
+        preview_path: "studio/interior-design/"
         fields: *service_fields
       - name: "studio-landscape-architecture"
         label: "Studio service: Landscape"
         file: "content/pages/studio-landscape-architecture.md"
+        preview_path: "studio/landscape-architecture/"
         fields: *service_fields
       - name: "studio-master-planning"
         label: "Studio service: Master Planning"
         file: "content/pages/studio-master-planning.md"
+        preview_path: "studio/master-planning/"
         fields: *service_fields
 
   # Landing pages: content/landing/<slug>.md builds /<slug>/ (LND-031).
@@ -335,6 +353,7 @@ collections:
     label: "Landing pages"
     label_singular: "Landing page"
     folder: "content/landing"
+    preview_path: "{{fields.slug}}/"
     format: "frontmatter"
     create: true
     delete: false
@@ -359,6 +378,7 @@ collections:
     label: "Projects"
     label_singular: "Project"
     folder: "content/projects"
+    preview_path: "projects/{{fields.category}}/{{fields.slug}}/"
     format: "json"
     extension: "json"
     create: true

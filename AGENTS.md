@@ -60,6 +60,7 @@ The site replaced a WordPress site. Keep the search ranking: keep every old URL.
 - Keep every public URL of the old site. If a URL must change, add a 301 redirect in `content/redirects.json` (or in `build/redirects.txt` for a wildcard or fixed rule).
 - CMS redirects → `content/redirects.json`. Wildcard or fixed rules → `build/redirects.txt` (never status 404). Deny rules (404) → `.assetsignore` (an ignored path answers 404).
 - Keep titles, meta descriptions, canonical URLs, Open Graph tags and schema.org data correct. Absolute URLs use the production domain `https://nellisarchitecture.com`.
+- A new page, or a new collection that builds pages, needs a `preview_path` in `admin/config.yml` (the View Live link).
 - A landing slug must not hit a root file or folder, a reserved name (`api`, `cdn-cgi`, `deployment-logs`) or a rule in `build/redirects.txt`: the build fails. Each landing page starts with `<!-- landing -->`. The build deletes only marked root folders that no entry owns.
 - Never delete files in `wp-content/uploads/`. Pages and external sites link to them. Rename one only with a 301 from the old URL in `build/redirects.txt` (percent-encoded, upper and lower case hex for a non-ASCII name). New upload names are ASCII only (LND-106).
 - A hero video needs a `<name>-poster.jpg` next to the `<name>.mp4`. Make it from frame 0 with [FFmpeg](https://ffmpeg.org/): `ffmpeg -i <name>.mp4 -frames:v 1 -q:v 2 <name>-poster.jpg`. Then run `npm run images`. Without the poster, the build shows the video without a poster.
