@@ -284,6 +284,63 @@ test('patchCms: "---" is a block that keeps its blank line', () => {
   assert.equal(separator.toPreview({}), '<hr />');
 });
 
+const tableComponent = () => {
+  const cms = fakeCms();
+  run({ CMS: cms, h: () => null });
+  return cms.components.table;
+};
+
+test('patchCms: "Table" has one text field and a pattern for one whole block', () => {
+  const { fields, pattern } = tableComponent();
+  assert.equal(fields.map((f) => `${f.name} ${f.widget}`).join(), 'rows text');
+  assert.equal(pattern.flags, '');
+  assert.ok(pattern.test('| a |\n| --- |\n| 1 |'));
+  ['a | b', '| a |', '| a |\n| b |', 'x\n| a |\n| --- |', '| a |\n| --- |\n\ntext'].forEach((b) => {
+    assert.ok(!pattern.test(b), b);
+  });
+});
+
+test('patchCms: "Table" writes the rows as a table block', () => {
+  const { toBlock } = tableComponent();
+  [
+    ['a | b\n1 | 2', '| a | b |\n| --- | --- |\n| 1 | 2 |'],
+    ['| a | b |\r\n\r\n|1|2|\r\n', '| a | b |\n| --- | --- |\n| 1 | 2 |'],
+    ['a\tb | c\n1\t2 \\| 3', '| a | b \\| c |\n| --- | --- |\n| 1 | 2 \\| 3 |'],
+    ['\tb\n1\t', '|  | b |\n| --- | --- |\n| 1 |  |'],
+    ['a | b\\|', '| a | b\\| |\n| --- | --- |'],
+    ['a\\', '| a\\ |\n| --- |'],
+    ['a | b\n--- | :---:\n1 | 2', '| a | b |\n| --- | --- |\n| 1 | 2 |'],
+    ['a\tb\n---\t---', '| a | b |\n| --- | --- |\n| --- | --- |'],
+    ['a\tb\n\t---', '| a | b |\n| --- | --- |\n|  | --- |'],
+    ['a\n-\nb', '| a |\n| --- |\n| - |\n| b |'],
+    ['', ''], [' \n\n', ''], [undefined, ''], [null, ''],
+  ].forEach(([rows, block]) => assert.equal(toBlock({ rows }), block, JSON.stringify(rows)));
+  assert.equal(toBlock({}), '');
+});
+
+test('patchCms: a Rich Text save does not change a table', () => {
+  const { pattern, fromBlock, toBlock } = tableComponent();
+  [
+    '| a | b |\n| --- | --- |\n| 1 | 2 |', '| a |\n| --- |',
+    '| a | b |\n| --- | --- |\n| x\ty | 2 |', '|  | b |\n| --- | --- |\n| 1 |  |',
+    '| a |\n| --- |\n| b\\| |', '| a |\n| --- |\n| b\\ |',
+    '| a | b |\n| --- | --- |\n| - | - |\n| 1 | 2 |',
+    '| a | b |\n| --- | --- |\n| 1 |\n| 1 | 2 | 3 |',
+    '| **a** |\n| --- |\n| [x](/studio/) \\| <b> |',
+  ].forEach((block) => {
+    assert.equal(toBlock(fromBlock(block.match(pattern))), block);
+  });
+  assert.equal(fromBlock('|a|b|\n|:-|-:|\n|1|2|'.match(pattern)).rows, '|a|b|\n|1|2|');
+});
+
+test('patchCms: the preview of "Table" shows header cells', () => {
+  const { toPreview } = tableComponent();
+  const html = toPreview({ rows: 'a\tb\n1\t<b>2' });
+  assert.ok(html.includes('<th scope="col">a</th><th scope="col">b</th>'));
+  assert.ok(html.includes('<td>1</td><td>&lt;b>2</td>'));
+  assert.equal(toPreview({}), '');
+});
+
 test('virtualFs lists the files of a folder', () => {
   const vfs = virtualFs({ 'a/b/x.json': '1', 'a/b/y.json': '2', 'a/bc/z.json': '3' });
   assert.deepEqual(vfs.readdirSync('a/b'), ['x.json', 'y.json']);

@@ -142,6 +142,66 @@ test('mdToHtml renders each block type', () => {
   ].join('\n'));
 });
 
+const table = (head, ...rows) => '<div class="tableScroll" tabindex="0"><table><thead><tr>'
+  + `${head.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>`
+  + `${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}`
+  + '</tbody></table></div>';
+
+test('mdToHtml: a table has header cells, body cells, links and bold', () => {
+  assert.equal(
+    mdToHtml('| Villa | [Plan](/studio/) |\n| :-- | --: |\n| **Big** | a \\| b |'),
+    table(['Villa', '<a href="/studio/">Plan</a>'], ['<strong>Big</strong>', 'a | b']),
+  );
+  assert.equal(mdToHtml('|a|b|\n|-|-|\n|1|2|'), table(['a', 'b'], ['1', '2']));
+  assert.equal(mdToHtml('| a* | *b |\n|---|---|'), table(['a*', '*b']));
+});
+
+test('mdToHtml: a table keeps the column count of its header', () => {
+  assert.equal(
+    mdToHtml('| a | b |\n|---|---|\n| 1 |\n| 1 | 2 | 3 |'),
+    table(['a', 'b'], ['1', ''], ['1', '2']),
+  );
+  assert.equal(mdToHtml('| a |\n|---|\n| 1 |'), table(['a'], ['1']));
+  assert.equal(mdToHtml('| a | b |\n|---|---|'), table(['a', 'b']));
+  assert.equal(mdToHtml('|  | b |\n|---|---|\n|  | 2 |'), table(['', 'b'], ['', '2']));
+  assert.equal(mdToHtml('| a |\n|---|\n| b\\|'), table(['a'], ['b|']));
+});
+
+test('mdToHtml: a table ends at the blank line', () => {
+  assert.equal(
+    mdToHtml('x\n\n| a |\n|---|\n| 1 |\n\ny\n\n| b |\n|---|'),
+    `<p>x</p>\n${table(['a'], ['1'])}\n<p>y</p>\n${table(['b'])}`,
+  );
+});
+
+test('mdToHtml: a table cell is safe text', () => {
+  const html = mdToHtml('| <script>alert(1)</script> |\n|---|\n'
+    + '| <img src=x onerror=alert(1)> |\n| [x](javascript:alert) |');
+  assert.equal(html, table(
+    ['&lt;script>alert(1)&lt;/script>'],
+    ['&lt;img src=x onerror=alert(1)>'],
+    ['x'],
+  ));
+});
+
+test('mdToHtml: "|" without a delimiter row is not a table', () => {
+  [
+    '- a | b\n- c | d', 'text a | b', '| a |', '| a |\n| b |', '| a |\n| - item one |\n| x |',
+    '| a |\n|---|\ntext', 'text\n| a |\n|---|', '| a |\n| -5 | -6 |', '| a |\n| -5 | -6 |\n| x |',
+  ].forEach((md) => {
+    const html = mdToHtml(md);
+    assert.ok(!html.includes('<table'), md);
+    assert.match(html, /^<(?:p|ul)>/, md);
+  });
+});
+
+test('mdToHtml: a long delimiter row is fast', () => {
+  const start = Date.now();
+  ['-', ' -', ' ', '|'].forEach((c) => mdToHtml(`| a |\n|-${c.repeat(20000)}x`));
+  mdToHtml(`| a |\n|${'-'.repeat(20000)}`);
+  assert.ok(Date.now() - start < 1000);
+});
+
 test('mdToHtml skips empty blocks and treats # (h1) as a paragraph', () => {
   assert.equal(mdToHtml('\n\n\n\n# Title\n\n\n'), '<p># Title</p>');
   assert.equal(mdToHtml(''), '');
@@ -620,6 +680,17 @@ test('renderPost links the post to its category page, outside .NewsData', () => 
   const html = renderPost(TEMPLATE, post({ category: 'landscape-outdoor-living', date: 'D' }), '');
   assert.ok(html.includes('<div class="NewsData">D</div>\n\n        <a class="NewsCategory" '
     + 'href="/news/category/landscape-outdoor-living/">Landscape &amp; Outdoor Living</a>'));
+});
+
+test('newsJsonEntry carries the table of the body, as the post page does', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'posts-'));
+  fs.writeFileSync(path.join(dir, 'p.md'), '---\ntitle: T\nslug: p\n'
+    + 'category: "studio-news-culture"\n---\n\n| A |\n| --- |\n| 1 |\n');
+  const [p] = loadPosts(dir);
+  const want = table(['A'], ['1']);
+  assert.ok(Object.values(newsJsonEntry(p, MANIFEST).data).includes(want));
+  assert.ok(renderPost(TEMPLATE, p, '').includes(want));
+  fs.rmSync(dir, { recursive: true });
 });
 
 test('newsJsonEntry carries the category name and link', () => {

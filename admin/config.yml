@@ -74,7 +74,7 @@ collections:
       - { label: "Hero image", name: "hero", widget: "image", required: false, media_library: &upload_limit { config: { max_file_size: 26214399 } }, hint: "Files must be smaller than 25 MB (26214 kB). The file name must have Latin letters or digits." }
       - { label: "Hero image alt text", name: "hero_alt", widget: "string", required: false }
       - { label: "External link (optional)", name: "link", widget: "string", required: false, hint: "If set, a MORE INFO button appears under the article pointing here." }
-      - { label: "Body", name: "body", widget: "markdown", media_library: *upload_limit, hint: "To add an image, use Rich Text, then +, then Image. Files must be smaller than 25 MB (26214 kB). The file name must have Latin letters or digits." }
+      - { label: "Body", name: "body", widget: "markdown", media_library: *upload_limit, hint: "To add an image, use Rich Text, then +, then Image. To add a table, use Rich Text, then +, then Table. Files must be smaller than 25 MB (26214 kB). The file name must have Latin letters or digits." }
 
   - name: "pages"
     label: "Pages"

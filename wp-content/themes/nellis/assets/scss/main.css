@@ -7070,6 +7070,25 @@ h5, h6 {
   object-fit: cover;
 }
 
+.tableScroll {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.tableScroll table {
+  border-collapse: collapse;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.tableScroll th,
+.tableScroll td {
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  text-align: left;
+  vertical-align: top;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

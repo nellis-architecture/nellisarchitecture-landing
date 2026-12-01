@@ -2,7 +2,7 @@ const { escAttr } = require('./html');
 const { picture } = require('./images');
 
 /* The small markdown of the news posts and the privacy page: ## to #### headings, - lists,
-   > quotes, ---, links, images, **bold** and *italic*.
+   > quotes, ---, | tables, links, images, **bold** and *italic*.
 
    manifest: build/images.json. The images go through picture(); the markdown keeps the
    original URLs. Finished markup (images, link start tags) waits as a \u0000n\u0000 token,
@@ -28,6 +28,25 @@ function inlineMd(s, manifest = {}) {
 }
 /* eslint-enable no-control-regex */
 
+/* A block of "|" lines whose line 2 is the delimiter row. Also the pattern of the CMS "Table"
+   component (build/lib/preview.js), so no m flag. */
+const TABLE = /^\|[^\n]*\n\|[ \t]*:?-[-:| \t]*(?:\n\|[^\n]*)*$/;
+
+/* The cells of a table line; a "\|" stays escaped. */
+const tableCells = (line) => line.trim().replace(/^\||(?<!\\)\|$/g, '').split(/(?<!\\)\|/)
+  .map((c) => c.trim());
+
+/* The header sets the column count. Cells have no raw HTML. */
+function tableToHtml(b, manifest) {
+  const [header, , ...rows] = b.split('\n')
+    .map((l) => tableCells(l).map((c) => c.replace(/\\\|/g, '|').replace(/</g, '&lt;')));
+  const tr = (cells, tag, attrs = '') => `<tr>${header
+    .map((h, i) => `<${tag}${attrs}>${inlineMd(cells[i] || '', manifest)}</${tag}>`)
+    .join('')}</tr>`;
+  return `<div class="tableScroll" tabindex="0"><table><thead>${tr(header, 'th', ' scope="col"')}`
+    + `</thead><tbody>${rows.map((r) => tr(r, 'td')).join('')}</tbody></table></div>\n`;
+}
+
 /* The id of a heading, for a #fragment link: "Use of data" -> "use-of-data". */
 const headingId = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -39,6 +58,7 @@ function blockToHtml(b, manifest, ids) {
     return `<h${level}${id}>${inlineMd(text, manifest)}</h${level}>\n`;
   }
   if (b === '---') return '<hr />\n';
+  if (TABLE.test(b)) return tableToHtml(b, manifest);
   /* "- " or "* ": the CMS rich-text editor saves lists with "* ". */
   if (/^[-*] /m.test(b)) {
     const items = b.split('\n')
@@ -131,5 +151,5 @@ function markdownPage(fm, body = '') {
 }
 
 module.exports = {
-  inlineMd, mdToHtml, headingId, parseFrontMatter, markdownPage, SAFE_HREF, SLUG,
+  inlineMd, mdToHtml, headingId, parseFrontMatter, markdownPage, tableCells, TABLE, SAFE_HREF, SLUG,
 };

@@ -671,7 +671,7 @@ const { escAttr } = require('./html');
 const { picture } = require('./images');
 
 /* The small markdown of the news posts and the privacy page: ## to #### headings, - lists,
-   > quotes, ---, links, images, **bold** and *italic*.
+   > quotes, ---, | tables, links, images, **bold** and *italic*.
 
    manifest: build/images.json. The images go through picture(); the markdown keeps the
    original URLs. Finished markup (images, link start tags) waits as a \u0000n\u0000 token,
@@ -697,6 +697,25 @@ function inlineMd(s, manifest = {}) {
 }
 /* eslint-enable no-control-regex */
 
+/* A block of "|" lines whose line 2 is the delimiter row. Also the pattern of the CMS "Table"
+   component (build/lib/preview.js), so no m flag. */
+const TABLE = /^\|[^\n]*\n\|[ \t]*:?-[-:| \t]*(?:\n\|[^\n]*)*$/;
+
+/* The cells of a table line; a "\|" stays escaped. */
+const tableCells = (line) => line.trim().replace(/^\||(?<!\\)\|$/g, '').split(/(?<!\\)\|/)
+  .map((c) => c.trim());
+
+/* The header sets the column count. Cells have no raw HTML. */
+function tableToHtml(b, manifest) {
+  const [header, , ...rows] = b.split('\n')
+    .map((l) => tableCells(l).map((c) => c.replace(/\\\|/g, '|').replace(/</g, '&lt;')));
+  const tr = (cells, tag, attrs = '') => `<tr>${header
+    .map((h, i) => `<${tag}${attrs}>${inlineMd(cells[i] || '', manifest)}</${tag}>`)
+    .join('')}</tr>`;
+  return `<div class="tableScroll" tabindex="0"><table><thead>${tr(header, 'th', ' scope="col"')}`
+    + `</thead><tbody>${rows.map((r) => tr(r, 'td')).join('')}</tbody></table></div>\n`;
+}
+
 /* The id of a heading, for a #fragment link: "Use of data" -> "use-of-data". */
 const headingId = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -708,6 +727,7 @@ function blockToHtml(b, manifest, ids) {
     return `<h${level}${id}>${inlineMd(text, manifest)}</h${level}>\n`;
   }
   if (b === '---') return '<hr />\n';
+  if (TABLE.test(b)) return tableToHtml(b, manifest);
   /* "- " or "* ": the CMS rich-text editor saves lists with "* ". */
   if (/^[-*] /m.test(b)) {
     const items = b.split('\n')
@@ -800,7 +820,7 @@ function markdownPage(fm, body = '') {
 }
 
 module.exports = {
-  inlineMd, mdToHtml, headingId, parseFrontMatter, markdownPage, SAFE_HREF, SLUG,
+  inlineMd, mdToHtml, headingId, parseFrontMatter, markdownPage, tableCells, TABLE, SAFE_HREF, SLUG,
 };
 
 },
@@ -1906,7 +1926,7 @@ function register(cms, h, pages, render, prepare, manifest) {
     });
   });
 }
-function patchCms(cms, h) {
+function patchCms(cms, h, { mdToHtml, tableCells, TABLE }) {
   const withDrafts = (widget, entryOf, control) => (props) => h(widget, {
     ...props,
     getAsset: (p, field) => draftUrl(entryOf(props), p) || props.getAsset(
@@ -1936,6 +1956,32 @@ function patchCms(cms, h) {
     toBlock: () => '\n---',
     toPreview: () => '<hr />',
   });
+  const delimiter = (l) => !l.includes('\t') && tableCells(l).every((c) => /^:?-{3,}:?$/.test(c));
+  const cellsOf = (l) => (l.includes('\t') && !l.startsWith('|')
+    ? l.split('\t').map((c) => c.trim().replace(/\\?\|/g, '\\|')) : tableCells(l));
+  const toBlock = ({ rows }) => {
+    const lines = String(rows || '').split(/\r?\n/).filter((l) => l.trim())
+      .filter((l, i) => i !== 1 || !delimiter(l))
+      .map(cellsOf);
+    if (!lines.length) return '';
+    lines.splice(1, 0, lines[0].map(() => '---'));
+    return lines.map((l) => `| ${l.join(' | ')} |`).join('\n');
+  };
+  cms.registerEditorComponent({
+    id: 'table',
+    label: 'Table',
+    fields: [{
+      label: 'Table',
+      name: 'rows',
+      widget: 'text',
+      hint: 'One row per line. Put | between the cells, or paste the cells from Excel or '
+        + 'Google Sheets. The first row is the header. No line breaks inside a cell.',
+    }],
+    pattern: TABLE,
+    fromBlock: ([block]) => ({ rows: block.split('\n').filter((l, i) => i !== 1).join('\n') }),
+    toBlock,
+    toPreview: (data) => mdToHtml(toBlock(data)),
+  });
 }
 var path = pathShim();
 var empty = {};
@@ -1953,7 +1999,7 @@ function render(name, content) {
 }
 window.NellisPreview = { render: render, forPreview: forPreview };
 if (window.CMS) {
-  patchCms(window.CMS, window.h);
+  patchCms(window.CMS, window.h, load('build/lib/markdown.js'));
   register(window.CMS, window.h, PAGES, render, forPreview, manifest);
 }
 }());

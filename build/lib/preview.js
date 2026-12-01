@@ -199,8 +199,10 @@ function draftUrl(entry, p) {
    - "---" is a block component. Most posts start with "---": Decap's Slate serializer reads
      a leading bare thematic break as inline content and empties the body on any Rich Text
      edit. toBlock keeps the blank line before it: a body that starts with "---" does not
-     save (gray-matter reads it as front matter). */
-function patchCms(cms, h) {
+     save (gray-matter reads it as front matter).
+   Also the "Table" block: one text field. A line that does not start with "|" can hold cells
+   pasted from a spreadsheet (tabs). */
+function patchCms(cms, h, { mdToHtml, tableCells, TABLE }) {
   const withDrafts = (widget, entryOf, control) => (props) => h(widget, {
     ...props,
     getAsset: (p, field) => draftUrl(entryOf(props), p) || props.getAsset(
@@ -229,6 +231,32 @@ function patchCms(cms, h) {
     fromBlock: () => ({}),
     toBlock: () => '\n---',
     toPreview: () => '<hr />',
+  });
+  const delimiter = (l) => !l.includes('\t') && tableCells(l).every((c) => /^:?-{3,}:?$/.test(c));
+  const cellsOf = (l) => (l.includes('\t') && !l.startsWith('|')
+    ? l.split('\t').map((c) => c.trim().replace(/\\?\|/g, '\\|')) : tableCells(l));
+  const toBlock = ({ rows }) => {
+    const lines = String(rows || '').split(/\r?\n/).filter((l) => l.trim())
+      .filter((l, i) => i !== 1 || !delimiter(l))
+      .map(cellsOf);
+    if (!lines.length) return '';
+    lines.splice(1, 0, lines[0].map(() => '---'));
+    return lines.map((l) => `| ${l.join(' | ')} |`).join('\n');
+  };
+  cms.registerEditorComponent({
+    id: 'table',
+    label: 'Table',
+    fields: [{
+      label: 'Table',
+      name: 'rows',
+      widget: 'text',
+      hint: 'One row per line. Put | between the cells, or paste the cells from Excel or '
+        + 'Google Sheets. The first row is the header. No line breaks inside a cell.',
+    }],
+    pattern: TABLE,
+    fromBlock: ([block]) => ({ rows: block.split('\n').filter((l, i) => i !== 1).join('\n') }),
+    toBlock,
+    toPreview: (data) => mdToHtml(toBlock(data)),
   });
 }
 
@@ -293,7 +321,7 @@ function render(name, content) {
 }
 window.NellisPreview = { render: render, forPreview: forPreview };
 if (window.CMS) {
-  patchCms(window.CMS, window.h);
+  patchCms(window.CMS, window.h, load('build/lib/markdown.js'));
   register(window.CMS, window.h, PAGES, render, forPreview, manifest);
 }
 }());

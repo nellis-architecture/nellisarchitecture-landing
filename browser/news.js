@@ -5,6 +5,7 @@ const path = require('node:path');
 const {
   DESKTOP, MOBILE, visit, check,
 } = require('./lib/page');
+const { mdToHtml } = require('../build/lib/markdown');
 
 const ROOT = path.join(__dirname, '..');
 const NEWS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'news.json'), 'utf8'));
@@ -128,5 +129,20 @@ test('news: a category page lists its posts; the post category link opens its pa
     await v.page.waitForURL(/\/news\/category\/dubai-lifestyle-trends\/$/);
     const h1 = await v.page.locator('.categoryTitle').textContent();
     assert.equal(h1, 'Dubai Lifestyle & Trends');
+  });
+});
+
+test('news: a wide table scrolls in its box on a phone', async () => {
+  const v = await visit(POST, { ...MOBILE, width: 375 });
+  await check(v, 'news-table', async () => {
+    const row = (cell) => `|${` ${cell} |`.repeat(12)}`;
+    const size = await v.page.evaluate((html) => {
+      document.querySelector('.NewsContent').insertAdjacentHTML('afterbegin', html);
+      const box = document.querySelector('.NewsContent').firstElementChild;
+      box.scrollLeft = 50;
+      return { scroll: box.scrollWidth, client: box.clientWidth, left: box.scrollLeft };
+    }, mdToHtml([row('Heading'), row('---'), row('Contemporary')].join('\n')));
+    assert.ok(size.scroll > size.client, `no scroll: ${size.scroll} <= ${size.client}`);
+    assert.equal(size.left, 50);
   });
 });
