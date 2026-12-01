@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const contact = require('../build/lib/pages/contact');
-const { sameAs, titleOf } = require('../build/lib/seo');
+const { sameAs } = require('../build/lib/seo');
 const { escText, escAttr } = require('../build/lib/html');
 const { PAGES, renderPages } = require('../build/lib/pages');
 const { loadProjects } = require('../build/lib/projects');
@@ -25,7 +25,7 @@ const ldJson = (html) => JSON.parse(
 
 test('the /contact/ page has its own title, description, canonical and Open Graph tags', () => {
   const html = render();
-  assert.ok(html.includes(`<title>${escText(titleOf(content))}</title>`));
+  assert.ok(html.includes(`<title>${escText(content.seo.title || content.h1)}</title>`));
   const description = escAttr(content.seo.description);
   assert.ok(html.includes(`<meta name="description" content="${description}" />`));
   assert.ok(html.includes(`<link rel="canonical" href="${URL}" />`));

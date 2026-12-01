@@ -8,7 +8,6 @@ const { PAGES, renderPages } = require('../build/lib/pages');
 const { loadProjects } = require('../build/lib/projects');
 const { readManifest, SLOTS } = require('../build/lib/images');
 const { escText, escAttr } = require('../build/lib/html');
-const { titleOf } = require('../build/lib/seo');
 const {
   loadPosts, sitemap, pruneNews, refreshNewsLists,
 } = require('../build-news');
@@ -116,7 +115,7 @@ test('the /news/ page has its own title, meta, canonical and schema', () => {
   const html = render(POSTS);
   const url = `${DOMAIN}/news/`;
   const description = escAttr(content.seo.description);
-  assert.ok(html.includes(`<title>${escText(titleOf(content))}</title>`));
+  assert.ok(html.includes(`<title>${escText(content.seo.title || content.h1)}</title>`));
   assert.ok(html.includes(`<meta name="description" content="${description}" />`));
   assert.ok(html.includes(`<link rel="canonical" href="${url}" />`));
   assert.ok(html.includes(`<meta property="og:url" content="${url}" />`));

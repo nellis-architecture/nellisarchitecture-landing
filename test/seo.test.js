@@ -4,8 +4,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-  LOGO, customSchema, organization, pageUrl, sameAs, seoTokens, titleOf, withOrganization,
-  yoastPage,
+  LOGO, customSchema, organization, pageUrl, sameAs, seoTokens, withOrganization, yoastPage,
 } = require('../build/lib/seo');
 const { escText, escAttr } = require('../build/lib/html');
 const { PAGES, readContent, renderPages } = require('../build/lib/pages');
@@ -56,7 +55,7 @@ test('Home and Studio: the WebPage node and og tags equal the title and descript
     const title = unHtml(html.match(/<title>([^<]+)<\/title>/)[1]);
     const description = metaOf(html, 'name', 'description');
     const content = read(name);
-    assert.equal(title, titleOf(content), name);
+    assert.equal(title, content.seo.title || content.h1, name);
     assert.equal(metaOf(html, 'property', 'og:title'), content.seo.og_title || title, name);
     assert.equal(metaOf(html, 'property', 'og:description'), description, name);
     const webPage = JSON.parse(ldRaw(html))['@graph'].find((n) => n['@type'] === 'WebPage');
