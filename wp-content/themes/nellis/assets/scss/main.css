@@ -7070,6 +7070,11 @@ h5, h6 {
   object-fit: cover;
 }
 
+/* A grid item: without this, a wide table widens the page instead of its own scroll box. */
+.News {
+  min-width: 0;
+}
+
 .tableScroll {
   overflow-x: auto;
   margin-bottom: 20px;
