@@ -4441,6 +4441,10 @@ header {
   margin-top: 10px;
 }
 
+.GotSkills .popup2 {
+  display: inline;
+}
+
 .site-containerStudio {
   display: block;
 }

@@ -185,3 +185,22 @@ SWEEP.forEach((where) => {
     });
   });
 });
+
+['/', '/projects/architecture/zoya/', '/news/ai-in-home-design-useful-or-hype/', '/contact/']
+  .forEach((where) => {
+    [1440, 1179, 980, 768, 390].forEach((width) => {
+      test(`pages: "Got skills? Join us:" on one line on ${where} (${width})`, async () => {
+        const v = await visit(where, { width, height: 900 });
+        await check(v, `pages-gotskills${where.replace(/\//g, '-')}-${width}`, async () => {
+          const rows = await v.page.evaluate(() => [...document.querySelectorAll('.GotSkills')]
+            .map((box) => [box.querySelector('span'),
+              box.querySelector('.popup2 > span, #popup2 > span')])
+            .filter(([got, join]) => got && join && got.getClientRects().length > 0)
+            .map(([got, join]) => got.getBoundingClientRect().top
+              - join.getBoundingClientRect().top));
+          assert.ok(rows.length > 0, 'no visible .GotSkills');
+          assert.ok(rows.every((d) => Math.abs(d) < 1), String(rows));
+        });
+      });
+    });
+  });
