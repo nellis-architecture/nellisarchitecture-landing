@@ -137,3 +137,31 @@ test('forms: a filled honeypot posts bot-field, the stub answers 200', async () 
     await until(() => seen.includes(SENT));
   });
 });
+
+/* LND-130: the burger "Let's talk" and "Join us" open the forms on every page template. */
+const BURGER_PAGES = ['/', '/contact/', '/news/', '/news/ai-in-home-design-useful-or-hype/',
+  '/news/category/interior-design/', '/projects/', '/projects/architecture/', '/studio/',
+  '/studio/architecture-design/', '/people/', '/privacy/'];
+
+BURGER_PAGES.forEach((where) => {
+  [390, 768].forEach((width) => {
+    test(`forms: the burger "Let's talk" and "Join us" open: ${where} (${width})`, async () => {
+      const v = await visit(where, { width, height: 844 });
+      await check(v, `forms-burger${where.replace(/\//g, '-')}-${width}`, async () => {
+        const talk = v.page.locator('.burMenuMob .project :is(.popup, #popup)');
+        const join = v.page.locator('.burMenuMob .GotSkills :is(.popup2, #popup2)');
+        if (where !== '/') {
+          assert.equal(await talk.getAttribute('id'), 'popup');
+          assert.equal(await join.getAttribute('id'), 'popup2');
+        }
+        await v.page.locator('.burger').click();
+        await talk.click();
+        await v.page.waitForSelector('.modalBG.modalOpen', { timeout: 2000 });
+        await v.page.locator('.modalWindow svg').first().click();
+        await v.page.waitForSelector('.modalBG:not(.modalOpen)', { state: 'attached' });
+        await join.click();
+        await v.page.waitForSelector('.modalBG2.modalOpen', { timeout: 2000 });
+      });
+    });
+  });
+});

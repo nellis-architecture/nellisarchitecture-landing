@@ -170,7 +170,7 @@ async function fillContact(page, form) {
 }
 
 async function openBrief(page) {
-  await page.locator('.popup2:visible').first().click();
+  await page.locator('footer .popup2').click();
   await page.waitForSelector('.modalBG2.modalOpen');
 }
 
