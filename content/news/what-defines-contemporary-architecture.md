@@ -14,19 +14,11 @@ hero: wp-content/uploads/news/12.jpg
 
 <br>
 
-When someone asks for contemporary architecture, there is often a fairly immediate image that comes to mind.
+When someone asks for contemporary architecture, there is often a fairly immediate image that comes to mind. **Large expanses of glass, clean lines, flat roofs, simple forms and buildings that look unmistakably new.**
 
 <br>
 
-**Large expanses of glass, clean lines, flat roofs, simple forms and buildings that look unmistakably new.**
-
-<br>
-
-There is nothing necessarily wrong with any of those things. But somewhere along the way, we have started using the word contemporary to describe a particular appearance rather than a way of thinking about architecture.
-
-<br>
-
-**I find that interesting because architecture has never really stood still.**
+There is nothing necessarily wrong with any of those things. But somewhere along the way, we have started using the word contemporary to describe a particular appearance rather than a way of thinking about architecture. **I find that interesting because architecture has never really stood still.**
 
 <br>
 
@@ -38,53 +30,25 @@ Even modern architecture, which we often use as another way of describing someth
 
 <br>
 
-So perhaps the more useful question is not what contemporary architecture looks like. *It is what it means to [practise architecture in the present](https://nellisarchitecture.com/studio/architecture-design/).*
+So perhaps the more useful question is not what contemporary architecture looks like. *It is what it means to [practise architecture in the present](https://nellisarchitecture.com/studio/architecture-design/).* That is the question this piece answers: what sets a contemporary architect's approach apart.
 
 <br>
 
-That is the question this piece answers: what sets a contemporary architect's approach apart.
-
-<br>
-
-For me, that means learning from what came before us, understanding the possibilities available today and designing buildings that will continue to make sense in the future.
-
-<br>
-
-It sounds simple, but it changes the way you approach a project.
+For me, that means learning from what came before us, understanding the possibilities available today and designing buildings that will continue to make sense in the future. It sounds simple, but it changes the way you approach a project.
 
 <br>
 
 ## **What contemporary architects can learn from what lasts**
 
-We talk a great deal about [timeless architecture](https://nellisarchitecture.com/news/the-craft-of-time-why-enduring-architecture-matters/).
+We talk a great deal about [timeless architecture](https://nellisarchitecture.com/news/the-craft-of-time-why-enduring-architecture-matters/). It is a phrase that appears in almost every conversation about design, but I am not sure we always stop to consider what it actually means.
 
 <br>
 
-It is a phrase that appears in almost every conversation about design, but I am not sure we always stop to consider what it actually means.
+A building does not become timeless simply because it has a restrained colour palette or avoids decorative elements. Nor does it need to follow a particular architectural style. Some of the most enduring buildings in the world are extraordinarily detailed. Others are remarkably simple. What they often share is an underlying understanding of proportion, composition, material and context.
 
 <br>
 
-A building does not become timeless simply because it has a restrained colour palette or avoids decorative elements. Nor does it need to follow a particular architectural style.
-
-<br>
-
-Some of the most enduring buildings in the world are extraordinarily detailed. Others are remarkably simple.
-
-<br>
-
-What they often share is an underlying understanding of proportion, composition, material and context.
-
-<br>
-
-Those principles have developed over centuries, and they remain relevant regardless of the technology or architectural language available at a particular moment.
-
-<br>
-
-You can look at a building from hundreds of years ago and recognise that its proportions feel right, even if you know very little about architecture.
-
-<br>
-
-There is a relationship between the parts of the building that makes sense.
+Those principles have developed over centuries, and they remain relevant regardless of the technology or architectural language available at a particular moment. You can look at a building from hundreds of years ago and recognise that its proportions feel right, even if you know very little about architecture. There is a relationship between the parts of the building that makes sense.
 
 <br>
 
@@ -92,45 +56,21 @@ The same applies to materials. Natural stone, timber and metal have been used ac
 
 <br>
 
-One of the things I believe strongly is that simplicity should not be confused with minimalism.
+One of the things I believe strongly is that simplicity should not be confused with minimalism. A building can be rich in character and detail while still having clarity in its design. The question is whether each element contributes something meaningful or whether we are adding complexity simply because we can.
 
 <br>
 
-A building can be rich in character and detail while still having clarity in its design.
-
-<br>
-
-The question is whether each element contributes something meaningful or whether we are adding complexity simply because we can.
-
-<br>
-
-Perhaps that is one of the most important lessons contemporary architecture can take from the past.
-
-<br>
-
-Good architecture does not necessarily need more. It needs the right things.
+Perhaps that is one of the most important lessons contemporary architecture can take from the past. Good architecture does not necessarily need more. It needs the right things.
 
 <br>
 
 ## **The problem with pretending in contemporary architecture**
 
-There is another aspect of contemporary architecture that I think deserves more attention: honesty.
+There is another aspect of contemporary architecture that I think deserves more attention: honesty. Architecture tends to age badly when it is trying too hard to be something it is not. We see that when buildings imitate historical styles without understanding the conditions that originally produced them.
 
 <br>
 
-Architecture tends to age badly when it is trying too hard to be something it is not.
-
-<br>
-
-We see that when buildings imitate historical styles without understanding the conditions that originally produced them.
-
-<br>
-
-A historic palace, for example, is the result of a particular period, culture, construction process and often generations of craftsmanship. Reproducing its appearance today does not necessarily reproduce the qualities that made it significant.
-
-<br>
-
-There is a difference between [learning from history and copying its image](https://nellisarchitecture.com/news/heritage-and-innovation-in-dubai-architecture-how-tradition-meets-modern-design/).
+A historic palace, for example, is the result of a particular period, culture, construction process and often generations of craftsmanship. Reproducing its appearance today does not necessarily reproduce the qualities that made it significant. There is a difference between [learning from history and copying its image](https://nellisarchitecture.com/news/heritage-and-innovation-in-dubai-architecture-how-tradition-meets-modern-design/).
 
 <br>
 
@@ -138,35 +78,15 @@ We have written about that distinction already, in [Modern vs Contemporary Villa
 
 <br>
 
-The same problem appears in a very different form when we look at [sustainability](https://nellisarchitecture.com/news/sustainable-architecture-for-dubai-homes/).
+The same problem appears in a very different form when we look at [sustainability](https://nellisarchitecture.com/news/sustainable-architecture-for-dubai-homes/). A building can have greenery covering its façade and still perform poorly in environmental terms. Adding planters does not automatically make architecture sustainable.
 
 <br>
 
-A building can have greenery covering its façade and still perform poorly in environmental terms.
+The more important questions are about how the building works. How does it respond to the sun? How much energy does it require? How does it conserve that energy? Are the materials appropriate for the climate and the purpose of the building? These are less visible decisions, but they are often far more important than the image being presented.
 
 <br>
 
-Adding planters does not automatically make architecture sustainable.
-
-<br>
-
-The more important questions are about how the building works. How does it respond to the sun? How much energy does it require? How does it conserve that energy? Are the materials appropriate for the climate and the purpose of the building?
-
-<br>
-
-These are less visible decisions, but they are often far more important than the image being presented.
-
-<br>
-
-For me, that is where architectural honesty becomes relevant.
-
-<br>
-
-If a material is used, there should be a reason for it. If a building claims to respond to its environment, that response should be evident in the way it performs.
-
-<br>
-
-And if we are borrowing from another architectural tradition, we should understand what made it meaningful in the first place.
+For me, that is where architectural honesty becomes relevant. If a material is used, there should be a reason for it. If a building claims to respond to its environment, that response should be evident in the way it performs. And if we are borrowing from another architectural tradition, we should understand what made it meaningful in the first place.
 
 <br>
 
@@ -180,19 +100,11 @@ Architecture should not have to pretend in order to be interesting.
 
 ## **Designing for a future we cannot predict**
 
-One of the challenges of architecture is that we are always designing for a future we cannot fully understand.
+One of the challenges of architecture is that we are always designing for a future we cannot fully understand. A home being designed today may [still be occupied twenty or thirty years from now](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/).
 
 <br>
 
-A home being designed today may [still be occupied twenty or thirty years from now](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/).
-
-<br>
-
-By then, the family living in it may have changed considerably. Children grow up, lifestyles evolve, technology develops and the way spaces are used can become very different from what was originally imagined.
-
-<br>
-
-That makes adaptability an important part of good design.
+By then, the family living in it may have changed considerably. Children grow up, lifestyles evolve, technology develops and the way spaces are used can become very different from what was originally imagined. That makes adaptability an important part of good design.
 
 <br>
 
@@ -200,15 +112,7 @@ We should be thinking about how a building can accommodate change rather than de
 
 <br>
 
-The same applies to the way a building relates to its surroundings.
-
-<br>
-
-Before considering a visual style, we need to understand the location, climate, culture and people who will use it.
-
-<br>
-
-[A house in Dubai](https://nellisarchitecture.com/news/how-dubais-climate-shapes-every-decision-a-luxury-architect-makes/) should not automatically look or function like a house in England. The conditions are different, and the architecture should respond accordingly.
+The same applies to the way a building relates to its surroundings. Before considering a visual style, we need to understand the location, climate, culture and people who will use it. [A house in Dubai](https://nellisarchitecture.com/news/how-dubais-climate-shapes-every-decision-a-luxury-architect-makes/) should not automatically look or function like a house in England. The conditions are different, and the architecture should respond accordingly.
 
 <br>
 
@@ -216,69 +120,33 @@ Mashrabiya screens are a good example: they get reinterpreted for contemporary D
 
 <br>
 
-This is something we consider across our projects at [Nellis Architecture](https://nellisarchitecture.com/).
+This is something we consider across our projects at [Nellis Architecture](https://nellisarchitecture.com/). We work in [different countries and environments](https://nellisarchitecture.com/projects/), but the intention is never to repeat the same building in a different location. The consistency should come from the principles behind the design.
 
 <br>
 
-We work in [different countries and environments](https://nellisarchitecture.com/projects/), but the intention is never to repeat the same building in a different location.
-
-<br>
-
-The consistency should come from the principles behind the design.
-
-<br>
-
-Understanding the context, creating balanced proportions, selecting materials carefully and designing around how people live are more important than making every project share the same appearance.
-
-<br>
-
-A building that responds to those things has a better chance of remaining relevant than one designed primarily around a passing trend.
+Understanding the context, creating balanced proportions, selecting materials carefully and designing around how people live are more important than making every project share the same appearance. A building that responds to those things has a better chance of remaining relevant than one designed primarily around a passing trend.
 
 <br>
 
 ## **Using new tools without losing the architect**
 
-Of course, being a contemporary architect also means embracing the possibilities of the present.
+Of course, being a contemporary architect also means embracing the possibilities of the present. The tools available to architects have changed enormously.
 
 <br>
 
-The tools available to architects have changed enormously.
+Building information modelling, computational design and parametric modelling have already transformed how we develop, test and coordinate ideas. [Artificial intelligence](https://nellisarchitecture.com/news/ai-in-home-design-useful-or-hype/) is now introducing another set of possibilities. What interests me is not simply that technology allows us to do things faster. It is how creatively we can use it to explore ideas, understand problems and make better decisions.
 
 <br>
 
-Building information modelling, computational design and parametric modelling have already transformed how we develop, test and coordinate ideas.
+But I do not believe that having access to better tools automatically produces better architecture. You can have the most advanced software available and still design a building that does not respond to its site or the people who will use it.
 
 <br>
 
-[Artificial intelligence](https://nellisarchitecture.com/news/ai-in-home-design-useful-or-hype/) is now introducing another set of possibilities.
+Technology needs judgement. It needs curiosity. And, perhaps most importantly, it needs creativity. The architect still has to decide which questions are worth asking, which possibilities are worth exploring and when a particular design decision is appropriate.
 
 <br>
 
-What interests me is not simply that technology allows us to do things faster. It is how creatively we can use it to explore ideas, understand problems and make better decisions.
-
-<br>
-
-But I do not believe that having access to better tools automatically produces better architecture.
-
-<br>
-
-You can have the most advanced software available and still design a building that does not respond to its site or the people who will use it.
-
-<br>
-
-Technology needs judgement. It needs curiosity. And, perhaps most importantly, it needs creativity.
-
-<br>
-
-The architect still has to decide which questions are worth asking, which possibilities are worth exploring and when a particular design decision is appropriate.
-
-<br>
-
-That responsibility does not disappear because the tools become more sophisticated. In many ways, it becomes more important.
-
-<br>
-
-The opportunity is to combine the knowledge architecture has accumulated over centuries with new ways of thinking and working. Not to abandon one for the other.
+That responsibility does not disappear because the tools become more sophisticated. In many ways, it becomes more important. The opportunity is to combine the knowledge architecture has accumulated over centuries with new ways of thinking and working. Not to abandon one for the other.
 
 <br>
 
@@ -288,31 +156,15 @@ The opportunity is to combine the knowledge architecture has accumulated over ce
 
 ## **What makes architecture contemporary?**
 
-When I think about the architects whose work has influenced the profession, it is difficult to single out one person.
+When I think about the architects whose work has influenced the profession, it is difficult to single out one person. From Mies van der Rohe to Tadao Ando and Norman Foster, different generations have brought different ideas about what architecture could become.
 
 <br>
 
-From Mies van der Rohe to Tadao Ando and Norman Foster, different generations have brought different ideas about what architecture could become.
+What makes their work worth studying is not simply the appearance of the buildings. It is the thinking behind them. They worked with the materials, technologies and possibilities of their time while continuing to engage with fundamental architectural questions. That is something we should continue doing.
 
 <br>
 
-What makes their work worth studying is not simply the appearance of the buildings. It is the thinking behind them.
-
-<br>
-
-They worked with the materials, technologies and possibilities of their time while continuing to engage with fundamental architectural questions. That is something we should continue doing.
-
-<br>
-
-There will always be new materials, new technologies and new design trends. Buildings that look contemporary today will eventually become part of architectural history.
-
-<br>
-
-Some will age well. Others may begin to feel dated surprisingly quickly.
-
-<br>
-
-I suspect the difference will have less to do with whether they followed the visual language of their time and more to do with whether the underlying architecture was considered carefully.
+There will always be new materials, new technologies and new design trends. Buildings that look contemporary today will eventually become part of architectural history. Some will age well. Others may begin to feel dated surprisingly quickly. I suspect the difference will have less to do with whether they followed the visual language of their time and more to do with whether the underlying architecture was considered carefully.
 
 <br>
 
