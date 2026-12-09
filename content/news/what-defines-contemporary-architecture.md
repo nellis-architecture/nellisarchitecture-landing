@@ -14,11 +14,11 @@ hero: wp-content/uploads/news/12.jpg
 
 <br>
 
-When someone asks for contemporary architecture, there is often a fairly immediate image that comes to mind. **Large expanses of glass, clean lines, flat roofs, simple forms and buildings that look unmistakably new.**
+When someone asks for contemporary architecture, there is often a fairly immediate image that comes to mind. Large expanses of glass, clean lines, flat roofs, simple forms and buildings that look unmistakably new.
 
 <br>
 
-There is nothing necessarily wrong with any of those things. But somewhere along the way, we have started using the word contemporary to describe a particular appearance rather than a way of thinking about architecture. **I find that interesting because architecture has never really stood still.**
+There is nothing necessarily wrong with any of those things. But somewhere along the way, we have started using the word contemporary to describe a particular appearance rather than a way of thinking about architecture. I find that interesting because architecture has never really stood still.
 
 <br>
 
@@ -30,7 +30,7 @@ Even modern architecture, which we often use as another way of describing someth
 
 <br>
 
-So perhaps the more useful question is not what contemporary architecture looks like. *It is what it means to [practise architecture in the present](https://nellisarchitecture.com/studio/architecture-design/).* That is the question this piece answers: what sets a contemporary architect's approach apart.
+So perhaps the more useful question is not what contemporary architecture looks like. It is what it means to [practise architecture in the present](https://nellisarchitecture.com/studio/architecture-design/). That is the question this piece answers: what sets a contemporary architect's approach apart.
 
 <br>
 
