@@ -6504,6 +6504,13 @@ header {
   }
 }
 
+/* Post subheadings in Switzer Light, also when the editor makes them bold (LND-131). */
+/* !important: the global strong rule at the top of this file uses it. */
+.NewsContent :is(h2, h3),
+.NewsContent :is(h2, h3) :is(strong, b) {
+  font-weight: 300 !important;
+}
+
 .News .NewsBtn {
   font-size: 18px;
   line-height: 1.4;

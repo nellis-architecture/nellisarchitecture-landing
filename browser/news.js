@@ -158,3 +158,18 @@ test('news: a category page lists its posts; the post category link opens its pa
     });
   });
 });
+
+test('news: post subheadings are Switzer Light, also when bold (LND-131)', async () => {
+  const v = await visit('/news/top-interior-design-companies-dubai-guide/', DESKTOP);
+  await check(v, 'news-subheadings', async () => {
+    const fonts = await v.page.evaluate(() => [...document
+      .querySelectorAll('.NewsContent :is(h2, h3), .NewsContent :is(h2, h3) strong')]
+      .map((el) => {
+        const { fontWeight, fontFamily } = getComputedStyle(el);
+        return `${el.tagName} ${fontWeight} ${fontFamily}`;
+      }));
+    assert.ok(fonts.some((f) => f.startsWith('H2')) && fonts.some((f) => f.startsWith('H3')));
+    assert.ok(fonts.some((f) => f.startsWith('STRONG')));
+    fonts.forEach((f) => assert.match(f, /^\w+ 300 "?Switzer/));
+  });
+});

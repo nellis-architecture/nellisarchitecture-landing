@@ -18,5 +18,7 @@
   <script src="/admin/preview.js"></script>
   <!-- Preview pane: use the site's theme styles -->
   <script>CMS.registerPreviewStyle('/wp-content/themes/nellis/assets/scss/main.css');</script>
+  <!-- Preview pane: post subheadings in Switzer Light, the same as .NewsContent on the site (LND-131) -->
+  <script>CMS.registerPreviewStyle(':is(h2, h3), :is(h2, h3) :is(strong, b) { font-weight: 300 !important; }', { raw: true });</script>
 </body>
 </html>
