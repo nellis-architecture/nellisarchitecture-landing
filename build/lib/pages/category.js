@@ -52,8 +52,21 @@ function items(list, manifest) {
 /* One line "area, region" (no <br>), for the hub list. */
 const place = (p) => [p.area, p.region].filter((t) => t && t.trim()).join(', ');
 
-const hubAlt = (e) => e.p.card_alt
-  || `${e.name}, ${CATEGORIES[e.cat].label.toLowerCase()} project in ${place(e.p)}`;
+const hubAlt = (e) => {
+  if (e.p.card_alt) return e.p.card_alt;
+  const where = place(e.p);
+  const alt = `${e.name}, ${CATEGORIES[e.cat].label.toLowerCase()} project`;
+  return where ? `${alt} in ${where}` : alt;
+};
+
+/* The slash and the place after the name. Nothing when the project has no place. */
+const LOC_INDENT = `\n${' '.repeat(32)}`;
+const placeHtml = (p) => {
+  const where = place(p);
+  if (!where) return '';
+  return `${LOC_INDENT}<span aria-hidden="true">/</span>`
+    + `${LOC_INDENT}<span class="projectsList__loc">${escText(where)}</span>`;
+};
 
 /* The hub list: all items in the HTML. Items after HUB_PAGE wait for "View more" (JS only). */
 function hubList(list, manifest) {
@@ -66,7 +79,7 @@ function hubList(list, manifest) {
       src: listImage(e), alt: hubAlt(e), slot: 'card', cls: 'projectsList__img', priority: !i,
     }, manifest),
     NAME: escText(e.name),
-    PLACE: escText(place(e.p)),
+    PLACE: placeHtml(e.p),
     TYPE: escText(CATEGORIES[e.cat].label),
     NUM: `${String(i + 1).padStart(2, '0')} / ${total}`,
   })).join('\n');

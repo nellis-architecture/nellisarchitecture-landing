@@ -300,6 +300,17 @@ test('hubAlt: name, type and place; card_alt wins; the page escapes it', () => {
   assert.ok(own.includes('alt="C &amp; &quot;d&quot;"'));
 });
 
+test('a hub item without a place has no slash, no place and no "in" in the alt', () => {
+  const zoya = LIST.find((x) => x.name === 'Zoya');
+  const bare = { ...zoya, p: { ...zoya.p, area: '', region: '' } };
+  assert.equal(category.hubAlt(bare), 'Zoya, architecture project');
+  const html = render(hubContent, 'all', [bare]);
+  assert.ok(html.includes('<h3 class="projectsList__name">Zoya</h3>\n'));
+  assert.ok(!html.includes('<span aria-hidden="true">/</span>'));
+  assert.ok(!html.includes('projectsList__loc'));
+  assert.ok(html.includes('alt="Zoya, architecture project"'));
+});
+
 test('the 4 category pages keep their item markup and have no hub list', () => {
   CATEGORY_KEYS.forEach((cat) => {
     const html = render(fixture(), cat);
