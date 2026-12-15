@@ -1,5 +1,6 @@
 ---
-title: "How We Approach Dubai Villa Interior Design on Palm Jumeirah | Nellis Architecture"
+title: "How We Approach Dubai Villa Interior Design on Palm Jumeirah"
+seo_title: "How We Approach Dubai Villa Interior Design on Palm Jumeirah | Nellis Architecture"
 id: "1608"
 slug: "how-we-approach-dubai-villa-interior-design-on-palm-jumeirah-nellis-architecture"
 category: "interior-design"

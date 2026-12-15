@@ -1,5 +1,6 @@
 ---
-title: "Mediterranean-Inspired Luxury Home Design Dubai | Residential Architecture UAE | Nellis Architecture"
+title: "Mediterranean-Inspired Luxury Home Design Dubai"
+seo_title: "Mediterranean-Inspired Luxury Home Design Dubai | Residential Architecture UAE | Nellis Architecture"
 id: "1656"
 slug: "mediterranean-inspired-luxury-home-design-dubai-residential-architecture-uae-nellis-architecture"
 category: "villa-design-architecture"

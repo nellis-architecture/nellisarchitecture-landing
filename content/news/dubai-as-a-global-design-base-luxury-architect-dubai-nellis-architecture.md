@@ -1,5 +1,6 @@
 ---
-title: "Dubai as a Global Design Base | Luxury Architect Dubai | Nellis Architecture"
+title: "Dubai as a Global Design Base"
+seo_title: "Dubai as a Global Design Base | Luxury Architect Dubai | Nellis Architecture"
 id: "1805"
 slug: "dubai-as-a-global-design-base-luxury-architect-dubai-nellis-architecture"
 category: "dubai-lifestyle-trends"

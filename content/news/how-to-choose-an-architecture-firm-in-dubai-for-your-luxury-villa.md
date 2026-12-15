@@ -1,5 +1,6 @@
 ---
-title: "How to Choose an Architecture Firm in Dubai | Luxury Villa Design UAE | Nellis Architecture"
+title: "How to Choose an Architecture Firm in Dubai"
+seo_title: "How to Choose an Architecture Firm in Dubai | Luxury Villa Design UAE | Nellis Architecture"
 id: "1605"
 slug: "how-to-choose-an-architecture-firm-in-dubai-for-your-luxury-villa"
 category: "villa-design-architecture"

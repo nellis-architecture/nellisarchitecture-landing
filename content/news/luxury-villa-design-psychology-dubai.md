@@ -1,5 +1,6 @@
 ---
-title: "Behaviour-Led Luxury Home Design Dubai | Residential Architecture UAE | Nellis Architecture"
+title: "Behaviour-Led Luxury Home Design Dubai"
+seo_title: "Behaviour-Led Luxury Home Design Dubai | Residential Architecture UAE | Nellis Architecture"
 id: "1660"
 slug: "luxury-villa-design-psychology-dubai"
 category: "villa-design-architecture"

@@ -1,5 +1,6 @@
 ---
-title: "Architectural Design Across the UAE | Luxury Home Design Dubai | Nellis Architecture"
+title: "Architectural Design Across the UAE"
+seo_title: "Architectural Design Across the UAE | Luxury Home Design Dubai | Nellis Architecture"
 id: "1620"
 slug: "architectural-design-across-the-uae-luxury-home-design-dubai"
 category: "villa-design-architecture"

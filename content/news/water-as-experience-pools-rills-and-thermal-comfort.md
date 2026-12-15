@@ -1,5 +1,6 @@
 ---
-title: "Water as Experience | Pools, Rills and Thermal Comfort in Gulf Architecture | Nellis Architecture"
+title: "Water as Experience"
+seo_title: "Water as Experience | Pools, Rills and Thermal Comfort in Gulf Architecture | Nellis Architecture"
 id: "1071"
 slug: "water-as-experience-pools-rills-and-thermal-comfort"
 category: "landscape-outdoor-living"

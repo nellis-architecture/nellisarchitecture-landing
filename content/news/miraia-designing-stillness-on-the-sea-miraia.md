@@ -1,5 +1,6 @@
 ---
-title: "Designing Stillness on the Sea | 5-Star Single Residence Winner | Nellis Architecture"
+title: "Designing Stillness on the Sea"
+seo_title: "Designing Stillness on the Sea | 5-Star Single Residence Winner | Nellis Architecture"
 id: "1109"
 slug: "miraia-designing-stillness-on-the-sea-miraia"
 category: "villa-design-architecture"

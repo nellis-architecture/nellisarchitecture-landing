@@ -1,5 +1,6 @@
 ---
-title: "Architecture and Identity in the UAE | Contemporary Middle Eastern Design | Nellis Architecture"
+title: "Architecture and Identity in the UAE"
+seo_title: "Architecture and Identity in the UAE | Contemporary Middle Eastern Design | Nellis Architecture"
 id: "1826"
 slug: "how-architecture-in-the-uae-reflects-modern-regional-identity"
 category: "dubai-lifestyle-trends"

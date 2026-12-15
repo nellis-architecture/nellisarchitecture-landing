@@ -1,5 +1,6 @@
 ---
-title: "25 Questions: The Art of a Good Architectural Brief | Nellis Architecture"
+title: "25 Questions: The Art of a Good Architectural Brief"
+seo_title: "25 Questions: The Art of a Good Architectural Brief | Nellis Architecture"
 id: "1077"
 slug: "25-questions-the-art-of-a-good-brief"
 category: "villa-design-architecture"

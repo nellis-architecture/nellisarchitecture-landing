@@ -1,5 +1,6 @@
 ---
-title: "Future-Proofing a Palm Jumeirah Home | Luxury Villa Design Dubai | Nellis Architecture"
+title: "Future-Proofing a Palm Jumeirah Home"
+seo_title: "Future-Proofing a Palm Jumeirah Home | Luxury Villa Design Dubai | Nellis Architecture"
 id: "1248"
 slug: "future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture"
 category: "villa-design-architecture"

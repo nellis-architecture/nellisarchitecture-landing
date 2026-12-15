@@ -1,5 +1,6 @@
 ---
-title: "Miraia, Award-Winning 5-Star Single Residence | International Property Awards 2025"
+title: "Miraia, Award-Winning 5-Star Single Residence"
+seo_title: "Miraia, Award-Winning 5-Star Single Residence | International Property Awards 2025"
 id: "1000"
 slug: "miraia-award-winning-5-star-single-residence-international-property-awards-2025"
 category: "studio-news-culture"

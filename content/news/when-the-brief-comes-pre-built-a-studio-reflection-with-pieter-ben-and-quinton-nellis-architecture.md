@@ -1,5 +1,6 @@
 ---
-title: "When the Brief Comes Pre-Built. A studio reflection with Pieter, Ben and Quinton | Nellis Architecture"
+title: "When the Brief Comes Pre-Built. A studio reflection with Pieter, Ben and Quinton"
+seo_title: "When the Brief Comes Pre-Built. A studio reflection with Pieter, Ben and Quinton | Nellis Architecture"
 id: "977"
 slug: "when-the-brief-comes-pre-built-a-studio-reflection-with-pieter-ben-and-quinton-nellis-architecture"
 category: "studio-news-culture"

@@ -1,5 +1,6 @@
 ---
-title: "Common Mistakes When Building High-End Homes in Dubai | Luxury Villa Design | Nellis Architecture"
+title: "Common Mistakes When Building High-End Homes in Dubai"
+seo_title: "Common Mistakes When Building High-End Homes in Dubai | Luxury Villa Design | Nellis Architecture"
 id: "1182"
 slug: "common-mistakes-when-building-high-end-homes-in-dubai"
 category: "villa-design-architecture"

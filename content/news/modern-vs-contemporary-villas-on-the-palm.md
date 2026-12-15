@@ -1,5 +1,6 @@
 ---
-title: "Modern vs Contemporary Villas on the Palm | Luxury Villa Design Dubai | Nellis Architecture"
+title: "Modern vs Contemporary Villas on the Palm"
+seo_title: "Modern vs Contemporary Villas on the Palm | Luxury Villa Design Dubai | Nellis Architecture"
 id: "1341"
 slug: "modern-vs-contemporary-villas-on-the-palm"
 category: "villa-design-architecture"

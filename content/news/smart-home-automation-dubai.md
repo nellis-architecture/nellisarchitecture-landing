@@ -1,5 +1,6 @@
 ---
-title: "Smart Home Automation Dubai | What Belongs in a Luxury Villa | Nellis Architecture"
+title: "Smart Home Automation Dubai"
+seo_title: "Smart Home Automation Dubai | What Belongs in a Luxury Villa | Nellis Architecture"
 id: "1794"
 slug: "smart-home-automation-dubai"
 category: "dubai-lifestyle-trends"

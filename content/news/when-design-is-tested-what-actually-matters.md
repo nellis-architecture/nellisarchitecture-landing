@@ -1,5 +1,6 @@
 ---
-title: "When Design Is Tested What Actually Matters | Luxury Villa Design Dubai | Nellis Architecture"
+title: "When Design Is Tested What Actually Matters"
+seo_title: "When Design Is Tested What Actually Matters | Luxury Villa Design Dubai | Nellis Architecture"
 id: "1642"
 slug: "when-design-is-tested-what-actually-matters"
 category: "villa-design-architecture"

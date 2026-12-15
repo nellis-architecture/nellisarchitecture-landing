@@ -1,5 +1,6 @@
 ---
-title: "Indoor–Outdoor Living in the Gulf | Climate, Shading and Landscape | Nellis Architecture"
+title: "Indoor–Outdoor Living in the Gulf"
+seo_title: "Indoor–Outdoor Living in the Gulf | Climate, Shading and Landscape | Nellis Architecture"
 id: "1114"
 slug: "indoor-outdoor-living-in-the-gulf-climate-shading-and-landscape-nellis-architecture"
 category: "landscape-outdoor-living"

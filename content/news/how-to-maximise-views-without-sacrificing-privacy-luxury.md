@@ -1,5 +1,6 @@
 ---
-title: "How to Maximise Views Without Sacrificing Privacy | Luxury Villa Design Dubai | Nellis Architecture"
+title: "How to Maximise Views Without Sacrificing Privacy"
+seo_title: "How to Maximise Views Without Sacrificing Privacy | Luxury Villa Design Dubai | Nellis Architecture"
 id: "1304"
 slug: "how-to-maximise-views-without-sacrificing-privacy-luxury"
 category: "villa-design-architecture"

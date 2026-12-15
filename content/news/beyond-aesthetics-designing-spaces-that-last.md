@@ -1,5 +1,6 @@
 ---
-title: "Beyond Aesthetics: Designing Spaces That Last | Luxury Home Design Dubai | Nellis Architecture"
+title: "Beyond Aesthetics: Designing Spaces That Last"
+seo_title: "Beyond Aesthetics: Designing Spaces That Last | Luxury Home Design Dubai | Nellis Architecture"
 id: "1632"
 slug: "beyond-aesthetics-designing-spaces-that-last"
 category: "villa-design-architecture"
