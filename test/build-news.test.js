@@ -119,6 +119,16 @@ test('inlineMd keeps safe link schemes and drops the link of other schemes', () 
     .forEach((h) => assert.equal(inlineMd(`[t](${h})`), 't'));
 });
 
+test('mdToHtml drops a blank line typed in the CMS, keeps a line break in text (LND-132)', () => {
+  assert.equal(
+    mdToHtml('One\n\n<br>\n\n## Two\n\n<br/>\n\n&nbsp;\n\nThree'),
+    '<p>One</p>\n<h2>Two</h2>\n<p>Three</p>',
+  );
+  assert.equal(mdToHtml('One<br>\nTwo'), '<p>One<br> Two</p>');
+  assert.equal(mdToHtml('One\n\n**\u00a0**\n\nTwo'), '<p>One</p>\n<p>Two</p>');
+  assert.equal(mdToHtml('One\n\n**&nbsp;**\n\n---\n\nTwo'), '<p>One</p>\n<hr />\n<p>Two</p>');
+});
+
 test('mdToHtml reads "* " lists as the CMS rich-text editor saves them, not *italic* lines', () => {
   const list = '<ul><li>one</li><li><a href="#t">two</a></li></ul>';
   assert.equal(mdToHtml('* one\n* [two](#t)'), list);

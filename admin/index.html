@@ -20,5 +20,7 @@
   <script>CMS.registerPreviewStyle('/wp-content/themes/nellis/assets/scss/main.css');</script>
   <!-- Preview pane: post subheadings in Switzer Light, the same as .NewsContent on the site (LND-131) -->
   <script>CMS.registerPreviewStyle(':is(h2, h3), :is(h2, h3) :is(strong, b) { font-weight: 300 !important; }', { raw: true });</script>
+  <!-- Preview pane: one blank line after each paragraph and list, the same as .NewsContent on the site (LND-132) -->
+  <script>CMS.registerPreviewStyle('p, ul, ol { margin: 0 0 1.3em; line-height: 1.3; }', { raw: true });</script>
 </body>
 </html>

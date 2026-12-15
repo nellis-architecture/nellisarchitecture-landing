@@ -173,3 +173,35 @@ test('news: post subheadings are Switzer Light, also when bold (LND-131)', async
     fonts.forEach((f) => assert.match(f, /^\w+ 300 "?Switzer/));
   });
 });
+
+const SPACED = [
+  '/news/top-interior-design-companies-dubai-guide/',
+  '/news/modern-vs-contemporary-villas-on-the-palm/',
+  POST,
+];
+
+SPACED.forEach((post) => {
+  test(`news: one blank line after paragraphs, also above headings (LND-132) ${post}`, async () => {
+    const v = await visit(post, DESKTOP);
+    await check(v, 'news-spacing', async () => {
+      const gaps = await v.page.evaluate(() => {
+        const kids = [...document.querySelector('.NewsContent').children];
+        const gapsAfter = (is) => [...new Set(kids
+          .filter((e, i) => e.tagName === 'P' && kids[i + 1] && is(kids[i + 1].tagName))
+          .map((e) => Math.round(e.nextElementSibling.getBoundingClientRect().top
+            - e.getBoundingClientRect().bottom)))];
+        return {
+          line: Math.round(parseFloat(getComputedStyle(kids[0]).lineHeight)),
+          blank: kids.filter((e) => e.tagName === 'P' && !e.textContent.trim()
+            && !e.querySelector('img, picture')).length,
+          pp: gapsAfter((t) => t === 'P'),
+          ph: gapsAfter((t) => /^H[23]$/.test(t)),
+        };
+      });
+      assert.equal(gaps.blank, 0);
+      assert.equal(gaps.pp.length, 1, `paragraph gaps: ${gaps.pp}`);
+      assert.deepEqual(gaps.ph, gaps.pp);
+      assert.ok(Math.abs(gaps.pp[0] - gaps.line) <= 1, `gap ${gaps.pp[0]}, line ${gaps.line}`);
+    });
+  });
+});
