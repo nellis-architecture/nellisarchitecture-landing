@@ -1,5 +1,6 @@
 ---
-title: "What Makes a Palm Villa Truly Luxury | Luxury Villa Design Dubai | Nellis Architecture"
+title: "What Makes a Palm Villa Truly Luxury"
+seo_title: "What Makes a Palm Villa Truly Luxury | Luxury Villa Design Dubai | Nellis Architecture"
 id: "1356"
 slug: "what-makes-a-palm-villa-truly-luxury"
 category: "villa-design-architecture"
@@ -14,7 +15,7 @@ hero_alt: "architect Dubai, architectural firm Dubai, modern villa architecture 
 
  
 
-Luxury on Palm Jumeirah is often misunderstood. It is easy to assume that scale, budget or location alone define a luxury villa. In reality, true luxury emerges from restraint, clarity and craft. It is shaped by how a home responds to climate, lifestyle and longevity rather than how loudly it announces itself.            As a Dubai based architectural firm working across Palm Jumeirah and the wider UAE, we see luxury not as an aesthetic category, but as a design discipline. One that demands careful decision making at every stage of the process, from early site studies to the final detailing of joinery and stone. A luxury villa should feel effortless. That effortlessness is the result of considered architecture, integrated interiors and a deep understanding of how people live within these homes over time.
+Luxury on Palm Jumeirah is often misunderstood. It is easy to assume that scale, budget or location alone define a luxury villa. In reality, true luxury emerges from restraint, clarity and craft. It is shaped by how a home responds to climate, lifestyle and longevity rather than how loudly it announces itself. As a Dubai based architectural firm working across Palm Jumeirah and the wider UAE, we see luxury not as an aesthetic category, but as a design discipline. One that demands careful decision making at every stage of the process, from early site studies to the final detailing of joinery and stone. A luxury villa should feel effortless. That effortlessness is the result of considered architecture, integrated interiors and a deep understanding of how people live within these homes over time.
 
 #### 
 
