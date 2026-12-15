@@ -204,3 +204,39 @@ SWEEP.forEach((where) => {
       });
     });
   });
+
+/* LND-137: the hub heading and intro from the approved design. */
+const hubText = (v) => v.page.evaluate(() => {
+  const title = document.querySelector('.projectsHub .categoryTitle');
+  const intro = document.querySelector('.projectsHub .categoryIntro');
+  const t = getComputedStyle(title);
+  return {
+    weight: t.fontWeight,
+    size: parseFloat(t.fontSize),
+    lines: Math.round(title.getBoundingClientRect().height / parseFloat(t.lineHeight)),
+    intro: parseFloat(getComputedStyle(intro).fontSize),
+    width: window.innerWidth,
+  };
+});
+
+test('pages: the /projects/ hub heading and intro (desktop)', async () => {
+  const v = await visit('/projects/', DESKTOP);
+  await check(v, 'pages-hub-heading-desktop', async () => {
+    const s = await hubText(v);
+    assert.equal(s.weight, '100');
+    assert.equal(s.size, 36);
+    assert.ok(s.lines <= 3, `${s.lines} lines`);
+    assert.equal(s.intro, 14.5);
+  });
+});
+
+test('pages: the /projects/ hub heading and intro (mobile)', async () => {
+  const v = await visit('/projects/', MOBILE);
+  await check(v, 'pages-hub-heading-mobile', async () => {
+    const s = await hubText(v);
+    const want = Math.min(26, Math.max(17, 0.052 * s.width));
+    assert.ok(Math.abs(s.size - want) <= 0.5, `${s.size} vs ${want}`);
+    assert.equal(s.weight, '100');
+    assert.equal(s.intro, 14);
+  });
+});

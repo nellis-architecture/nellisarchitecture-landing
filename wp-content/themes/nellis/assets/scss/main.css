@@ -7263,4 +7263,37 @@ h5, h6 {
     font-size: 20px;
   }
 }
+
+/* Projects hub heading and intro (LND-137). */
+.projectsHub .categoryTitle {
+  max-width: 22em;
+  margin: 20px 0 0;
+  font-size: clamp(24px, 2.5vw, 46px);
+  font-weight: 100;
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #004331;
+}
+
+.projectsHub .categoryIntro {
+  max-width: none;
+  margin-top: 24px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(0, 47, 34, 0.62);
+  text-wrap: balance;
+}
+
+@media screen and (max-width: 759px) {
+  .projectsHub .categoryTitle {
+    font-size: clamp(17px, 5.2vw, 26px);
+  }
+
+  .projectsHub .categoryIntro {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
 /*# sourceMappingURL=main.css.map */

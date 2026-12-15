@@ -129,6 +129,7 @@ function render(content, {
       NAV: navPlain(site.nav),
       AFFILIATIONS: affiliations(site.affiliations, '    '),
       ...emailTokens(site),
+      HUB_CLASS: page.category === HUB ? ' projectsHub' : '',
       CRUMBS: crumbs(page.category, label),
       H1: escText(content.h1),
       INTRO: escText(content.intro),

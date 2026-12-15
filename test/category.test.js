@@ -199,3 +199,27 @@ test('the hub head has its own SEO tags and an absolute og:image', () => {
   assert.equal(count(html, 'property="og:image"'), 1);
   assert.ok(html.includes(`<meta property="og:image" content="${DOMAIN}${listImage(LIST[0])}">`));
 });
+
+test('the hub main has projectsHub and shows the h1 and intro once (LND-137)', () => {
+  const html = render(hubContent, 'all');
+  const { h1, intro, seo } = hubContent;
+  assert.equal(count(html, '<main class="center categoryPage projectsHub">'), 1);
+  assert.equal(count(html, '<h1'), 1);
+  assert.ok(html.includes(`<h1 class="visually-hidden">${escText(h1)}</h1>`));
+  assert.ok(html.includes(`<h2 class="categoryTitle">${escText(h1)}</h2>`));
+  assert.ok(html.includes(`<p class="categoryIntro">${escText(intro)}</p>`));
+  assert.equal(seo.title, 'Modern Villa Design, Luxury Villas Design | Nellis Architecture');
+  assert.ok(html.includes(`<title>${escText(seo.title)}</title>`));
+  assert.ok(!html.includes(`<title>${escText(h1)}`));
+  assert.ok(html.includes('<meta name="description" content="Browse 31 modern villa design '
+    + 'projects by Nellis Architecture, from luxury villas on Palm Jumeirah and Emirates Hills '
+    + 'to interiors and landscape work." />'));
+});
+
+test('the 4 category pages have no projectsHub class', () => {
+  CATEGORY_KEYS.forEach((cat) => {
+    const html = render(fixture(), cat);
+    assert.equal(count(html, '<main class="center categoryPage">'), 1, cat);
+    assert.ok(!html.includes('projectsHub'), cat);
+  });
+});
