@@ -75,15 +75,18 @@ function blockToHtml(b, manifest, ids) {
   return `<p>${inlineMd(b.replace(/\n/g, ' '), manifest)}</p>\n`;
 }
 
-/* A blank line typed in the CMS: a block of only <br>, &nbsp; (or the character) and bold or italic marks.
+/* A blank line typed in the CMS: a block of only <br>, &nbsp; (or the character)
+   and bold or italic marks.
    The build drops it: the post CSS sets the gaps (LND-132). */
 const BLANK = /^(?=[\s\S]*(?:<br|&nbsp;|\u00a0))(?:<br\s*\/?>|&nbsp;|[*_]|\s)*$/i;
+/* An empty heading saved by the CMS: only # signs (LND-133). */
+const EMPTY_HEADING = /^#{1,6}$/;
 
 /* ids: give each heading an id (the privacy page links its contents to them). */
 function mdToHtml(md, manifest = {}, { ids = false } = {}) {
   return md.split(/\n{2,}/)
     .map((b) => b.trim())
-    .filter((b) => b && !BLANK.test(b))
+    .filter((b) => b && !BLANK.test(b) && !EMPTY_HEADING.test(b))
     .map((b) => blockToHtml(b, manifest, ids))
     .join('')
     .trim();

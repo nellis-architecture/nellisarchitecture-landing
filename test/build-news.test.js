@@ -129,6 +129,14 @@ test('mdToHtml drops a blank line typed in the CMS, keeps a line break in text (
   assert.equal(mdToHtml('One\n\n**&nbsp;**\n\n---\n\nTwo'), '<p>One</p>\n<hr />\n<p>Two</p>');
 });
 
+test('mdToHtml drops an empty heading saved by the CMS (LND-133)', () => {
+  assert.equal(
+    mdToHtml('One\n\n####\n\n### Two\n\n#\n\nThree'),
+    '<p>One</p>\n<h3>Two</h3>\n<p>Three</p>',
+  );
+  assert.equal(mdToHtml('#### Four'), '<h4>Four</h4>');
+});
+
 test('mdToHtml reads "* " lists as the CMS rich-text editor saves them, not *italic* lines', () => {
   const list = '<ul><li>one</li><li><a href="#t">two</a></li></ul>';
   assert.equal(mdToHtml('* one\n* [two](#t)'), list);
