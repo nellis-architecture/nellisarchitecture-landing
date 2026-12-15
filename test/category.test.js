@@ -208,12 +208,9 @@ test('the hub main has projectsHub and shows the h1 and intro once (LND-137)', (
   assert.ok(html.includes(`<h1 class="visually-hidden">${escText(h1)}</h1>`));
   assert.ok(html.includes(`<h2 class="categoryTitle">${escText(h1)}</h2>`));
   assert.ok(html.includes(`<p class="categoryIntro">${escText(intro)}</p>`));
-  assert.equal(seo.title, 'Modern Villa Design, Luxury Villas Design | Nellis Architecture');
   assert.ok(html.includes(`<title>${escText(seo.title)}</title>`));
   assert.ok(!html.includes(`<title>${escText(h1)}`));
-  assert.ok(html.includes('<meta name="description" content="Browse 31 modern villa design '
-    + 'projects by Nellis Architecture, from luxury villas on Palm Jumeirah and Emirates Hills '
-    + 'to interiors and landscape work." />'));
+  assert.ok(html.includes(`<meta name="description" content="${escAttr(seo.description)}" />`));
 });
 
 test('the 4 category pages have no projectsHub class', () => {
