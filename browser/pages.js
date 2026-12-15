@@ -77,12 +77,48 @@ const SWEEP = ['/', '/projects/', ...CATEGORY_KEYS.map((cat) => `/projects/${cat
 const VIEWPORTS = [['desktop', DESKTOP], ['mobile', MOBILE]];
 
 VIEWPORTS.forEach(([label, viewport]) => {
-  test(`pages: /projects/ hub grid (${label})`, async () => {
+  test(`pages: /projects/ hub list, View more (${label})`, async () => {
     const v = await visit('/projects/', viewport);
     await check(v, `pages-hub-${label}`, async () => {
-      const count = await v.page.evaluate(() => document
-        .querySelectorAll('.center .container .project__item').length);
-      assert.equal(count, LIST.length);
+      const { page } = v;
+      await page.waitForSelector('.projectsList.is-ready');
+      const state = () => page.evaluate(() => ({
+        visible: [...document.querySelectorAll('.projectsList__item')]
+          .filter((el) => el.offsetParent !== null).length,
+        count: document.querySelector('.projectsMore__count').textContent,
+        button: document.querySelector('.projectsMore__btn').hidden,
+      }));
+      const total = LIST.length;
+      assert.deepEqual(await state(), {
+        visible: 12, count: `12 of ${total} projects`, button: false,
+      });
+      const h2 = await page.evaluate(() => {
+        const box = document.querySelector('.projectsList > h2').getBoundingClientRect();
+        return [box.width, box.height];
+      });
+      assert.deepEqual(h2, [1, 1]);
+      const boxes = await page.evaluate(() => [...document
+        .querySelectorAll('.projectsList__item:not(.projectsList__item--more)')].map((item) => {
+        const media = item.querySelector('.projectsList__media').getBoundingClientRect();
+        const img = item.querySelector('img').getBoundingClientRect();
+        return [media.width / media.height, Math.round(img.width - media.width),
+          Math.round(img.height - media.height)];
+      }));
+      boxes.forEach(([ratio, dw, dh], i) => {
+        assert.ok(Math.abs(ratio - 16 / 9) < 0.02, `item ${i + 1}: ratio ${ratio}`);
+        assert.deepEqual([dw, dh], [0, 0], `item ${i + 1}: the image fills the box`);
+      });
+      await page.click('.projectsMore__btn');
+      assert.deepEqual(await state(), {
+        visible: 24, count: `24 of ${total} projects`, button: false,
+      });
+      const focused = await page.evaluate(() => document.activeElement
+        === document.querySelectorAll('.projectsList__item')[12].querySelector('a'));
+      assert.ok(focused);
+      await page.click('.projectsMore__btn');
+      assert.deepEqual(await state(), {
+        visible: total, count: `All ${total} projects shown`, button: true,
+      });
     });
   });
 
@@ -113,6 +149,48 @@ VIEWPORTS.forEach(([label, viewport]) => {
         assert.deepEqual(links, MENU);
       });
     });
+  });
+});
+
+/* Opacity and transform of the hub list item n (0-based). */
+const itemStyle = (page, n) => page.evaluate((i) => {
+  const style = getComputedStyle(document.querySelectorAll('.projectsList__item')[i]);
+  return [style.opacity, style.transform];
+}, n);
+
+test('pages: /projects/ hub list reveal and image zoom', async () => {
+  const v = await visit('/projects/');
+  await check(v, 'pages-hub-reveal', async () => {
+    const { page } = v;
+    await page.waitForSelector('.projectsList.is-ready');
+    assert.deepEqual(await itemStyle(page, 0), ['1', 'none']);
+    assert.equal((await itemStyle(page, 2))[0], '0');
+    await page.evaluate(() => document.querySelectorAll('.projectsList__item')[2]
+      .scrollIntoView({ block: 'center' }));
+    await page.waitForFunction(() => getComputedStyle(document
+      .querySelectorAll('.projectsList__item')[2]).opacity === '1');
+    assert.equal((await itemStyle(page, 2))[1], 'none');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.hover('.projectsList__item:first-of-type .projectsList__media');
+    await page.waitForFunction(() => getComputedStyle(document
+      .querySelector('.projectsList__img')).transform.startsWith('matrix(1.035'));
+  });
+});
+
+test('pages: /projects/ hub list with reduced motion shows the items at once', async () => {
+  const v = await visit('/projects/', DESKTOP, { reducedMotion: 'reduce' });
+  await check(v, 'pages-hub-reduced-motion', async () => {
+    await v.page.waitForSelector('.projectsList.is-ready');
+    assert.deepEqual(await itemStyle(v.page, 2), ['1', 'none']);
+    assert.deepEqual(await itemStyle(v.page, 11), ['1', 'none']);
+  });
+});
+
+test('pages: /projects/ hub list without JS shows all projects', async () => {
+  const v = await visit('/projects/', DESKTOP, { javaScriptEnabled: false });
+  await check(v, 'pages-hub-no-js', async () => {
+    assert.equal(await v.page.locator('.projectsList__item:visible').count(), LIST.length);
+    assert.equal(await v.page.locator('.projectsMore').isVisible(), false);
   });
 });
 

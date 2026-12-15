@@ -23,13 +23,14 @@ news/<slug>/index.html                                             # 58 articles
 news/category/<slug>/index.html                                    # 5 news category pages (generated)
 people/<slug>/index.html                                             # author pages (generated, only for authors of a post)
 <slug>/index.html                                                  # landing pages (generated from content/landing/*.md)
-projects/index.html                                                # projects hub: all projects + category links (generated)
+projects/index.html                                                # projects hub: category links + all projects list, 12 at a time (generated)
 projects/<category>/index.html                                     # 4 category pages (generated)
 projects/<category>/<slug>/index.html                              # project pages (generated from content/projects/*.json)
 wp-content/                                                        # theme assets + images
 data/                 # static "backend", generated: search index, filters, news JSON
 js/static-backend.js  # intercepts the theme's old AJAX calls, serves data/ instead
 js/project-switch.js  # project pages: switch the open project in place
+js/projects-list.js   # projects hub: View more projects, the reveal of the list items
 content/news/*.md     # news source of truth (edited via the CMS)
 content/pages/*.json  # page content source of truth (edited via the CMS)
 content/pages/*.md    # text pages (privacy): front matter + markdown, first "# " line = title

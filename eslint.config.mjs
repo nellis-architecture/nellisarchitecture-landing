@@ -23,6 +23,7 @@ export default [
       '!js/',
       '!js/static-backend.js',
       '!js/project-switch.js',
+      '!js/projects-list.js',
       '!js/forms.js',
       '!js/consent.js',
       '!test/',

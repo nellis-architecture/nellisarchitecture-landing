@@ -15,6 +15,8 @@ const { picture, readManifest } = require('../images');
 /* The /projects/ hub uses this module with category 'all'. */
 const HUB = 'all';
 const HUB_HREF = '/projects/';
+/* The hub shows this many projects; "View more projects" adds the same number. */
+const HUB_PAGE = 12;
 const IND = ' '.repeat(20);
 const SEP = '<span aria-hidden="true">›</span>';
 
@@ -45,6 +47,33 @@ function items(list, manifest) {
     NAME: escText(e.name),
     LOCATION: location(e.p),
   })).join('\n');
+}
+
+/* One line "area, region" (no <br>), for the hub list. */
+const place = (p) => [p.area, p.region].filter((t) => t && t.trim()).join(', ');
+
+const hubAlt = (e) => e.p.card_alt
+  || `${e.name}, ${CATEGORIES[e.cat].label.toLowerCase()} project in ${place(e.p)}`;
+
+/* The hub list: all items in the HTML. Items after HUB_PAGE wait for "View more" (JS only). */
+function hubList(list, manifest) {
+  const tpl = loadPartial('projects-list-item');
+  const total = list.length;
+  const rows = list.map((e, i) => fill(tpl, {
+    MORE: i < HUB_PAGE ? '' : ' projectsList__item--more',
+    HREF: escAttr(e.url),
+    IMG: picture({
+      src: listImage(e), alt: hubAlt(e), slot: 'card', cls: 'projectsList__img', priority: !i,
+    }, manifest),
+    NAME: escText(e.name),
+    PLACE: escText(place(e.p)),
+    TYPE: escText(CATEGORIES[e.cat].label),
+    NUM: `${String(i + 1).padStart(2, '0')} / ${total}`,
+  })).join('\n');
+  return fill(loadPartial('projects-list'), {
+    ITEMS: rows,
+    COUNT: total > HUB_PAGE ? `${HUB_PAGE} of ${total} projects` : `All ${total} projects shown`,
+  });
 }
 
 const labelOf = (cat) => (cat === HUB ? 'Projects' : CATEGORIES[cat].label);
@@ -134,12 +163,12 @@ function render(content, {
       H1: escText(content.h1),
       INTRO: escText(content.intro),
       CATEGORY_LINKS: categoryLinks(page.category),
-      ITEMS: items(list, manifest),
+      ITEMS: page.category === HUB ? hubList(list, manifest) : items(list, manifest),
     }),
     footer(site),
   ].join('\n');
 }
 
 module.exports = {
-  render, members, location,
+  render, members, location, place, hubAlt,
 };

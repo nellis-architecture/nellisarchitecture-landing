@@ -132,7 +132,6 @@ test('home: /#<category> redirects to the category page', async () => {
 
 const CARD_PAGES = [
   ['/', PROJECTS],
-  ['/projects/', PROJECTS],
   ['/projects/architecture/',
     filterHrefs('architecture_0.html').length + filterHrefs('architecture_1.html').length],
   ['/projects/architecture/zoya/', PROJECTS],
