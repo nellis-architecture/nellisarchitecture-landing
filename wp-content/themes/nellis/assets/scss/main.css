@@ -6511,9 +6511,9 @@ header {
   font-weight: 300 !important;
 }
 
-/* One blank line (1.3em = the line height) after each paragraph and list, so also above a subheading (LND-132). */
+/* One blank line (1lh: the line height of the block) after each paragraph and list, so also above a subheading (LND-132). */
 .NewsContent > :is(p, ul, ol) {
-  margin-bottom: 1.3em;
+  margin-bottom: 1lh;
 }
 
 .News .NewsBtn {
