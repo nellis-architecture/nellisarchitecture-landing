@@ -250,6 +250,17 @@ test('the hub list: View more with its step, then the dots of Home', () => {
   assert.equal(count(html, '<script src="/js/projects-list.js" defer></script>'), 1);
 });
 
+test('the hub sidebar lists the project types in the order of Home', () => {
+  const side = render(hubContent, 'all').split('aria-label="Project types">')[1].split('</nav>')[0];
+  assert.ok(side.includes('<a class="categoryActive" aria-current="page">All</a>'));
+  assert.deepEqual([...side.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]), [
+    ['/projects/architecture/', 'Architecture'], ['/projects/master-planning/', 'Master Planning'],
+    ['/projects/interior-design/', 'Interior Design'], ['/projects/landscape/', 'Landscape'],
+  ]);
+  assert.ok(render(hubContent, 'all').includes(`(Projects ${LIST.length})</span>`));
+  CATEGORY_KEYS.forEach((cat) => assert.ok(!render(fixture(), cat).includes('hubTypes'), cat));
+});
+
 test('place: one line, no empty part, no <br>', () => {
   assert.equal(category.place({ area: 'Palm', region: 'Dubai, UAE' }), 'Palm, Dubai, UAE');
   assert.equal(category.place({ area: '', region: 'Dubai, UAE' }), 'Dubai, UAE');

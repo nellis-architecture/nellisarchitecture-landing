@@ -242,6 +242,39 @@ const pageEnd = (page, up) => page.evaluate(async (by) => {
   });
 });
 
+[[1900, 950], [1280, 800]].forEach(([width, height]) => {
+  test(`pages: the sidebar list of /projects/ looks as on Home (${width})`, async () => {
+    const side = async (where) => {
+      const v = await visit(where, { width, height });
+      let got;
+      await check(v, `pages-hub-side${where.replace(/\//g, '-')}${width}`, async () => {
+        got = await v.page.evaluate(() => [...document
+          .querySelectorAll('.leftbar .allproject, .leftbar .nav__project_item a')].map((el) => {
+          const r = el.getBoundingClientRect();
+          const s = getComputedStyle(el);
+          return [el.textContent.trim().toLowerCase(), Math.round(r.left), Math.round(r.top),
+            s.fontSize, s.fontWeight, s.letterSpacing, s.color];
+        }));
+      });
+      return got;
+    };
+    const want = await side('/');
+    assert.equal(want.length, 6);
+    assert.deepEqual(await side('/projects/'), want);
+  });
+});
+
+[[1180, true], [1179, false]].forEach(([width, inSide]) => {
+  test(`pages: /projects/ shows the project types once (${width})`, async () => {
+    const v = await visit('/projects/', { width, height: 800 });
+    await check(v, `pages-hub-types-${width}`, async () => {
+      const shown = (label) => v.page.locator(`nav[aria-label="${label}"]`).isVisible();
+      assert.equal(await shown('Project types'), inSide);
+      assert.equal(await shown('Categories'), !inSide);
+    });
+  });
+});
+
 test('pages: /projects/ hub keyboard focus in the footer shows the footer', async () => {
   const v = await visit('/projects/');
   await check(v, 'pages-hub-footer-focus', async () => {

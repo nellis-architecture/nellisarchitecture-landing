@@ -7385,7 +7385,16 @@ h5, h6 {
   }
 }
 
+/* The sidebar list has the line distance of Home, also without the sub-lists of Home. */
+.hubTypes .nav__project_item:nth-child(n + 3) {
+  margin-top: 11px;
+}
+
 @media (min-width: 1180px) {
+  .projectsHub [aria-label="Categories"] {
+    display: none;
+  }
+
   .projectsHub.is-ready ~ #foot {
     position: fixed;
     top: calc(100% - 280px);

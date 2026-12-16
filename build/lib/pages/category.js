@@ -66,6 +66,14 @@ const hubList = (list, manifest) => fill(loadPartial('projects-list'), {
   STEP: HUB_PAGE,
 });
 
+/* The project types in the sidebar, in the order and with the look of Home. */
+const SIDE_KEYS = ['architecture', 'master-planning', 'interior-design', 'landscape'];
+const sideLinks = (total) => fill(loadPartial('projects-side'), {
+  PROJECT_COUNT: total,
+  ITEMS: SIDE_KEYS.map((k) => `${' '.repeat(32)}<li class="nav__project_item">`
+    + `<a href="${escAttr(categoryHref(k))}">${escText(CATEGORIES[k].label)}</a></li>`).join('\n'),
+});
+
 const labelOf = (cat) => (cat === HUB ? 'Projects' : CATEGORIES[cat].label);
 
 /* Breadcrumb after Home. Hub: Projects is the current page. */
@@ -75,7 +83,7 @@ function crumbs(cat, label) {
   return `${IND}<a href="${HUB_HREF}">Projects</a> ${SEP}\n${current}`;
 }
 
-/* Hub only: links to the category pages. Category pages: empty. */
+/* Hub only: links to the category pages, where the sidebar has no list (below 1180 px). */
 function categoryLinks(cat) {
   if (cat !== HUB) return '';
   const links = CATEGORY_KEYS.map((k) => `${IND}<a href="${escAttr(categoryHref(k))}">`
@@ -149,6 +157,7 @@ function render(content, {
       AFFILIATIONS: affiliations(site.affiliations, '    '),
       ...emailTokens(site),
       HUB_CLASS: page.category === HUB ? ' projectsHub' : '',
+      SIDE: page.category === HUB ? sideLinks(list.length) : '',
       CRUMBS: crumbs(page.category, label),
       H1: escText(content.h1),
       INTRO: escText(content.intro),
