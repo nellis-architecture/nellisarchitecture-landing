@@ -31,6 +31,7 @@ data/                 # static "backend", generated: search index, filters, news
 js/static-backend.js  # intercepts the theme's old AJAX calls, serves data/ instead
 js/project-switch.js  # project pages: switch the open project in place
 js/projects-list.js   # projects hub: View more projects, the slide at the page end
+js/explore.js         # projects hub: the Explore by category slides
 js/film.js            # Home: the film opening
 content/news/*.md     # news source of truth (edited via the CMS)
 content/pages/*.json  # page content source of truth (edited via the CMS)

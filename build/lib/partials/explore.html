@@ -1,0 +1,20 @@
+                <section class="explore" aria-labelledby="explore-title">
+                    <div class="explore__head">
+                        <h2 class="explore__label" id="explore-title">Explore by category</h2>
+                        <div class="explore__controls" hidden>
+                            <span class="explore__count">1 / {{TOTAL}}</span>
+                            <button type="button" class="explore__arrow" data-step="-1" aria-label="Previous">←</button>
+                            <button type="button" class="explore__arrow" data-step="1" aria-label="Next">→</button>
+                        </div>
+                    </div>
+                    <div class="explore__track">
+{{SLIDES}}
+                    </div>
+                    <div class="explore__foot">
+                        <div class="explore__controls" hidden>
+{{MARKERS}}
+                        </div>
+                        <a class="explore__cta" href="/contact/">Have a project? Let’s talk<span aria-hidden="true">→</span></a>
+                    </div>
+                </section>
+                <script src="/js/explore.js" defer></script>

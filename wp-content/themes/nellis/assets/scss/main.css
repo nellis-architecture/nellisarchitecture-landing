@@ -7441,6 +7441,260 @@ h5, h6 {
   }
 }
 
+/* Projects hub: the "Explore by category" slides (LND-140, js/explore.js). The block is as wide as
+   the page: the negative margins are the padding of the container. */
+.explore {
+  --side: clamp(24px, 4vw, 64px);
+  margin: 72px -40px 0;
+  padding-top: 56px;
+  border-top: 1px solid rgba(0, 47, 34, 0.12);
+}
+
+.explore__head,
+.explore__foot,
+.explore__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.explore__controls[hidden] {
+  display: none;
+}
+
+.explore__head,
+.explore__foot {
+  justify-content: space-between;
+  padding: 0 var(--side) 28px;
+}
+
+.explore__foot {
+  gap: 20px 32px;
+  padding: 32px var(--side) 0;
+}
+
+.explore__foot .explore__controls {
+  gap: 8px;
+}
+
+.explore__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #004331;
+}
+
+.explore__label::before {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 1px;
+  background: #E2C68D;
+}
+
+.explore__count {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: rgba(0, 47, 34, 0.62);
+}
+
+.explore__arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(0, 47, 34, 0.12);
+  border-radius: 0;
+  background: transparent;
+  color: #004331;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.explore__arrow:hover,
+.explore__arrow:focus-visible {
+  background: #004331;
+  color: #FBFDFD;
+}
+
+.explore__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.explore__track::-webkit-scrollbar {
+  display: none;
+}
+
+.explore__slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: clamp(360px, 58vh, 620px);
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: #004331;
+  color: #FBFDFD;
+}
+
+.explore__slide:focus-visible {
+  outline: 2px solid #E2C68D;
+  outline-offset: -4px;
+}
+
+.explore__slide picture,
+.explore__slide img,
+.explore__slide::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.explore__slide picture {
+  max-width: none !important; /* the inline width of picture() */
+}
+
+.explore__slide img {
+  object-fit: cover;
+}
+
+/* .js and [loading]: stronger than the fade of the images (images-css.html). */
+.js .explore__slide img[loading="lazy"] {
+  transition: opacity 400ms, transform 6s linear;
+}
+
+.explore__slide.is-active img {
+  transform: scale(1.06);
+}
+
+.explore__slide::after {
+  content: "";
+  background: linear-gradient(to top, rgba(0, 47, 34, 0.78) 0%, rgba(0, 47, 34, 0.25) 45%, rgba(0, 47, 34, 0.1) 100%);
+}
+
+/* The team photo is bright and the faces are in its upper part. */
+.explore__slide[href="/studio/"] img {
+  object-position: center 20%;
+}
+
+.explore__slide[href="/studio/"]::after {
+  background: linear-gradient(to top, rgba(0, 47, 34, 0.92) 0%, rgba(0, 47, 34, 0.55) 45%, rgba(0, 47, 34, 0.15) 100%);
+}
+
+.explore__text {
+  position: absolute;
+  z-index: 1;
+  right: var(--side);
+  bottom: clamp(28px, 5vh, 56px);
+  left: var(--side);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.explore__text .explore__label {
+  color: #85B9A4;
+}
+
+.explore__title {
+  margin: 0;
+  font-size: clamp(36px, 5.2vw, 76px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-wrap: balance;
+  color: #FBFDFD;
+}
+
+.explore__text p {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  text-wrap: pretty;
+  color: #FBFDFD;
+}
+
+.explore__marker {
+  width: 28px;
+  height: 24px;
+  padding: 11px 0;
+  border: 0;
+  background: rgba(0, 47, 34, 0.18) content-box;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.explore__marker[aria-current="true"] {
+  background-color: #004331;
+}
+
+.explore__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 26px;
+  border: 1px solid #004331;
+  background: #004331;
+  color: #FBFDFD;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.25s;
+}
+
+.explore__cta:hover,
+.explore__cta:focus-visible {
+  background: #002F22;
+}
+
+.explore__cta span {
+  color: #E2C68D;
+}
+
+@media (max-width: 1919px) {
+  .explore {
+    margin-right: -50px;
+    margin-left: -50px;
+  }
+}
+
+@media (max-width: 1179px) {
+  .explore {
+    margin-right: -16px;
+    margin-left: -16px;
+  }
+}
+
+@media (max-width: 759px) {
+  .explore {
+    --side: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .explore__slide img[loading="lazy"] {
+    transition: none;
+  }
+}
+
 /* The film opening of Home (LND-136, LND-143, js/film.js): above the page, under the cookie
    banner. Only transform and opacity move. */
 .film {

@@ -252,10 +252,25 @@ collections:
         label: "Projects: All"
         file: "content/pages/projects.json"
         preview_path: "projects/"
-        fields: &category_fields
-          - { label: "H1 (page heading)", name: "h1", widget: "string" }
-          - { label: "Intro", name: "intro", widget: "text", hint: "Plain text, no HTML. Shows above the project list." }
-          - label: "SEO"
+        fields:
+          - &category_h1 { label: "H1 (page heading)", name: "h1", widget: "string" }
+          - &category_intro { label: "Intro", name: "intro", widget: "text", hint: "Plain text, no HTML. Shows above the project list." }
+          - label: "Explore by category"
+            name: "explore"
+            label_singular: "Slide"
+            widget: "list"
+            min: 5
+            max: 5
+            allow_add: false
+            summary: "{{fields.title}}"
+            hint: "The 5 slides below the project list. The links are fixed."
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Text", name: "text", widget: "text", hint: "Plain text, no HTML." }
+              - { label: "Link", name: "link", widget: "hidden" }
+              - { label: "Image", name: "image", widget: "image", media_folder: "/wp-content/uploads/pages", public_folder: "/wp-content/uploads/pages", media_library: *upload_limit, hint: "A wide image, at least 2000 px. Files must be smaller than 25 MB (26214 kB)." }
+          - &category_seo
+            label: "SEO"
             name: "seo"
             widget: "object"
             hint: "Page URL: https://nellisarchitecture.com/projects/ (All) or /projects/<category>/ (fixed, not editable)."
@@ -264,7 +279,7 @@ collections:
         label: "Projects: Architecture"
         file: "content/pages/projects-architecture.json"
         preview_path: "projects/architecture/"
-        fields: *category_fields
+        fields: &category_fields [*category_h1, *category_intro, *category_seo]
       - name: "projects-master-planning"
         label: "Projects: Master Planning"
         file: "content/pages/projects-master-planning.json"

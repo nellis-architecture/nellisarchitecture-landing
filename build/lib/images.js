@@ -73,6 +73,9 @@ const SLOTS = {
     + '(max-width: 1439px) calc(100vw - 502px), (max-width: 1700px) calc(100vw - 726px), '
     + '(max-width: 1919px) calc(100vw - 836px), calc(100vw - 902px)',
   teaser: '(max-width: 759px) calc(100vw - 32px), 320px',
+  /* The slide is 58vh high: on a phone the image is wider than the window. */
+  explore: '(max-width: 980px) max(100vw, 104vh), (max-width: 1439px) calc(100vw - 230px), '
+    + '(max-width: 1919px) calc(100vw - 300px), calc(100vw - 366px)',
 };
 const LAZY = ' loading="lazy"';
 const PRIORITY = ' loading="eager" fetchpriority="high"';

@@ -243,6 +243,33 @@ test('the hub list: a hidden H2 and one card per project, as on Home', () => {
   assert.ok(rows[0].includes('fetchpriority="high"'));
 });
 
+test('the hub has the 5 explore slides between the list and the dots (LND-140)', () => {
+  const html = render(hubContent, 'all');
+  const block = html.split('<section class="explore"')[1].split('</section>')[0];
+  assert.ok(html.indexOf('class="projectsMore"') < html.indexOf('<section class="explore"'));
+  assert.ok(html.indexOf('<section class="explore"') < html.indexOf('class="new--decor"'));
+  assert.match(block, /<h2 [^>]*>Explore by category<\/h2>/);
+  const slides = block.split('<a class="explore__slide"').slice(1);
+  assert.equal(slides.length, 5);
+  hubContent.explore.forEach((e, i) => {
+    assert.ok(slides[i].startsWith(` href="${e.link}"`), e.title);
+    assert.ok(slides[i].includes(`<h3 class="explore__title">${escText(e.title)}</h3>`), e.title);
+    assert.ok(slides[i].includes(`<p>${escText(e.text)}</p>`), e.title);
+    assert.ok(slides[i].includes('loading="lazy"'), e.title);
+  });
+  assert.ok(block.includes('<a class="explore__cta" href="/contact/">'));
+  CATEGORY_KEYS.forEach((cat) => assert.ok(!render(fixture(), cat).includes('explore'), cat));
+});
+
+test('the hub escapes the text of the explore slides', () => {
+  const [first, ...rest] = hubContent.explore;
+  const explore = [{ ...first, title: 'A & <b>', text: '<i>"x"</i>' }, ...rest];
+  const html = render({ ...hubContent, explore }, 'all');
+  assert.ok(html.includes('<h3 class="explore__title">A &amp; &lt;b&gt;</h3>'));
+  assert.ok(html.includes('aria-label="A &amp; &lt;b&gt;"'));
+  assert.ok(!html.includes('<i>'));
+});
+
 test('the hub list: View more with its step, then the dots of Home', () => {
   const html = render(hubContent, 'all');
   assert.ok(html.includes('<div class="projectsMore" data-step="12" hidden>'));
