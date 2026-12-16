@@ -36,20 +36,20 @@ function location(p) {
 }
 
 /* The first card is the page priority image. */
-function items(list, manifest) {
-  const tpl = loadPartial('category-item');
+function items(list, manifest, partial = 'category-item', altOf = cardAlt) {
+  const tpl = loadPartial(partial);
   return list.map((e, i) => fill(tpl, {
     HREF: escAttr(e.url),
     NAME_ATTR: escAttr(e.name),
     IMG: picture({
-      src: listImage(e), alt: cardAlt(e), slot: 'card', cls: 'project__item-img', priority: !i,
+      src: listImage(e), alt: altOf(e), slot: 'card', cls: 'project__item-img', priority: !i,
     }, manifest),
     NAME: escText(e.name),
     LOCATION: location(e.p),
   })).join('\n');
 }
 
-/* One line "area, region" (no <br>), for the hub list. */
+/* One line "area, region" (no <br>), for the alt text. */
 const place = (p) => [p.area, p.region].filter((t) => t && t.trim()).join(', ');
 
 const hubAlt = (e) => {
@@ -59,32 +59,13 @@ const hubAlt = (e) => {
   return where ? `${alt} in ${where}` : alt;
 };
 
-/* The slash and the place after the name. Nothing when the project has no place. */
-const LOC_INDENT = `\n${' '.repeat(32)}`;
-const placeHtml = (p) => {
-  const where = place(p);
-  if (!where) return '';
-  return `${LOC_INDENT}<span aria-hidden="true">/</span>`
-    + `${LOC_INDENT}<span class="projectsList__loc">${escText(where)}</span>`;
-};
-
-/* The hub list: all items in the HTML. Items after HUB_PAGE wait for "View more" (JS only). */
+/* The hub list: the cards look as on Home. All are in the HTML; js/projects-list.js hides
+   the cards after HUB_PAGE until "View more projects". */
 function hubList(list, manifest) {
-  const tpl = loadPartial('projects-list-item');
   const total = list.length;
-  const rows = list.map((e, i) => fill(tpl, {
-    MORE: i < HUB_PAGE ? '' : ' projectsList__item--more',
-    HREF: escAttr(e.url),
-    IMG: picture({
-      src: listImage(e), alt: hubAlt(e), slot: 'card', cls: 'projectsList__img', priority: !i,
-    }, manifest),
-    NAME: escText(e.name),
-    PLACE: placeHtml(e.p),
-    TYPE: escText(CATEGORIES[e.cat].label),
-    NUM: `${String(i + 1).padStart(2, '0')} / ${total}`,
-  })).join('\n');
   return fill(loadPartial('projects-list'), {
-    ITEMS: rows,
+    ITEMS: items(list, manifest, 'projects-list-item', hubAlt),
+    STEP: HUB_PAGE,
     COUNT: total > HUB_PAGE ? `${HUB_PAGE} of ${total} projects` : `All ${total} projects shown`,
   });
 }

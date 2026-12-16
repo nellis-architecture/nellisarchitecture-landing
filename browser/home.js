@@ -132,6 +132,7 @@ test('home: /#<category> redirects to the category page', async () => {
 
 const CARD_PAGES = [
   ['/', PROJECTS],
+  ['/projects/', 12],
   ['/projects/architecture/',
     filterHrefs('architecture_0.html').length + filterHrefs('architecture_1.html').length],
   ['/projects/architecture/zoya/', PROJECTS],
@@ -143,7 +144,7 @@ CARD_PAGES.forEach(([pathname, count]) => [1180, 2560].forEach((width) => {
     const v = await visit(pathname, { width, height: 1300 });
     await check(v, `card-shape${pathname.replaceAll('/', '-')}${width}`, async () => {
       const boxes = await v.page.evaluate(() => [...document
-        .querySelectorAll('.center .container .project__item')].map((item) => {
+        .querySelectorAll('.center .container .project__item:not([hidden])')].map((item) => {
         const img = item.querySelector('img');
         const box = img.getBoundingClientRect();
         return {

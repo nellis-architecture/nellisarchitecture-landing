@@ -5,7 +5,7 @@ const path = require('node:path');
 const category = require('../build/lib/pages/category');
 const { PAGES, renderPages } = require('../build/lib/pages');
 const {
-  loadProjects, CATEGORIES, CATEGORY_KEYS, inCategory, listImage,
+  loadProjects, CATEGORY_KEYS, inCategory, listImage,
 } = require('../build/lib/projects');
 const { sitemap } = require('../build-news');
 const { organization } = require('../build/lib/seo');
@@ -160,7 +160,9 @@ const hubContent = JSON.parse(fs.readFileSync(hubFile, 'utf8'));
 test('the hub lists all projects in project order and links the 4 categories', () => {
   assert.deepEqual(names('all'), LIST.map((e) => e.name));
   const html = render(hubContent, 'all');
-  assert.equal(count(html, '<div class="project__item">'), 0);
+  assert.equal(count(html, '<div class="project__item">'), LIST.length);
+  const hrefs = [...html.matchAll(/class="project__link" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(hrefs, LIST.map((e) => e.url));
   const nav = html.split('aria-label="Categories">')[1].split('</nav>')[0];
   assert.deepEqual([...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((m) => [m[1], m[2]]), [
     ['/projects/architecture/', 'Architecture'], ['/projects/interior-design/', 'Interior Design'],
@@ -219,56 +221,35 @@ test('the 4 category pages have no projectsHub class', () => {
   });
 });
 
-const articles = (html) => html.split('<article class="projectsList__item').slice(1)
-  .map((a) => a.split('</article>')[0]);
+const cards = (html) => html.split('<div class="project__item">').slice(1);
 
-test('the hub list: a hidden H2, one article per project in project order', () => {
+test('the hub list: a hidden H2 and one card per project, as on Home', () => {
   const html = render(hubContent, 'all');
-  assert.equal(count(html, '<section class="projectsList" aria-labelledby="all-projects">'), 1);
-  const section = html.split('<section class="projectsList"')[1].split('</section>')[0];
-  assert.ok(section.includes('<h2 class="visually-hidden" id="all-projects">All projects</h2>'));
-  const rows = articles(html);
+  assert.equal(count(html, '<h2 class="visually-hidden">All projects</h2>'), 1);
+  const rows = cards(html);
   assert.equal(rows.length, LIST.length);
-  assert.deepEqual(
-    rows.map((a) => a.match(/class="projectsList__media" href="([^"]+)"/)[1]),
-    LIST.map((e) => e.url),
-  );
-  assert.deepEqual(
-    rows.map((a) => a.match(/<h3 class="projectsList__name">([^<]*)<\/h3>/)[1]),
-    LIST.map((e) => escText(e.name)),
-  );
-  rows.forEach((a, i) => {
+  rows.forEach((row, i) => {
     const e = LIST[i];
-    assert.ok(a.includes('<span class="projectsList__view">View project</span>'), e.name);
-    assert.ok(a.includes(`<span class="projectsList__loc">${escText(category.place(e.p))}</span>`));
-    const num = `${String(i + 1).padStart(2, '0')} / ${LIST.length}`;
-    assert.ok(a.includes(`<span>${CATEGORIES[e.cat].label}</span>`), e.name);
-    assert.ok(a.includes(`<span>${num}</span>`), e.name);
-    assert.ok(a.includes(`alt="${escAttr(category.hubAlt(e))}"`), e.name);
+    assert.ok(row.includes(`<a class="project__link" href="${escAttr(e.url)}" `
+      + `aria-label="${escAttr(e.name)}"></a>`), e.name);
+    assert.ok(row.includes('<div class="projAbout">more info</div>'), e.name);
+    assert.ok(row.includes(`<h3 class="project__name">${escText(e.name)}</h3>`), e.name);
+    assert.ok(row.includes(category.location(e.p)), e.name);
+    assert.ok(row.includes('<div class="projectPL"></div>'), e.name);
+    assert.ok(row.includes(`alt="${escAttr(category.hubAlt(e))}"`), e.name);
   });
-  assert.ok(rows[0].includes(`<span>01 / ${LIST.length}</span>`));
-  assert.ok(rows.at(-1).includes(`<span>${LIST.length} / ${LIST.length}</span>`));
-  assert.ok(rows[0].includes('<span>Architecture</span>'));
-});
-
-test('the hub list: 12 shown, the rest marked for View more', () => {
-  const html = render(hubContent, 'all');
-  const rows = articles(html);
-  rows.forEach((a, i) => assert.equal(a.startsWith(' projectsList__item--more"'), i >= 12, i));
-  assert.ok(html.includes('<div class="projectsMore" hidden>'));
-  assert.ok(html.includes(`aria-live="polite">12 of ${LIST.length} projects</span>`));
   assert.equal(count(html, 'loading="eager"'), 1);
   assert.equal(count(html, 'fetchpriority="high"'), 1);
   assert.ok(rows[0].includes('fetchpriority="high"'));
-  assert.equal(count(html, '<script src="/js/projects-list.js" defer></script>'), 1);
 });
 
-test('the hub list: 12 or fewer projects are all shown', () => {
-  const html = render(hubContent, 'all', LIST.slice(0, 5));
-  assert.equal(articles(html).length, 5);
-  assert.ok(!html.includes('projectsList__item--more'));
-  assert.ok(html.includes('aria-live="polite">All 5 projects shown</span>'));
-  assert.ok(articles(html)[4].includes('<span>05 / 5</span>'));
+test('the hub list: View more has the step and the count text', () => {
+  const html = render(hubContent, 'all');
+  assert.ok(html.includes('<div class="projectsMore" data-step="12" hidden>'));
+  assert.ok(html.includes(`aria-live="polite">12 of ${LIST.length} projects</span>`));
+  assert.equal(count(html, '<script src="/js/projects-list.js" defer></script>'), 1);
+  const few = render(hubContent, 'all', LIST.slice(0, 5));
+  assert.ok(few.includes('aria-live="polite">All 5 projects shown</span>'));
 });
 
 test('place: one line, no empty part, no <br>', () => {
@@ -294,27 +275,24 @@ test('hubAlt: name, type and place; card_alt wins; the page escapes it', () => {
   };
   const html = render(hubContent, 'all', [odd]);
   assert.ok(html.includes('alt="A &amp; &lt;B&gt;, architecture project in P &amp; &lt;Q&gt;, '));
-  assert.ok(html.includes('<h3 class="projectsList__name">A &amp; &lt;B&gt;</h3>'));
-  assert.ok(html.includes('<span class="projectsList__loc">P &amp; &lt;Q&gt;, '));
+  assert.ok(html.includes('<h3 class="project__name">A &amp; &lt;B&gt;</h3>'));
+  assert.ok(html.includes('P &amp; &lt;Q&gt; <br>'));
   const own = render(hubContent, 'all', [{ ...zoya, p: { ...zoya.p, card_alt: 'C & "d"' } }]);
   assert.ok(own.includes('alt="C &amp; &quot;d&quot;"'));
 });
 
-test('a hub item without a place has no slash, no place and no "in" in the alt', () => {
+test('a hub item without a place has no "in" in the alt', () => {
   const zoya = LIST.find((x) => x.name === 'Zoya');
   const bare = { ...zoya, p: { ...zoya.p, area: '', region: '' } };
   assert.equal(category.hubAlt(bare), 'Zoya, architecture project');
   const html = render(hubContent, 'all', [bare]);
-  assert.ok(html.includes('<h3 class="projectsList__name">Zoya</h3>\n'));
-  assert.ok(!html.includes('<span aria-hidden="true">/</span>'));
-  assert.ok(!html.includes('projectsList__loc'));
   assert.ok(html.includes('alt="Zoya, architecture project"'));
 });
 
 test('the 4 category pages keep their item markup and have no hub list', () => {
   CATEGORY_KEYS.forEach((cat) => {
     const html = render(fixture(), cat);
-    assert.ok(!html.includes('projectsList'), cat);
+    assert.ok(!html.includes('projAbout'), cat);
     assert.ok(!html.includes('projects-list.js'), cat);
     assert.equal(count(html, '<div class="project__item">'), names(cat).length, cat);
   });
