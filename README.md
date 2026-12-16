@@ -23,7 +23,7 @@ news/<slug>/index.html                                             # 58 articles
 news/category/<slug>/index.html                                    # 5 news category pages (generated)
 people/<slug>/index.html                                             # author pages (generated, only for authors of a post)
 <slug>/index.html                                                  # landing pages (generated from content/landing/*.md)
-projects/index.html                                                # projects hub: category links + all projects list, 12 at a time (generated)
+projects/index.html                                                # projects hub: category links + all projects list (generated)
 projects/<category>/index.html                                     # 4 category pages (generated)
 projects/<category>/<slug>/index.html                              # project pages (generated from content/projects/*.json)
 wp-content/                                                        # theme assets + images

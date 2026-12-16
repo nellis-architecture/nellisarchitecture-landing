@@ -1,4 +1,4 @@
-/* The "Explore by category" slides of the projects hub. The track is a native scroller with
+/* The "Explore by category" slides of Home. The track is a native scroller with
    scroll snap: a swipe works without this script. The script adds the arrows, the counter, the
    line markers and the move to the next slide. */
 (function explore() {

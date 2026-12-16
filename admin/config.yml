@@ -150,6 +150,8 @@ collections:
             min: 5
             max: 5
             allow_add: false
+            allow_remove: false
+            allow_reorder: false
             summary: "{{fields.title}}"
             hint: "The 5 slides below the projects. The links are fixed."
             fields:
