@@ -43,7 +43,7 @@
   /* iOS loads a video only after play(). The Low Power Mode refuses play(): the still stays. */
   function startVideo(shot) {
     video.addEventListener('timeupdate', () => {
-      if (video.currentTime >= SHOTS[shot]) video.classList.add('is-on');
+      if (!video.seeking && video.currentTime >= SHOTS[shot]) video.classList.add('is-on');
       if (video.currentTime > END) video.currentTime = 0.05;
     });
     video.src = `${DIR}nellis-film-${root.clientWidth <= 900 ? 720 : 1080}.mp4#t=${SHOTS[shot]}`;
