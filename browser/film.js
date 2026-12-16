@@ -100,11 +100,37 @@ test('film: the film goes with the page during the fade', async () => {
   });
 });
 
-test('film: no text over the film on Home', async () => {
-  const v = await open();
-  await check(v, 'film-text', async () => {
-    await ready(v.page);
-    assert.equal((await v.page.locator('.film').innerText()).trim(), '');
+const TEXT = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing',
+  'textTransform'];
+const styles = (page, selectors) => page.evaluate(({ list, names }) => list.map((s) => {
+  const el = document.querySelector(s);
+  return [el.textContent, ...names.map((name) => getComputedStyle(el)[name])];
+}), { list: selectors, names: TEXT });
+
+[...SIZES, { width: 320, height: 568 }, { width: 844, height: 390 }].forEach((viewport) => {
+  test(`film: the Projects text, clear of the menu and the arrow (${viewport.width})`, async () => {
+    const v = await open(viewport);
+    await check(v, `film-text-${viewport.width}`, async () => {
+      const { page } = v;
+      await ready(page);
+      const clear = await page.evaluate(() => {
+        document.querySelectorAll('.film__text p')
+          .forEach((p) => p.getAnimations().forEach((a) => a.finish()));
+        const [title, intro, logo, burger, arrow] = ['title', 'intro', 'logo', 'burger', 'arrow']
+          .map((name) => document.querySelector(`.film__${name}`).getBoundingClientRect());
+        return title.top > Math.max(logo.bottom, burger.bottom) && title.bottom <= intro.top
+          && intro.right <= window.innerWidth
+          && (intro.bottom <= arrow.top || intro.right <= arrow.left);
+      });
+      assert.ok(clear);
+      const film = await styles(page, ['.film__title', '.film__intro']);
+      await page.mouse.wheel(0, 120);
+      await page.waitForTimeout(400);
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.film__text'))
+        .opacity), '0');
+      await page.goto(new URL('/projects/', page.url()).href);
+      assert.deepEqual(film, await styles(page, ['.categoryTitle', '.categoryIntro']));
+    });
   });
 });
 

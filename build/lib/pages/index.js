@@ -1,4 +1,4 @@
-const { fill, loadPartial } = require('../html');
+const { escText, fill, loadPartial } = require('../html');
 const {
   head, top, affiliations, navSite, follow, footer, emailTokens, phoneTokens, year,
 } = require('../chrome');
@@ -29,8 +29,9 @@ const CLOSED_PROJECT = {
   TYPE_SET: '',
 };
 
+/* hub: content/pages/projects.json, its heading and intro show over the film. */
 function render(content, {
-  site, page, projects, manifest = readManifest(),
+  site, page, projects, manifest = readManifest(), hub = { h1: '', intro: '' },
 }) {
   const followHtml = follow(site.follow);
   return [
@@ -42,7 +43,7 @@ function render(content, {
     }),
     top(content.h1, site),
     fill(loadPartial('page-index'), {
-      FILM: loadPartial('film'),
+      FILM: fill(loadPartial('film'), { TITLE: escText(hub.h1), INTRO: escText(hub.intro) }),
       NAV: navSite(site.nav),
       AFFILIATIONS: affiliations(site.affiliations, '  '),
       ...emailTokens(site),

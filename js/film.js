@@ -98,7 +98,9 @@
     const logo = boxOf('.leftbar .logo img');
     put(part('logo'), logo);
     put(part('burger'), boxOf('.leftbar .burger svg'));
-    part('arrow').style.right = `${Math.max(20, logo.left)}px`;
+    const margin = `${Math.max(20, logo.left)}px`;
+    part('arrow').style.right = margin;
+    part('text').style.setProperty('--margin', margin);
   }
 
   /* The film lies exactly on the first project: free the scroll, fade into the project image. */
@@ -147,7 +149,8 @@
 
     film.style.height = `${full}px`;
     part('arrow').style.animation = 'none';
-    part('arrow').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+    ['arrow', 'text'].forEach((name) => part(name)
+      .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }));
     part('view').animate([
       { transform: `scale(${ZOOM})` },
       { transform: `translate(${shift}px, ${frame.top}px) scale(${scale})` },

@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { PAGES, readSite } = require('./pages');
+const { PAGES, readContent, readSite } = require('./pages');
 const news = require('./pages/news');
 const contact = require('./pages/contact');
 
@@ -132,13 +132,15 @@ function loader(modules, builtins, shim) {
   return load;
 }
 
-/* The renderPages context, with root '.' (the keys of the virtual fs). site: readSite() result. */
-function renderPage(load, pages, site, name, data) {
+/* The renderPages context, with root '.' (the keys of the virtual fs). site: readSite() result.
+   hub: content/pages/projects.json. */
+function renderPage(load, pages, { site, hub }, name, data) {
   const page = pages.find((p) => p.content === name);
   if (!page) throw new Error(`no preview for ${name}`);
   const content = page.md ? load('build/lib/markdown.js').markdownPage(data, data.body) : data;
   return load(page.file).render(content, {
     site,
+    hub,
     page: { slug: page.slug, category: page.category, content: page.content },
     root: '.',
     projects: load('build/lib/projects.js').loadProjects('.'),
@@ -301,6 +303,7 @@ ${wrapped}
 };
 var PAGES = ${JSON.stringify(pages)};
 var SITE = ${JSON.stringify(readSite(root))};
+var HUB = ${JSON.stringify(readContent(root, 'projects'))};
 ${pathShim}
 ${virtualFs}
 ${loader}
@@ -322,7 +325,7 @@ var load = loader(MODULES, {
 }, path);
 var manifest = JSON.parse(FILES[${JSON.stringify(MANIFEST)}]);
 function render(name, content) {
-  return renderPage(load, PAGES, SITE, name, content);
+  return renderPage(load, PAGES, { site: SITE, hub: HUB }, name, content);
 }
 window.NellisPreview = { render: render, forPreview: forPreview };
 if (window.CMS) {

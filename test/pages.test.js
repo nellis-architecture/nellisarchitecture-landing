@@ -634,6 +634,9 @@ test('Home has the film opening, a project page does not', () => {
   const home = registryPages().find((p) => p.file === 'index.html').html;
   assert.equal(count(home, '<div class="film" hidden>'), 1);
   assert.ok(home.indexOf('/js/film.js') < home.indexOf('<div class="site-container'));
+  const hub = readContent(ROOT, 'projects');
+  assert.ok(home.includes(`<p class="film__title">${escText(hub.h1)}</p>`));
+  assert.ok(home.includes(`<p class="film__intro">${escText(hub.intro)}</p>`));
   assert.ok(!renderProject(loadProjects(ROOT)[0], readSite(ROOT)).includes('film.js'));
 });
 

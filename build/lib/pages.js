@@ -138,6 +138,7 @@ function renderPages(
   landing = loadLanding(root),
 ) {
   const site = readSite(root);
+  const hub = readContent(root, 'projects');
   return [
     ...PAGES.filter((p) => posts || p.module !== news),
     ...author.authorPages(posts || []),
@@ -147,7 +148,7 @@ function renderPages(
     return {
       file: pageFile(p.slug),
       html: p.module.render(content, {
-        site, page: p, root, projects, posts, manifest,
+        site, page: p, root, projects, posts, manifest, hub,
       }),
       slug: p.slug,
       priority: p.priority,
