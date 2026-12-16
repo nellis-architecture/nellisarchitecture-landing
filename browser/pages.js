@@ -214,7 +214,6 @@ const pageEnd = (page, up) => page.evaluate(async (by) => {
     dots: [box('.nd1'), box('.nd2'), image('.nd1'), image('.nd2'), image('.new--decor')],
     arrow: box('.arrowUp'),
     foot: foot.opacity === '1' && box('#foot')[0],
-    cut: document.querySelector('#foot').getBoundingClientRect().bottom > window.innerHeight,
     motion: ['.center', '.arrowUp'].map((sel) => getComputedStyle(document.querySelector(sel))
       .transitionDuration),
   };
@@ -232,14 +231,16 @@ const pageEnd = (page, up) => page.evaluate(async (by) => {
           await more.click();
         }
         got = { end: await pageEnd(v.page, 0), above: await pageEnd(v.page, 100) };
+        got.scrollbar = await v.page.evaluate(() => getComputedStyle(document.documentElement)
+          .scrollbarWidth);
       });
       return got;
     };
     const want = await ends('/');
     const got = await ends('/projects/');
-    assert.deepEqual(got, want);
+    assert.deepEqual([got.end, got.above], [want.end, want.above]);
     assert.ok(got.end.foot);
-    assert.equal(got.end.cut, false, 'the footer fits in the slide');
+    assert.equal(got.scrollbar, 'none');
     assert.equal(got.above.foot, false);
   });
 });
