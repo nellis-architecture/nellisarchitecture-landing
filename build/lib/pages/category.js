@@ -157,7 +157,6 @@ function render(content, {
       AFFILIATIONS: affiliations(site.affiliations, '    '),
       ...emailTokens(site),
       HUB_CLASS: page.category === HUB ? ' projectsHub' : '',
-      FILM: page.category === HUB ? loadPartial('film') : '',
       SIDE: page.category === HUB ? sideLinks(list.length) : '',
       CRUMBS: crumbs(page.category, label),
       H1: escText(content.h1),

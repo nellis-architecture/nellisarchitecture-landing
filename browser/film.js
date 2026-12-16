@@ -4,16 +4,11 @@ const {
   DESKTOP, MOBILE, visit, check,
 } = require('./lib/page');
 
-const HUB = '/projects/';
-const PAGES = [['home', '/'], ['hub', HUB]];
-const open = (viewport = DESKTOP, options = {}, where = HUB) => visit(where, viewport, {
+const open = (viewport = DESKTOP, options = {}) => visit('/', viewport, {
   film: true, ...options,
 });
 const ready = (page) => page.waitForFunction(() => document.querySelector('.film__burger svg')
   && document.querySelector('.film video').classList.contains('is-on'));
-/* The text of the hub is in its place, also when a test scrolls at once. */
-const showText = (page) => page.evaluate(() => document.querySelectorAll('.film [class^=category]')
-  .forEach((text) => text.getAnimations().forEach((a) => a.finish())));
 const moving = (page) => page.evaluate(() => !document.documentElement.classList
   .contains('film-wait'));
 const gone = (page) => page.waitForSelector('.film', { state: 'detached' });
@@ -39,11 +34,6 @@ const landing = async (page) => {
         bottom: Math.min(...['', ' picture']
           .map((s) => box(`.centerProject .project__item${s}`).bottom)),
       }),
-      ...Object.fromEntries([...document.querySelectorAll('.film [class^=category]')]
-        .map((copy) => [copy.className, off(
-          copy.getBoundingClientRect(),
-          box(`.projectsHub .${copy.className}`),
-        )])),
       logo: off(box('.film__logo'), box('.leftbar .logo img')),
       burger: off(box('.film__burger'), box('.leftbar .burger svg')),
     };
@@ -57,72 +47,43 @@ const SIZES = [
   { width: 1920, height: 953 },
 ];
 
-PAGES.forEach(([label, where]) => {
-  SIZES.forEach((viewport) => {
-    test(`film: fills the window, then lands (${label}, ${viewport.width})`, async () => {
-      const v = await open(viewport, {}, where);
-      await check(v, `film-${label}-${viewport.width}`, async () => {
-        const { page } = v;
-        await ready(page);
-        const film = await page.evaluate(() => {
-          const { width, height } = document.querySelector('.film').getBoundingClientRect();
-          return { width, height, playing: !document.querySelector('.film video').paused };
-        });
-        assert.deepEqual(film, { ...viewport, playing: true });
-        await showText(page);
-        await page.mouse.move(viewport.width / 2, viewport.height / 2);
-        await page.mouse.wheel(0, 120);
-        await landed(page);
-        await gone(page);
-        await page.mouse.wheel(0, 400);
-        // Home scrolls in its panel from 760 px, else in the body.
-        await page.waitForFunction(() => window.scrollY + document.body.scrollTop
-          + document.querySelector('.centerProject').scrollTop > 300);
-      });
-    });
-  });
-
-  test(`film: lands on the first project after a resize (${label})`, async () => {
-    const v = await open({ width: 1920, height: 953 }, {}, where);
-    await check(v, `film-resize-${label}`, async () => {
-      await ready(v.page);
-      await v.page.setViewportSize({ width: 1280, height: 800 });
-      await v.page.waitForTimeout(100);
-      await showText(v.page);
-      await v.page.keyboard.press('ArrowDown');
-      await landed(v.page);
-    });
-  });
-});
-
 SIZES.forEach((viewport) => {
-  test(`film: hub text as on the page, beside the arrow (${viewport.width})`, async () => {
+  test(`film: fills the window, then lands (${viewport.width})`, async () => {
     const v = await open(viewport);
-    await check(v, `film-text-${viewport.width}`, async () => {
-      await ready(v.page);
-      await showText(v.page);
-      const got = await v.page.evaluate(() => {
-        const style = (s) => {
-          const c = getComputedStyle(document.querySelector(s));
-          return [c.fontSize, c.lineHeight, c.letterSpacing];
-        };
-        const [arrow, intro] = ['.film__arrow', '.film .categoryIntro']
-          .map((s) => document.querySelector(s).getBoundingClientRect());
-        return {
-          beside: intro.bottom <= arrow.top || intro.right <= arrow.left,
-          film: ['.film .categoryTitle', '.film .categoryIntro'].map(style),
-          page: ['.projectsHub .categoryTitle', '.projectsHub .categoryIntro'].map(style),
-        };
+    await check(v, `film-${viewport.width}`, async () => {
+      const { page } = v;
+      await ready(page);
+      const film = await page.evaluate(() => {
+        const { width, height } = document.querySelector('.film').getBoundingClientRect();
+        return { width, height, playing: !document.querySelector('.film video').paused };
       });
-      assert.ok(got.beside, 'the intro lies on the arrow');
-      assert.deepEqual(got.film, got.page);
+      assert.deepEqual(film, { ...viewport, playing: true });
+      await page.mouse.move(viewport.width / 2, viewport.height / 2);
+      await page.mouse.wheel(0, 120);
+      await landed(page);
+      await gone(page);
+      await page.mouse.wheel(0, 400);
+      // Home scrolls in its panel from 760 px, else in the body.
+      await page.waitForFunction(() => window.scrollY + document.body.scrollTop
+          + document.querySelector('.centerProject').scrollTop > 300);
     });
   });
 });
 
-test('film: the film goes with the page during the fade (home)', async () => {
-  const v = await open(DESKTOP, {}, '/');
-  await check(v, 'film-home-fade', async () => {
+test('film: lands on the first project after a resize', async () => {
+  const v = await open({ width: 1920, height: 953 });
+  await check(v, 'film-resize', async () => {
+    await ready(v.page);
+    await v.page.setViewportSize({ width: 1280, height: 800 });
+    await v.page.waitForTimeout(100);
+    await v.page.keyboard.press('ArrowDown');
+    await landed(v.page);
+  });
+});
+
+test('film: the film goes with the page during the fade', async () => {
+  const v = await open();
+  await check(v, 'film-fade', async () => {
     const { page } = v;
     await ready(page);
     await page.keyboard.press('ArrowDown');
@@ -140,16 +101,16 @@ test('film: the film goes with the page during the fade (home)', async () => {
 });
 
 test('film: no text over the film on Home', async () => {
-  const v = await open(DESKTOP, {}, '/');
-  await check(v, 'film-home-text', async () => {
+  const v = await open();
+  await check(v, 'film-text', async () => {
     await ready(v.page);
     assert.equal((await v.page.locator('.film').innerText()).trim(), '');
   });
 });
 
 test('film: Home with a remembered filter lands on its first project', async () => {
-  const v = await open(DESKTOP, {}, '/');
-  await check(v, 'film-home-filter', async () => {
+  const v = await open();
+  await check(v, 'film-filter', async () => {
     const { page } = v;
     const first = () => page.evaluate(() => document.querySelector('.center .project__link')
       .getAttribute('href'));
@@ -208,36 +169,34 @@ Object.entries(WAYS).forEach(([name, start]) => {
   });
 });
 
-PAGES.forEach(([label, where]) => {
-  test(`film: the menu lines open the menu, then the real button works (${label})`, async () => {
-    const v = await open(DESKTOP, {}, where);
-    await check(v, `film-menu-${label}`, async () => {
-      const { page } = v;
-      const isOpen = () => page.evaluate(() => document.querySelector('.nav__items')
-        .classList.contains('navOpened'));
-      await ready(page);
-      await page.click('.film__burger');
-      assert.equal(await isOpen(), true);
-      await gone(page);
-      await page.click('.leftbar .burger');
-      assert.equal(await isOpen(), false);
-      await page.click('.leftbar .burger');
-      assert.equal(await isOpen(), true);
-    });
+test('film: the menu lines open the menu, then the real button works', async () => {
+  const v = await open();
+  await check(v, 'film-menu', async () => {
+    const { page } = v;
+    const isOpen = () => page.evaluate(() => document.querySelector('.nav__items')
+      .classList.contains('navOpened'));
+    await ready(page);
+    await page.click('.film__burger');
+    assert.equal(await isOpen(), true);
+    await gone(page);
+    await page.click('.leftbar .burger');
+    assert.equal(await isOpen(), false);
+    await page.click('.leftbar .burger');
+    assert.equal(await isOpen(), true);
   });
+});
 
-  test(`film: the sidebar waits for the move, then shows (${label})`, async () => {
-    const v = await open(DESKTOP, {}, where);
-    await check(v, `film-sidebar-${label}`, async () => {
-      const side = () => v.page.evaluate(() => ['.leftbar .leftbar__projects', '.leftbar__bottom']
-        .map((s) => getComputedStyle(document.querySelector(s)).opacity)
-        .concat(getComputedStyle(document.querySelector('.leftbar__container')).borderRightColor));
-      await ready(v.page);
-      assert.deepEqual(await side(), ['0', '0', 'rgba(0, 0, 0, 0)']);
-      await v.page.mouse.wheel(0, 120);
-      await gone(v.page);
-      assert.deepEqual(await side(), ['1', '1', 'rgb(227, 199, 141)']);
-    });
+test('film: the sidebar waits for the move, then shows', async () => {
+  const v = await open();
+  await check(v, 'film-sidebar', async () => {
+    const side = () => v.page.evaluate(() => ['.leftbar .leftbar__projects', '.leftbar__bottom']
+      .map((s) => getComputedStyle(document.querySelector(s)).opacity)
+      .concat(getComputedStyle(document.querySelector('.leftbar__container')).borderRightColor));
+    await ready(v.page);
+    assert.deepEqual(await side(), ['0', '0', 'rgba(0, 0, 0, 0)']);
+    await v.page.mouse.wheel(0, 120);
+    await gone(v.page);
+    assert.deepEqual(await side(), ['1', '1', 'rgb(227, 199, 141)']);
   });
 });
 
@@ -281,6 +240,6 @@ test('film: stays hidden without JS', async () => {
   const v = await open(DESKTOP, { javaScriptEnabled: false });
   await check(v, 'film-no-js', async () => {
     assert.equal(await v.page.locator('.film').isVisible(), false);
-    assert.equal(await v.page.locator('.hubTypes').isVisible(), true);
+    assert.equal(await v.page.locator('.leftbar .leftbar__projects').isVisible(), true);
   });
 });

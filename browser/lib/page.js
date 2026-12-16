@@ -77,7 +77,7 @@ after(async () => {
 
 /* Opens BASE + pathname in a new context with the given viewport. The timezone is Dubai unless
    `options` says otherwise, so the cookie banner (EEA, UK and CH timezones) stays away.
-   Without `film: true` the film opening of /projects/ does not start. */
+   Without `film: true` the film opening of Home does not start. */
 async function visit(pathname, viewport = DESKTOP, { film = false, ...options } = {}) {
   const browser = await connect();
   const context = await browser.newContext({ viewport, timezoneId: 'Asia/Dubai', ...options });

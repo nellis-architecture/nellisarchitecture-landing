@@ -80,7 +80,7 @@ Change the source file, then run the commands. Never edit a generated file by ha
 | The filter and news shim (the WordPress AJAX calls) | `js/static-backend.js` | `npm run lint && npm test && npm run test:browser` |
 | The project switch on a project page | `js/project-switch.js` | `npm run lint && npm test && npm run test:browser` |
 | The all projects list on the projects hub (View more, the slide at the page end) | `js/projects-list.js` | `npm run lint && npm test && npm run test:browser` |
-| The film opening of Home and the projects hub | `js/film.js`, `build/lib/partials/film.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
+| The film opening of Home | `js/film.js`, `build/lib/partials/film.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The contact and the brief form in the browser | `js/forms.js` | `npm run lint && npm test && npm run test:browser` |
 | The cookie banner and the analytics consent | `js/consent.js`, `build/lib/partials/analytics.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The form endpoints, the uploads, the CMS login | `worker/*.js` | `npm run lint && npm test`, then `npx wrangler dev` to test the endpoints locally ([development.md → Hosting](docs/workflow/development.md#hosting--cloudflare-workers)) |
@@ -105,7 +105,7 @@ Each test file owns a flow:
 - `browser/home.js` — the Home grid, the sidebar filters, the remembered filter, the old `/#proj=<Name>` and `/#<category>` URLs.
 - `browser/projects.js` — a project page: the thumbnail column, the open project, the sidebar filter.
 - `browser/pages.js` — the `/projects/` hub (the all projects list, View more), the category pages, the menu links, and the sweep of every page (with a landing page and an author page) for JS errors and horizontal overflow.
-- `browser/film.js` — the film opening of Home and the `/projects/` hub.
+- `browser/film.js` — the film opening of Home.
 - `browser/news.js` — the `/news/` index, a post, the switcher (with the author section), the sidebar.
 - `browser/forms.js` — the contact form and the brief: the submit, the honeypot, the 5 MB guard, the file slots.
 - `browser/consent.js` — the cookie banner: a European timezone, Decline, Cookie settings, Accept; no banner in Dubai.

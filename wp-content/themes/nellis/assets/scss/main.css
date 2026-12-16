@@ -7441,8 +7441,8 @@ h5, h6 {
   }
 }
 
-/* The film opening of Home and the projects hub (LND-136, LND-143, js/film.js): above the page, under the
-   cookie banner. Only transform and opacity move. */
+/* The film opening of Home (LND-136, LND-143, js/film.js): above the page, under the cookie
+   banner. Only transform and opacity move. */
 .film {
   position: fixed;
   top: 0;
@@ -7562,30 +7562,6 @@ h5, h6 {
 .film__arrow:focus-visible {
   outline: 2px solid #e3c78d;
   outline-offset: 2px;
-}
-
-.film .categoryTitle,
-.film .categoryIntro {
-  position: absolute;
-  margin: 0;
-  color: #ffffff;
-  will-change: transform;
-  animation: filmUp 1.5s 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-
-.film .categoryTitle {
-  -webkit-text-stroke: 0.9px #ffffff;
-}
-
-.film .categoryIntro {
-  animation-delay: 2s;
-}
-
-@keyframes filmUp {
-  from {
-    opacity: 0;
-    translate: 0 24px;
-  }
 }
 
 @keyframes filmFade {

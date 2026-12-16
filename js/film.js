@@ -1,6 +1,5 @@
-/* The film opening of Home and the projects hub (build/lib/partials/film.html). The film is a
-   layer above the finished page, with white copies of the logo and the menu lines, and on the hub
-   of the heading and the intro.
+/* The film opening of Home (build/lib/partials/film.html). The film is a layer above the finished
+   page, with white copies of the logo and the menu lines.
    The first scroll crops the layer to the first project image: its edge shows the green originals
    below. Three nested layers slide against each other, so only transform and opacity move.
    Without JS the layer stays hidden. */
@@ -15,7 +14,6 @@
   const DURATION = 2300;
   const EASE = 'cubic-bezier(.62,.02,.2,1)';
   const ZOOM = 1.13; // keeps the small logo in the corner of the footage out of view
-  const GAP = 18;
   const KEY = 'nellis-film-shot';
 
   const root = document.documentElement;
@@ -25,8 +23,7 @@
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
   const events = {};
-  let texts = null;
-  let poses = [];
+  let placed = false;
   let state = 'open';
   let touchY = null;
 
@@ -81,37 +78,14 @@
     });
   }
 
-  function makeCopies() {
-    part('burger').append(document.querySelector('.leftbar .burger svg').cloneNode(true));
-    texts = [
-      ...document.querySelectorAll('.projectsHub .categoryTitle, .projectsHub .categoryIntro'),
-    ].map((page) => {
-      const copy = page.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      part('arrow').before(copy);
-      return { page, copy };
-    });
-  }
-
-  /* The copies lie on their originals; the text then moves to the lower left of the film. */
+  /* The copies lie on their originals. */
   function layout() {
     if (state !== 'open') return;
-    if (!texts) makeCopies();
+    placed = true;
     const logo = boxOf('.leftbar .logo img');
-    const margin = Math.max(20, logo.left);
     put(part('logo'), logo);
     put(part('burger'), boxOf('.leftbar .burger svg'));
-    part('arrow').style.right = `${margin}px`;
-    // Up to 980 px the text is as wide as the window: it stays above the arrow.
-    let bottom = film.clientHeight - (film.clientWidth <= 980 ? 128 : 48);
-    poses = [...texts].reverse().map(({ page, copy }) => {
-      const box = page.getBoundingClientRect();
-      const pose = `translate(${margin - box.left}px, ${bottom - box.bottom}px)`;
-      put(copy, box);
-      copy.style.setProperty('transform', pose);
-      bottom -= box.height + GAP;
-      return pose;
-    }).reverse();
+    part('arrow').style.right = `${Math.max(20, logo.left)}px`;
   }
 
   /* The film lies exactly on the first project: free the scroll, fade into the project image. */
@@ -136,7 +110,7 @@
   }
 
   function go() {
-    if (state !== 'open' || !texts) return;
+    if (state !== 'open' || !placed) return;
     toTop();
     layout();
     state = 'moving';
@@ -168,11 +142,6 @@
     part('tint').animate([
       { opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0 },
     ], { duration: DURATION, fill: 'forwards' });
-    texts.forEach(({ page, copy }, i) => {
-      const path = [{ transform: poses[i] }, { transform: 'translate(0px, 0px)' }];
-      copy.animate(path, move);
-      page.animate(path, { duration: DURATION, easing: EASE });
-    });
     slide('a', frame.left, frame.top);
     slide('b', -frame.left - right, -frame.top - under);
     slide('c', right, under).onfinish = settle;
@@ -221,7 +190,7 @@
     keydown: onKey,
     scroll: onScroll,
     focusin: onFocus,
-    resize: layout,
+    resize: () => placed && layout(),
   });
 
   window.history.scrollRestoration = 'manual';
@@ -237,6 +206,7 @@
     go();
   });
   document.addEventListener('DOMContentLoaded', () => {
+    part('burger').append(document.querySelector('.leftbar .burger svg').cloneNode(true));
     layout();
     // The logo is lazy: its box is final after the load.
     document.querySelector('.leftbar .logo img').addEventListener('load', layout);
