@@ -7265,8 +7265,7 @@ h5, h6 {
 }
 
 /* Projects hub heading and intro (LND-137). */
-.projectsHub .categoryTitle,
-.film .categoryTitle {
+.projectsHub .categoryTitle {
   max-width: 22em;
   margin: 20px 0 0;
   font-size: clamp(24px, 2.5vw, 46px);
@@ -7278,8 +7277,7 @@ h5, h6 {
   color: #004331;
 }
 
-.projectsHub .categoryIntro,
-.film .categoryIntro {
+.projectsHub .categoryIntro {
   max-width: none;
   margin-top: 24px;
   font-size: 14.5px;
@@ -7289,13 +7287,11 @@ h5, h6 {
 }
 
 @media screen and (max-width: 759px) {
-  .projectsHub .categoryTitle,
-  .film .categoryTitle {
+  .projectsHub .categoryTitle {
     font-size: clamp(17px, 5.2vw, 26px);
   }
 
-  .projectsHub .categoryIntro,
-  .film .categoryIntro {
+  .projectsHub .categoryIntro {
     font-size: 14px;
     line-height: 1.6;
   }
