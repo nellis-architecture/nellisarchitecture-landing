@@ -7307,7 +7307,7 @@ h5, h6 {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 64px 0;
+  padding-top: 64px;
 }
 
 .projectsMore[hidden],
@@ -7350,5 +7350,76 @@ h5, h6 {
   text-transform: uppercase;
   color: rgba(0, 47, 34, 0.62);
   white-space: nowrap;
+}
+
+/* The end of the hub page: the dots and the slide of Home (index-projects.html). */
+.projectsHub .new--decor {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 60px 0 140px;
+}
+
+.projectsHub .nd1 {
+  width: 216px;
+  height: 124px;
+  background: url("../img/new1.png") 0 0 / cover;
+}
+
+.projectsHub .nd2 {
+  width: 304px;
+  height: 72px;
+  background: url("../img/new2.png") 0 0 / cover;
+}
+
+@media (max-width: 600px) {
+  .projectsHub .new--decor {
+    height: 72px;
+    margin: 30px 0 60px;
+    background: url("../img/new3.png") 0 0 / cover;
+  }
+
+  .projectsHub .nd1,
+  .projectsHub .nd2 {
+    display: none;
+  }
+}
+
+@media (min-width: 1180px) {
+  .projectsHub.is-ready ~ #foot {
+    position: fixed;
+    top: calc(100% - 280px);
+    z-index: -3;
+    opacity: 0;
+  }
+
+  .projectsHub.is-end,
+  .site-container:has(.projectsHub.is-end) .arrowUp {
+    transform: translateY(-280px);
+  }
+
+  .projectsHub.is-end ~ #foot {
+    z-index: 0;
+    opacity: 1;
+    transition: z-index 0s 0.4s;
+  }
+
+  /* The page script moves the arrow near the footer. Here the arrow slides with the page. */
+  .site-container:has(.projectsHub.is-ready) .arrowUp {
+    position: fixed !important;
+    bottom: 30px !important;
+    transition: 0.8s;
+  }
+}
+
+@media (min-width: 1180px) and (max-width: 1439px) {
+  .projectsHub.is-ready ~ #foot {
+    top: calc(100% - 255px);
+  }
+
+  .projectsHub.is-end,
+  .site-container:has(.projectsHub.is-end) .arrowUp {
+    transform: translateY(-255px);
+  }
 }
 /*# sourceMappingURL=main.css.map */

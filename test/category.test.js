@@ -243,13 +243,11 @@ test('the hub list: a hidden H2 and one card per project, as on Home', () => {
   assert.ok(rows[0].includes('fetchpriority="high"'));
 });
 
-test('the hub list: View more has the step and the count text', () => {
+test('the hub list: View more with its step, then the dots of Home', () => {
   const html = render(hubContent, 'all');
   assert.ok(html.includes('<div class="projectsMore" data-step="12" hidden>'));
-  assert.ok(html.includes(`aria-live="polite">12 of ${LIST.length} projects</span>`));
+  assert.equal(count(html, '<div class="new--decor">'), 1);
   assert.equal(count(html, '<script src="/js/projects-list.js" defer></script>'), 1);
-  const few = render(hubContent, 'all', LIST.slice(0, 5));
-  assert.ok(few.includes('aria-live="polite">All 5 projects shown</span>'));
 });
 
 test('place: one line, no empty part, no <br>', () => {

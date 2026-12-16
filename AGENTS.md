@@ -79,7 +79,7 @@ Change the source file, then run the commands. Never edit a generated file by ha
 |---|---|---|
 | The filter and news shim (the WordPress AJAX calls) | `js/static-backend.js` | `npm run lint && npm test && npm run test:browser` |
 | The project switch on a project page | `js/project-switch.js` | `npm run lint && npm test && npm run test:browser` |
-| The all projects list on the projects hub (View more) | `js/projects-list.js` | `npm run lint && npm test && npm run test:browser` |
+| The all projects list on the projects hub (View more, the slide at the page end) | `js/projects-list.js` | `npm run lint && npm test && npm run test:browser` |
 | The contact and the brief form in the browser | `js/forms.js` | `npm run lint && npm test && npm run test:browser` |
 | The cookie banner and the analytics consent | `js/consent.js`, `build/lib/partials/analytics.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The form endpoints, the uploads, the CMS login | `worker/*.js` | `npm run lint && npm test`, then `npx wrangler dev` to test the endpoints locally ([development.md → Hosting](docs/workflow/development.md#hosting--cloudflare-workers)) |

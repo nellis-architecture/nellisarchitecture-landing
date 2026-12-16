@@ -61,14 +61,10 @@ const hubAlt = (e) => {
 
 /* The hub list: the cards look as on Home. All are in the HTML; js/projects-list.js hides
    the cards after HUB_PAGE until "View more projects". */
-function hubList(list, manifest) {
-  const total = list.length;
-  return fill(loadPartial('projects-list'), {
-    ITEMS: items(list, manifest, 'projects-list-item', hubAlt),
-    STEP: HUB_PAGE,
-    COUNT: total > HUB_PAGE ? `${HUB_PAGE} of ${total} projects` : `All ${total} projects shown`,
-  });
-}
+const hubList = (list, manifest) => fill(loadPartial('projects-list'), {
+  ITEMS: items(list, manifest, 'projects-list-item', hubAlt),
+  STEP: HUB_PAGE,
+});
 
 const labelOf = (cat) => (cat === HUB ? 'Projects' : CATEGORIES[cat].label);
 

@@ -92,12 +92,12 @@ VIEWPORTS.forEach(([label, viewport]) => {
       assert.deepEqual(await state(), {
         visible: 12, count: `12 of ${total} projects`, button: false,
       });
-      const gaps = await page.evaluate(() => {
-        const box = (sel) => document.querySelector(sel).getBoundingClientRect();
-        return [box('.project__item').top - box('main nav[aria-label="Categories"]').bottom,
-          box('footer').top - box('.projectsMore__count').bottom];
+      /* The arrow near the page end must not pull the page past the new cards. */
+      await page.evaluate(() => {
+        const btn = document.querySelector('.projectsMore__btn').getBoundingClientRect();
+        window.scrollBy({ top: btn.top - window.innerHeight * 0.4, behavior: 'instant' });
       });
-      gaps.forEach((gap) => assert.ok(gap >= 20, `space around the hub list: ${gaps}`));
+      await page.waitForTimeout(900);
       await page.click('.projectsMore__btn');
       assert.deepEqual(await state(), {
         visible: 24, count: `24 of ${total} projects`, button: false,
@@ -105,6 +105,9 @@ VIEWPORTS.forEach(([label, viewport]) => {
       const focused = await page.evaluate(() => document.activeElement
         === document.querySelectorAll('.project__item')[12].querySelector('a'));
       assert.ok(focused);
+      await page.waitForTimeout(900);
+      const top = await page.evaluate(() => document.activeElement.getBoundingClientRect().top);
+      assert.ok(top > 0 && top < viewport.height, `the first new card is in view: ${top}`);
       await page.click('.projectsMore__btn');
       assert.deepEqual(await state(), {
         visible: total, count: `All ${total} projects shown`, button: true,
@@ -184,11 +187,75 @@ test('pages: a /projects/ hub card looks and moves as a Home card', async () => 
   });
 });
 
+/* The page end: the dots, the footer and the arrow, with the last card shown. */
+const pageEnd = (page, up) => page.evaluate(async (by) => {
+  const panel = document.querySelector('.centerProject');
+  const inPanel = getComputedStyle(panel).overflowY === 'auto';
+  const scroller = inPanel ? panel : document.scrollingElement;
+  scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'instant' });
+  await new Promise((done) => {
+    setTimeout(done, 1500);
+  });
+  if (by) {
+    scroller.scrollBy({ top: -by, behavior: 'instant' });
+    await new Promise((done) => {
+      setTimeout(done, 1500);
+    });
+  }
+  const box = (sel) => {
+    const el = document.querySelector(sel);
+    const r = el.getBoundingClientRect();
+    return [r.top, r.width, r.height].map(Math.round);
+  };
+  const image = (sel) => getComputedStyle(document.querySelector(sel)).backgroundImage;
+  const foot = getComputedStyle(document.querySelector('#foot'));
+  return {
+    decor: box('.new--decor')[0],
+    dots: [box('.nd1'), box('.nd2'), image('.nd1'), image('.nd2'), image('.new--decor')],
+    arrow: box('.arrowUp'),
+    foot: foot.opacity === '1' && box('#foot')[0],
+    motion: ['.center', '.arrowUp'].map((sel) => getComputedStyle(document.querySelector(sel))
+      .transitionDuration),
+  };
+}, up);
+
+[[1900, 950], [1280, 800]].forEach(([width, height]) => {
+  test(`pages: the end of /projects/ looks and moves as the end of Home (${width})`, async () => {
+    const ends = async (where) => {
+      const v = await visit(where, { width, height });
+      let got;
+      await check(v, `pages-hub-end${where.replace(/\//g, '-')}${width}`, async () => {
+        const more = v.page.locator('.projectsMore__btn');
+        if (where !== '/') {
+          await more.click();
+          await more.click();
+        }
+        got = { end: await pageEnd(v.page, 0), above: await pageEnd(v.page, 100) };
+      });
+      return got;
+    };
+    const want = await ends('/');
+    const got = await ends('/projects/');
+    assert.deepEqual(got, want);
+    assert.ok(got.end.foot);
+    assert.equal(got.above.foot, false);
+  });
+});
+
+test('pages: /projects/ hub keyboard focus in the footer shows the footer', async () => {
+  const v = await visit('/projects/');
+  await check(v, 'pages-hub-footer-focus', async () => {
+    await v.page.evaluate(() => document.querySelector('#foot a').focus({ preventScroll: true }));
+    await v.page.waitForSelector('.projectsHub.is-end');
+  });
+});
+
 test('pages: /projects/ hub list without JS shows all projects', async () => {
   const v = await visit('/projects/', DESKTOP, { javaScriptEnabled: false });
   await check(v, 'pages-hub-no-js', async () => {
     assert.equal(await v.page.locator('.projectsHub .project__item:visible').count(), LIST.length);
     assert.equal(await v.page.locator('.projectsMore').isVisible(), false);
+    assert.equal(await v.page.locator('#foot').isVisible(), true);
   });
 });
 
