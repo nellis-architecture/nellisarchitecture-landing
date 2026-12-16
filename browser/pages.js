@@ -214,6 +214,7 @@ const pageEnd = (page, up) => page.evaluate(async (by) => {
     dots: [box('.nd1'), box('.nd2'), image('.nd1'), image('.nd2'), image('.new--decor')],
     arrow: box('.arrowUp'),
     foot: foot.opacity === '1' && box('#foot')[0],
+    cut: document.querySelector('#foot').getBoundingClientRect().bottom > window.innerHeight,
     motion: ['.center', '.arrowUp'].map((sel) => getComputedStyle(document.querySelector(sel))
       .transitionDuration),
   };
@@ -238,6 +239,7 @@ const pageEnd = (page, up) => page.evaluate(async (by) => {
     const got = await ends('/projects/');
     assert.deepEqual(got, want);
     assert.ok(got.end.foot);
+    assert.equal(got.end.cut, false, 'the footer fits in the slide');
     assert.equal(got.above.foot, false);
   });
 });
@@ -280,6 +282,31 @@ test('pages: /projects/ hub keyboard focus in the footer shows the footer', asyn
   await check(v, 'pages-hub-footer-focus', async () => {
     await v.page.evaluate(() => document.querySelector('#foot a').focus({ preventScroll: true }));
     await v.page.waitForSelector('.projectsHub.is-end');
+  });
+});
+
+/* A scroll between press and release moves the link away: no click. */
+test('pages: /projects/ hub footer links take a slow mouse click (1000)', async () => {
+  const v = await visit('/projects/', { width: 1000, height: 600 });
+  await check(v, 'pages-hub-footer-click', async () => {
+    const { page } = v;
+    await page.evaluate(() => {
+      const link = document.querySelector('#foot .email');
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.footClick = true;
+      });
+      window.scrollBy({
+        top: link.getBoundingClientRect().top - window.innerHeight * 0.8, behavior: 'instant',
+      });
+    });
+    await page.waitForTimeout(1000);
+    const at = await page.locator('#foot .email').first().boundingBox();
+    await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(130);
+    await page.mouse.up();
+    assert.equal(await page.evaluate(() => window.footClick), true);
   });
 });
 

@@ -33,9 +33,11 @@
   update();
   window.addEventListener('scroll', lift, { passive: true });
   window.addEventListener('resize', lift);
-  /* Keyboard: the fixed footer shows only at the page end. */
+  /* Keyboard: from 1180 px the footer is fixed and shows only at the page end. */
   document.querySelector('#foot').addEventListener('focusin', () => {
-    window.scrollTo(0, document.documentElement.scrollHeight);
+    if (window.matchMedia('(min-width: 1180px)').matches) {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    }
   });
 
   button.addEventListener('click', () => {

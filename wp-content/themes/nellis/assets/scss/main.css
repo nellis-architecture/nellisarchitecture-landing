@@ -7431,4 +7431,55 @@ h5, h6 {
     transform: translateY(-255px);
   }
 }
+
+/* Footer of all pages: smaller text, more space (LND-138). The footer must stay 280px high
+   or less (255px up to 1439px): Home and the hub slide up by that height. */
+@media (min-width: 1180px) {
+  .footer .name,
+  .footer .discription,
+  .footer .project .projectUp,
+  .footer .project .projectDown,
+  .footer .GotSkills span,
+  .footer .follow a {
+    font-size: 14px;
+  }
+
+  .footer .copyright,
+  .footer .polit {
+    font-size: 12px;
+  }
+
+  .footer .name,
+  .footer .project .projectUp,
+  .footer .discription,
+  .footer .follow span {
+    margin-bottom: 14px;
+  }
+
+  .footer .follow a:not(:first-child) {
+    margin-top: 12px;
+  }
+
+  .footer .GotSkills {
+    margin-top: 34px;
+  }
+
+  .footer .GotSkills .footer__email {
+    margin-top: 14px;
+  }
+}
+
+@media (min-width: 1180px) and (max-width: 1439px) {
+  .footer__container {
+    padding: 20px 20px 10px;
+  }
+
+  .footer .follow {
+    margin-top: 0;
+  }
+
+  .footer .polit {
+    margin-top: 54px;
+  }
+}
 /*# sourceMappingURL=main.css.map */
