@@ -306,3 +306,10 @@ test('the 4 category pages keep their item markup and have no hub list', () => {
     assert.equal(count(html, '<div class="project__item">'), names(cat).length, cat);
   });
 });
+
+test('only the hub has the film opening, hidden until its script runs', () => {
+  const html = render(hubContent, 'all');
+  assert.equal(count(html, '<div class="film" hidden>'), 1);
+  assert.ok(html.indexOf('/js/film.js') < html.indexOf('<div class="site-container'));
+  CATEGORY_KEYS.forEach((cat) => assert.ok(!render(fixture(), cat).includes('film'), cat));
+});

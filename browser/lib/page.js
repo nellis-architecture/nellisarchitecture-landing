@@ -76,8 +76,9 @@ after(async () => {
 });
 
 /* Opens BASE + pathname in a new context with the given viewport. The timezone is Dubai unless
-   `options` says otherwise, so the cookie banner (EEA, UK and CH timezones) stays away. */
-async function visit(pathname, viewport = DESKTOP, options = {}) {
+   `options` says otherwise, so the cookie banner (EEA, UK and CH timezones) stays away.
+   Without `film: true` the film opening of /projects/ does not start. */
+async function visit(pathname, viewport = DESKTOP, { film = false, ...options } = {}) {
   const browser = await connect();
   const context = await browser.newContext({ viewport, timezoneId: 'Asia/Dubai', ...options });
   const apiCalls = [];
@@ -90,6 +91,9 @@ async function visit(pathname, viewport = DESKTOP, options = {}) {
       });
     }
     if (url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') return route.abort();
+    if (!film && url.pathname === '/js/film.js') {
+      return route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
+    }
     if (url.pathname.startsWith('/api/')) return answerApi(route, request, apiCalls);
     return route.continue();
   });

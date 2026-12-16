@@ -7,6 +7,7 @@ import {
   startUpload, handleUpload, handleSend, handleFile,
 } from './uploads.js';
 import { handleAuth, handleCallback } from './oauth.js';
+import { handleVideo } from './video.js';
 
 const MAX_BYTES = 32768;
 const SENT = 'Thank you. Your message has been sent.';
@@ -64,6 +65,7 @@ const ROUTES = [
   [/^\/api\/file\/([^/]+)$/, handleFile],
   [/^\/api\/auth$/, handleAuth],
   [/^\/api\/callback$/, handleCallback],
+  [/^\/wp-content\/uploads\/.+\.mp4$/, handleVideo],
 ];
 
 export default {
