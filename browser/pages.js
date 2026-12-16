@@ -97,6 +97,12 @@ VIEWPORTS.forEach(([label, viewport]) => {
         return [box.width, box.height];
       });
       assert.deepEqual(h2, [1, 1]);
+      const gaps = await page.evaluate(() => {
+        const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+        return [box('.projectsList__item').top - box('main nav[aria-label="Categories"]').bottom,
+          box('footer').top - box('.projectsMore__count').bottom];
+      });
+      gaps.forEach((gap) => assert.ok(gap >= 32, `space around the hub list: ${gaps}`));
       const boxes = await page.evaluate(() => [...document
         .querySelectorAll('.projectsList__item:not(.projectsList__item--more)')].map((item) => {
         const media = item.querySelector('.projectsList__media').getBoundingClientRect();
