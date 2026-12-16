@@ -58,7 +58,9 @@ test('explore: the arrows go round, two quick clicks move two slides', async () 
   await check(v, 'explore-arrows', async () => {
     const { page } = v;
     await shows(page, 1);
-    await next(page).dblclick();
+    await next(page).click();
+    await page.waitForTimeout(100);
+    await next(page).click();
     await shows(page, 3);
     await page.locator('.explore__marker').nth(4).click();
     await shows(page, 5);

@@ -14,6 +14,7 @@
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0; // the slide that shows
   let target = 0; // the slide the track moves to: a second click counts from here
+  let moving = false; // a click or the timer moves the track, not a swipe
   let over = false;
   let timer = null;
 
@@ -26,6 +27,7 @@
 
   function go(index) {
     target = (index + slides.length) % slides.length;
+    moving = true;
     track.scrollTo({ left: target * track.clientWidth, behavior: still ? 'instant' : 'smooth' });
   }
 
@@ -43,8 +45,12 @@
     const position = track.scrollLeft / track.clientWidth;
     const index = Math.round(position);
     if (index !== current) show(index);
-    if (Math.abs(position - index) < 0.01) target = index; // at rest, also after a swipe
+    if (!moving) target = index;
+    else if (Math.abs(position - target) < 0.01) moving = false;
   }, { passive: true });
+  ['pointerdown', 'wheel'].forEach((type) => track.addEventListener(type, () => {
+    moving = false;
+  }, { passive: true }));
   block.querySelectorAll('.explore__arrow').forEach((arrow) => {
     arrow.addEventListener('click', () => go(target + Number(arrow.dataset.step)));
   });
