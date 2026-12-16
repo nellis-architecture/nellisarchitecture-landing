@@ -8,6 +8,7 @@ const privacy = require('../build/lib/pages/privacy');
 const { checkFileDays } = privacy;
 const studio = require('../build/lib/pages/studio');
 const people = require('../build/lib/pages/people');
+const homePage = require('../build/lib/pages/');
 const project = require('../build/lib/pages/project');
 const {
   PAGES, renderPages, readContent, readSite, validateSite,
@@ -647,4 +648,52 @@ test('each start scene of the film has its still picture', () => {
     fs.existsSync(path.join(ROOT, 'wp-content/uploads/2026/12', `nellis-film-shot-${i + 1}.jpg`)),
     `shot ${i + 1}`,
   ));
+});
+
+const HOME = readContent(ROOT, 'index');
+const renderHome = (content = HOME) => homePage.render(content, {
+  site: readSite(ROOT),
+  page: PAGES.find((p) => p.content === 'index'),
+  projects: loadProjects(ROOT),
+});
+
+test('Home: the cards, then View more, the 5 slides and the dots (LND-140)', () => {
+  const html = renderHome();
+  const order = ['<div class="projectGrid">', '<div class="projectsMore" hidden>',
+    '<section class="explore"', '<div class="elscroll">', '<div class="new--decor">'];
+  const at = order.map((s) => {
+    assert.equal(count(html, s), 1, s);
+    return html.indexOf(s);
+  });
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+  const block = html.split('<section class="explore"')[1].split('</section>')[0];
+  assert.match(block, /<h2 [^>]*>Explore by category<\/h2>/);
+  assert.ok(block.includes('<a class="explore__cta" href="/contact/">'));
+  const slides = block.split('<a class="explore__slide"').slice(1);
+  assert.deepEqual(HOME.explore.map((e) => e.link), ['/projects/architecture/',
+    '/projects/interior-design/', '/projects/landscape/', '/projects/master-planning/',
+    '/studio/']);
+  assert.equal(slides.length, 5);
+  HOME.explore.forEach((e, i) => {
+    assert.ok(slides[i].startsWith(` href="${e.link}"`), e.title);
+    assert.ok(slides[i].includes(`class="explore__title">${escText(e.title)}</h3>`), e.title);
+    assert.ok(slides[i].includes(`<p>${escText(e.text)}</p>`), e.title);
+    assert.ok(slides[i].includes('loading="lazy"'), e.title);
+  });
+});
+
+test('Home escapes the text of the slides', () => {
+  const [first, ...rest] = HOME.explore;
+  const html = renderHome({
+    ...HOME, explore: [{ ...first, title: 'A & <b>', text: '<i>"x"</i>' }, ...rest],
+  });
+  assert.ok(html.includes('<h3 class="explore__title">A &amp; &lt;b&gt;</h3>'));
+  assert.ok(html.includes('aria-label="A &amp; &lt;b&gt;"'));
+  assert.ok(!html.includes('<i>'));
+});
+
+test('a project page has no View more and no slides', () => {
+  const html = renderProject(loadProjects(ROOT)[0], readSite(ROOT));
+  assert.ok(!html.includes('projectsMore'));
+  assert.ok(!html.includes('class="explore'));
 });

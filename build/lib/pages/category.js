@@ -15,8 +15,6 @@ const { picture, readManifest } = require('../images');
 /* The /projects/ hub uses this module with category 'all'. */
 const HUB = 'all';
 const HUB_HREF = '/projects/';
-/* The hub shows this many projects; "View more projects" adds the same number. */
-const HUB_PAGE = 12;
 const IND = ' '.repeat(20);
 const SEP = '<span aria-hidden="true">›</span>';
 
@@ -59,30 +57,9 @@ const hubAlt = (e) => {
   return where ? `${alt} in ${where}` : alt;
 };
 
-/* The "Explore by category" slides (js/explore.js). The link has the text, so the alt is empty. */
-function explore(list, manifest) {
-  const slide = loadPartial('explore-slide');
-  return fill(loadPartial('explore'), {
-    TOTAL: list.length,
-    SLIDES: list.map((e, i) => fill(slide, {
-      HREF: escAttr(e.link),
-      IMG: picture({ src: e.image, alt: '', slot: 'explore' }, manifest),
-      N: i + 1,
-      TOTAL: list.length,
-      TITLE: escText(e.title),
-      TEXT: escText(e.text),
-    })).join('\n'),
-    MARKERS: list.map((e) => `${' '.repeat(28)}<button type="button" class="explore__marker" `
-      + `aria-label="${escAttr(e.title)}"></button>`).join('\n'),
-  });
-}
-
-/* The hub list: the cards look as on Home. All are in the HTML; js/projects-list.js hides
-   the cards after HUB_PAGE until "View more projects". */
-const hubList = (list, slides, manifest) => fill(loadPartial('projects-list'), {
+/* The hub list: the cards look as on Home. */
+const hubList = (list, manifest) => fill(loadPartial('projects-list'), {
   ITEMS: items(list, manifest, 'projects-list-item', hubAlt),
-  STEP: HUB_PAGE,
-  EXPLORE: explore(slides, manifest),
 });
 
 /* The project types in the sidebar, in the order and with the look of Home. */
@@ -181,8 +158,7 @@ function render(content, {
       H1: escText(content.h1),
       INTRO: escText(content.intro),
       CATEGORY_LINKS: categoryLinks(page.category),
-      ITEMS: page.category === HUB ? hubList(list, content.explore, manifest)
-        : items(list, manifest),
+      ITEMS: page.category === HUB ? hubList(list, manifest) : items(list, manifest),
     }),
     footer(site),
   ].join('\n');

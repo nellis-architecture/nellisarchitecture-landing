@@ -669,6 +669,7 @@
       </div>
       <div class="container">
 
+        <div class="projectGrid">
         <div class="howCategoryActive">
           <span>OUR PROJECTS:</span> <br>
           <span>ALL</span>
@@ -1038,6 +1039,8 @@
             <div class="projectPL">
             </div>
           </div>
+        </div>
+
                 <div class="elscroll"></div>
 
 
@@ -1834,7 +1837,7 @@ Dune elevates the family's lifestyle by seamlessly integrating aesthetics, comfo
       function fitScroll() {
         const scrollelem = document.querySelector('.elscroll');
         const rect = scrollelem.getBoundingClientRect();
-        scrollelem.style.height = window.innerHeight - rect.top + 250 + 'px';
+        scrollelem.style.height = Math.max(0, window.innerHeight - rect.top + 250) + 'px';
       }
       function loadFilter(picked) {
         saveFilter();
@@ -1843,7 +1846,7 @@ Dune elevates the family's lifestyle by seamlessly integrating aesthetics, comfo
         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
         xhr.onreadystatechange = function() {
           if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-            document.querySelector('.center .container').innerHTML = xhr.responseText + '<div class="elscroll"></div><div class="new--decor"><div class="nd1"></div><div class="nd2"></div></div>';
+            document.querySelector('.projectGrid').innerHTML = xhr.responseText;
             fitScroll();
             markCurrent();
             if (picked) {
@@ -1918,6 +1921,11 @@ Dune elevates the family's lifestyle by seamlessly integrating aesthetics, comfo
   </script>
 
   <style>
+    /* The filters replace the cards in this box. The box itself has no place in the layout. */
+    .projectGrid {
+      display: contents;
+    }
+
     .elscroll {
       width: 100%;
     }

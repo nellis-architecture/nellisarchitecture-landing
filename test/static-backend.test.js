@@ -79,7 +79,7 @@ function load(gridHtml, { thumbSizes = null, file = null } = {}) {
       listeners[ev] = fn;
     },
     querySelector: (sel) => {
-      if (sel === '.center .container') return grid;
+      if (sel === '.projectGrid') return grid;
       const thumb = thumbSizes && { getAttribute: () => thumbSizes };
       return sel === '.centerMini .project__item img[sizes]' ? thumb : null;
     },

@@ -1,10 +1,12 @@
-const { escText, fill, loadPartial } = require('../html');
+const {
+  escText, escAttr, fill, loadPartial,
+} = require('../html');
 const {
   head, top, affiliations, navSite, follow, footer, emailTokens, phoneTokens, year,
 } = require('../chrome');
 const { seoTokens, yoastPage } = require('../seo');
 const { earlyScript } = require('../projects');
-const { prioritize, readManifest } = require('../images');
+const { picture, prioritize, readManifest } = require('../images');
 const { grid } = require('./grid');
 
 /* Fixed head values, raw HTML. SEO values come from content.seo (seoTokens). */
@@ -28,6 +30,24 @@ const CLOSED_PROJECT = {
   CONTENT: '',
   TYPE_SET: '',
 };
+
+/* The "Explore by category" slides (js/explore.js). The link has the text, so the alt is empty. */
+function explore(list, manifest) {
+  const slide = loadPartial('explore-slide');
+  return fill(loadPartial('explore'), {
+    TOTAL: list.length,
+    SLIDES: list.map((e, i) => fill(slide, {
+      HREF: escAttr(e.link),
+      IMG: picture({ src: e.image, alt: '', slot: 'explore' }, manifest),
+      N: i + 1,
+      TOTAL: list.length,
+      TITLE: escText(e.title),
+      TEXT: escText(e.text),
+    })).join('\n'),
+    MARKERS: list.map((e) => `${' '.repeat(28)}<button type="button" class="explore__marker" `
+      + `aria-label="${escAttr(e.title)}"></button>`).join('\n'),
+  });
+}
 
 /* hub: content/pages/projects.json, its heading and intro show over the film. */
 function render(content, {
@@ -53,6 +73,7 @@ function render(content, {
         CENTER_CLASS: '',
         PROJECT_COUNT: projects.length,
         GRID: grid(projects, { manifest }),
+        BLOCKS: loadPartial('view-more') + explore(content.explore, manifest),
         FOLLOW: followHtml,
         ...emailTokens(site),
         ...phoneTokens(site),

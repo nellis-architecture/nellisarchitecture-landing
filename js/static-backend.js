@@ -14,7 +14,7 @@
 
   /* WordPress answers "all" with an empty list; keep Home's own grid for it. */
   document.addEventListener('DOMContentLoaded', () => {
-    const grid = document.querySelector('.center .container');
+    const grid = document.querySelector('.projectGrid');
     if (grid && grid.querySelector('.project__item')) homeGrid = grid.innerHTML;
     const thumb = document.querySelector('.centerMini .project__item img[sizes]');
     if (thumb) {

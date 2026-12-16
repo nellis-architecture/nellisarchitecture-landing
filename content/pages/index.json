@@ -1,5 +1,37 @@
 {
   "h1": "Award-Winning Architect in Dubai",
+  "explore": [
+    {
+      "title": "Architecture",
+      "text": "The sites range from the beachfront at Palm Jumeirah to hillsides in Greece and Iraq. The lie of the land, the direction of the sun and the views help determine where a building sits and how its rooms are arranged.",
+      "link": "/projects/architecture/",
+      "image": "/wp-content/uploads/2025/07/Zoya1-scaled.jpg"
+    },
+    {
+      "title": "Interior design",
+      "text": "We design the interiors alongside the building. The proportions of a room and the way daylight falls help determine where we place the joinery, lighting and furniture.",
+      "link": "/projects/interior-design/",
+      "image": "/wp-content/uploads/2026/09/Lumeria-3-scaled.jpg"
+    },
+    {
+      "title": "Landscape",
+      "text": "We plan gardens, courtyards and shorelines alongside the buildings they adjoin. Planting, water and shade help make these spaces usable as the weather changes through the year.",
+      "link": "/projects/landscape/",
+      "image": "/wp-content/uploads/2026/06/6-scaled.jpg"
+    },
+    {
+      "title": "Master planning",
+      "text": "For neighbourhoods, resorts and mixed-use districts, we start with the streets, plots and public spaces. We look at how people will move between buildings, where they can find shade and what they can see along the way.",
+      "link": "/projects/master-planning/",
+      "image": "/wp-content/uploads/2025/02/Kakatiya_Visual-3-1-scaled.jpg"
+    },
+    {
+      "title": "About the studio",
+      "text": "Lee Nellis leads our Dubai studio. From here, we work across the Middle East, Asia, Africa and Europe. Our architects, interior designers and landscape designers work together from first sketch to handover.",
+      "link": "/studio/",
+      "image": "/wp-content/uploads/2025/02/team.jpg"
+    }
+  ],
   "seo": {
     "title": "Architect Dubai, Luxury Villa Architects | Nellis Architecture",
     "og_title": "",

@@ -443,7 +443,7 @@ test('a sidebar category filters the grid in place on Home and on project pages'
   });
   assert.ok(script.includes("const FILTER_KEY = 'nellisProjectFilter';"));
   const times = (s) => html.split(s).length - 1;
-  const swaps = times("querySelector('.center .container').innerHTML = xhr.responseText");
+  const swaps = times("querySelector('.projectGrid').innerHTML = xhr.responseText");
   const scrolls = times('            showCurrent();');
   assert.equal(scrolls, swaps, 'each filter shows the open project');
 });

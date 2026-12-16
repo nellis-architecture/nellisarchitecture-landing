@@ -30,8 +30,9 @@ wp-content/                                                        # theme asset
 data/                 # static "backend", generated: search index, filters, news JSON
 js/static-backend.js  # intercepts the theme's old AJAX calls, serves data/ instead
 js/project-switch.js  # project pages: switch the open project in place
-js/projects-list.js   # projects hub: View more projects, the slide at the page end
-js/explore.js         # projects hub: the Explore by category slides
+js/projects-list.js   # projects hub: the slide at the page end
+js/view-more.js       # Home: View more projects
+js/explore.js         # Home: the Explore by category slides
 js/film.js            # Home: the film opening
 content/news/*.md     # news source of truth (edited via the CMS)
 content/pages/*.json  # page content source of truth (edited via the CMS)

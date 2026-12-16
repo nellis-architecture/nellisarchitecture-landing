@@ -77,41 +77,12 @@ const SWEEP = ['/', '/projects/', ...CATEGORY_KEYS.map((cat) => `/projects/${cat
 const VIEWPORTS = [['desktop', DESKTOP], ['mobile', MOBILE]];
 
 VIEWPORTS.forEach(([label, viewport]) => {
-  test(`pages: /projects/ hub list, View more (${label})`, async () => {
+  test(`pages: the /projects/ hub shows all projects (${label})`, async () => {
     const v = await visit('/projects/', viewport);
     await check(v, `pages-hub-${label}`, async () => {
-      const { page } = v;
-      await page.waitForSelector('.projectsMore:not([hidden])');
-      const state = () => page.evaluate(() => ({
-        visible: [...document.querySelectorAll('.projectsHub .project__item')]
-          .filter((el) => el.offsetParent !== null).length,
-        count: document.querySelector('.projectsMore__count').textContent,
-        button: document.querySelector('.projectsMore__btn').hidden,
-      }));
-      const total = LIST.length;
-      assert.deepEqual(await state(), {
-        visible: 12, count: `12 of ${total} projects`, button: false,
-      });
-      /* The arrow near the page end must not pull the page past the new cards. */
-      await page.evaluate(() => {
-        const btn = document.querySelector('.projectsMore__btn').getBoundingClientRect();
-        window.scrollBy({ top: btn.top - window.innerHeight * 0.4, behavior: 'instant' });
-      });
-      await page.waitForTimeout(900);
-      await page.click('.projectsMore__btn');
-      assert.deepEqual(await state(), {
-        visible: 24, count: `24 of ${total} projects`, button: false,
-      });
-      const focused = await page.evaluate(() => document.activeElement
-        === document.querySelectorAll('.project__item')[12].querySelector('a'));
-      assert.ok(focused);
-      await page.waitForTimeout(900);
-      const top = await page.evaluate(() => document.activeElement.getBoundingClientRect().top);
-      assert.ok(top > 0 && top < viewport.height, `the first new card is in view: ${top}`);
-      await page.click('.projectsMore__btn');
-      assert.deepEqual(await state(), {
-        visible: total, count: `All ${total} projects shown`, button: true,
-      });
+      const cards = v.page.locator('.projectsHub .project__item:visible');
+      assert.equal(await cards.count(), LIST.length);
+      assert.equal(await v.page.locator('.projectsMore, .explore').count(), 0);
     });
   });
 
@@ -225,11 +196,6 @@ const pageEnd = (page, up) => page.evaluate(async (by) => {
       const v = await visit(where, { width, height });
       let got;
       await check(v, `pages-hub-end${where.replace(/\//g, '-')}${width}`, async () => {
-        const more = v.page.locator('.projectsMore__btn');
-        if (where !== '/') {
-          await more.click();
-          await more.click();
-        }
         got = { end: await pageEnd(v.page, 0), above: await pageEnd(v.page, 100) };
         got.scrollbar = await v.page.evaluate(() => getComputedStyle(document.documentElement)
           .scrollbarWidth);
@@ -315,7 +281,6 @@ test('pages: /projects/ hub list without JS shows all projects', async () => {
   const v = await visit('/projects/', DESKTOP, { javaScriptEnabled: false });
   await check(v, 'pages-hub-no-js', async () => {
     assert.equal(await v.page.locator('.projectsHub .project__item:visible').count(), LIST.length);
-    assert.equal(await v.page.locator('.projectsMore').isVisible(), false);
     assert.equal(await v.page.locator('#foot').isVisible(), true);
   });
 });

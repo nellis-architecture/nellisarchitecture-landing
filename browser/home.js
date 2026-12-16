@@ -81,6 +81,102 @@ VIEWPORTS.forEach(([label, viewport]) => {
   });
 });
 
+const list = (page) => page.evaluate(() => {
+  const more = document.querySelector('.projectsMore');
+  return {
+    visible: [...document.querySelectorAll('.projectGrid .project__item')]
+      .filter((el) => el.offsetParent !== null).length,
+    count: more.hidden ? '' : more.querySelector('.projectsMore__count').textContent,
+    button: !more.hidden && !more.querySelector('.projectsMore__btn').hidden,
+    dots: document.querySelectorAll('.new--decor').length,
+    slides: document.querySelectorAll('.explore__slide').length,
+    gap: document.querySelector('.elscroll').offsetHeight,
+  };
+});
+const FIRST = {
+  visible: 12, count: `12 of ${PROJECTS} projects`, button: true, dots: 1, slides: 5, gap: 0,
+};
+const pick = (page, name) => page.locator('.nav__project_item a:visible', { hasText: name })
+  .first().click();
+
+VIEWPORTS.forEach(([label, viewport]) => {
+  test(`home: View more adds 12 projects (${label})`, async () => {
+    const v = await visit('/', viewport);
+    await check(v, `home-more-${label}`, async () => {
+      const { page } = v;
+      const more = page.locator('.projectsMore__btn');
+      assert.deepEqual(await list(page), FIRST);
+      await more.click();
+      assert.deepEqual(await list(page), {
+        ...FIRST, visible: 24, count: `24 of ${PROJECTS} projects`,
+      });
+      assert.ok(await page.evaluate(() => document.activeElement
+        === document.querySelectorAll('.projectGrid .project__item')[12].querySelector('a')));
+      await page.waitForTimeout(900);
+      const top = await page.evaluate(() => document.activeElement.getBoundingClientRect().top);
+      assert.ok(top > 0 && top < viewport.height, `the first new card is in view: ${top}`);
+      await more.click();
+      assert.deepEqual(await list(page), {
+        ...FIRST, visible: PROJECTS, count: `All ${PROJECTS} projects shown`, button: false,
+      });
+    });
+  });
+
+  test(`home: a filter shows all its projects, All starts at 12 again (${label})`, async () => {
+    const v = await visit('/', viewport);
+    await check(v, `home-more-filter-${label}`, async () => {
+      const { page } = v;
+      await page.locator('.explore__marker').nth(2).click();
+      await page.waitForFunction(() => {
+        const track = document.querySelector('.explore__track');
+        return Math.abs(track.scrollLeft - 2 * track.clientWidth) < 2;
+      });
+      await page.locator('.explore__label').first().hover();
+      const slide = await page.evaluate(() => document.querySelector('.explore__track').scrollLeft);
+      /* A script click: Playwright would scroll to the link first. */
+      const filter = async (name, file) => {
+        await page.evaluate((text) => [...document.querySelectorAll('.nav__project_item a')]
+          .find((a) => a.textContent.trim() === text && a.offsetParent).click(), name);
+        await waitGrid(page, filterHrefs(file));
+        await page.waitForTimeout(600);
+        assert.deepEqual(await list(page), {
+          ...FIRST, visible: filterHrefs(file).length, count: '', button: false,
+        }, name);
+      };
+      /* The short list first, from the page end: it must leave no gap above the dots. */
+      await page.evaluate(() => {
+        const panel = document.querySelector('.centerProject');
+        panel.scrollTo({ top: panel.scrollHeight, behavior: 'instant' });
+      });
+      await page.waitForTimeout(300);
+      await filter('landscape', 'landscape_1.html');
+      await filter('architecture', 'architecture_1.html');
+      const now = await page.evaluate(() => [document.querySelector('.explore__track').scrollLeft,
+        document.querySelector('.explore__count').textContent]);
+      assert.deepEqual(now, [slide, '3 / 5'], 'the filter does not move the slides');
+      await page.locator('.allButton:visible').first().click();
+      await page.waitForSelector('.projectsMore:not([hidden])');
+      await page.waitForTimeout(600);
+      assert.deepEqual(await list(page), FIRST);
+    });
+  });
+});
+
+test('home: the remembered filter shows all its projects, All starts at 12', async () => {
+  const v = await visit('/', DESKTOP);
+  await check(v, 'home-more-memory', async () => {
+    const { page } = v;
+    await pick(page, 'architecture');
+    await waitGrid(page, filterHrefs('architecture_1.html'));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitGrid(page, filterHrefs('architecture_1.html'));
+    assert.equal((await list(page)).visible, filterHrefs('architecture_1.html').length);
+    await page.locator('.allButton:visible').first().click();
+    await page.waitForSelector('.projectsMore:not([hidden])');
+    assert.equal((await list(page)).visible, 12);
+  });
+});
+
 test('home: the master planning filter shows WEST LINKS', async () => {
   const file = path.join(ROOT, 'content', 'projects', 'west-links.json');
   const { category, slug } = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -131,8 +227,8 @@ test('home: /#<category> redirects to the category page', async () => {
 });
 
 const CARD_PAGES = [
-  ['/', PROJECTS],
-  ['/projects/', 12],
+  ['/', 12],
+  ['/projects/', PROJECTS],
   ['/projects/architecture/',
     filterHrefs('architecture_0.html').length + filterHrefs('architecture_1.html').length],
   ['/projects/architecture/zoya/', PROJECTS],

@@ -7,7 +7,7 @@ const {
 const LINKS = ['/projects/architecture/', '/projects/interior-design/', '/projects/landscape/',
   '/projects/master-planning/', '/studio/'];
 const open = async (viewport = DESKTOP, options = {}) => {
-  const v = await visit('/projects/', viewport, options);
+  const v = await visit('/', viewport, options);
   await v.page.mouse.move(1, 1);
   await v.page.locator('.explore').scrollIntoViewIfNeeded();
   return v;
@@ -32,11 +32,11 @@ const count = (page) => page.locator('.explore__count').textContent();
       const got = await v.page.evaluate(() => {
         const box = (el) => el.getBoundingClientRect();
         const block = box(document.querySelector('.explore'));
-        const side = document.querySelector('.leftbar__container').getBoundingClientRect();
+        const panel = document.querySelector('.centerProject').getBoundingClientRect();
         return {
           left: Math.round(block.left),
           right: Math.round(block.right),
-          side: Math.round(side.right),
+          panel: [panel.left, panel.right].map(Math.round),
           links: [...document.querySelectorAll('.explore__slide')].map((a) => a.pathname),
           fit: [...document.querySelectorAll('.explore__slide')].every((a) => {
             const text = box(a.querySelector('.explore__text'));
@@ -45,8 +45,7 @@ const count = (page) => page.locator('.explore__count').textContent();
           }),
         };
       });
-      assert.equal(got.right, viewport.width);
-      assert.equal(got.left, viewport.width > 980 ? got.side : 0);
+      assert.deepEqual([got.left, got.right], got.panel);
       assert.deepEqual(got.links, LINKS);
       assert.ok(got.fit);
     });
@@ -130,7 +129,7 @@ test('explore: reduced motion has no auto move', async () => {
 });
 
 test('explore: without JS the slides show, the controls do not', async () => {
-  const v = await visit('/projects/', DESKTOP, { javaScriptEnabled: false });
+  const v = await visit('/', DESKTOP, { javaScriptEnabled: false });
   await check(v, 'explore-no-js', async () => {
     assert.equal(await v.page.locator('.explore__slide').count(), 5);
     assert.equal(await v.page.locator('.explore__arrow').first().isVisible(), false);

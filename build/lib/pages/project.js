@@ -180,6 +180,7 @@ function panel(entry, projects, manifest, site, followHtml) {
     CENTER_CLASS: ' centerMini',
     PROJECT_COUNT: projects.length,
     GRID: grid(projects, { slot: 'thumb', current: entry.url, manifest }),
+    BLOCKS: '',
     FOLLOW: followHtml,
     ...emailTokens(site),
     ...phoneTokens(site),

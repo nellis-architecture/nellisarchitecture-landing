@@ -181,7 +181,7 @@ function filter() {
   };
   const document = {
     querySelector: (s) => ({
-      '.center .container': container,
+      '.projectGrid': container,
       '.center .container a.project__link': first,
       '.allproject': {},
     })[s] || null,

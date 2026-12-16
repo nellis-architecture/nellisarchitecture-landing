@@ -7306,7 +7306,9 @@ h5, h6 {
   margin: 0;
 }
 
+/* Home: the "View more projects" button (js/view-more.js). */
 .projectsMore {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7441,10 +7443,12 @@ h5, h6 {
   }
 }
 
-/* Projects hub: the "Explore by category" slides (LND-140, js/explore.js). The block is as wide as
+/* Home: the "Explore by category" slides (LND-140, js/explore.js). The block is as wide as
    the page: the negative margins are the padding of the container. */
 .explore {
   --side: clamp(24px, 4vw, 64px);
+  align-self: stretch; /* one column */
+  grid-column: 1 / -1; /* two columns */
   margin: 72px -40px 0;
   padding-top: 56px;
   border-top: 1px solid rgba(0, 47, 34, 0.12);
