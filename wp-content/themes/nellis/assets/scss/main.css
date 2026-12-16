@@ -7495,8 +7495,8 @@ h5, h6 {
 .film__text {
   position: absolute;
   top: 0;
-  left: var(--margin);
-  right: calc(var(--margin) + 80px);
+  left: var(--margin, 20px);
+  right: calc(var(--margin, 20px) + 80px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -7523,7 +7523,7 @@ h5, h6 {
 
 @media (max-width: 980px) and (min-height: 500px) {
   .film__text {
-    right: var(--margin);
+    right: var(--margin, 20px);
     height: calc(100vh - 128px);
     height: calc(100svh - 128px);
   }
