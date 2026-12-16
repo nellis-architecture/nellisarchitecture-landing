@@ -7441,7 +7441,7 @@ h5, h6 {
   }
 }
 
-/* The film opening of the projects hub (LND-136, js/film.js): above the page, under the
+/* The film opening of Home and the projects hub (LND-136, LND-143, js/film.js): above the page, under the
    cookie banner. Only transform and opacity move. */
 .film {
   position: fixed;
@@ -7601,15 +7601,16 @@ h5, h6 {
 }
 
 /* The theme animates these boxes: the film measures them, so they must not move. */
-.film-on .projectsHub,
-.film-on .projectsHub .centerProject,
-.film-on .projectsHub .container,
+.film-on .center,
+.film-on .centerProject,
+.film-on .centerProject .container,
+.film-on .centerProject .project__item,
 .film-on .leftbar .logo,
 .film-on .leftbar .logo img {
   transition: none;
 }
 
-.film-on .hubTypes,
+.film-on .leftbar .leftbar__projects,
 .film-on .leftbar__bottom {
   transition: opacity 1.1s 1.2s ease-out, transform 1.3s 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -7622,7 +7623,7 @@ h5, h6 {
   transition: border-color 0.9s 1.7s ease-out;
 }
 
-.film-wait .hubTypes,
+.film-wait .leftbar .leftbar__projects,
 .film-wait .leftbar__bottom {
   opacity: 0;
   transform: translateX(-28px);
@@ -7634,7 +7635,7 @@ h5, h6 {
 
 @media (prefers-reduced-motion: reduce) {
   .film *,
-  .film-on .hubTypes,
+  .film-on .leftbar .leftbar__projects,
   .film-on .leftbar__bottom,
   .film-on .leftbar__container {
     animation: none !important;

@@ -629,3 +629,10 @@ test('a CMS schema adds one block after the generated one; project pages stay un
   assert.ok(!out.includes('{{'));
   assert.ok(out.includes('</script>\n\t<!-- / Yoast SEO plugin. -->'));
 });
+
+test('Home has the film opening, a project page does not', () => {
+  const home = registryPages().find((p) => p.file === 'index.html').html;
+  assert.equal(count(home, '<div class="film" hidden>'), 1);
+  assert.ok(home.indexOf('/js/film.js') < home.indexOf('<div class="site-container'));
+  assert.ok(!renderProject(loadProjects(ROOT)[0], readSite(ROOT)).includes('film.js'));
+});

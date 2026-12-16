@@ -42,6 +42,7 @@ function render(content, {
     }),
     top(content.h1, site),
     fill(loadPartial('page-index'), {
+      FILM: loadPartial('film'),
       NAV: navSite(site.nav),
       AFFILIATIONS: affiliations(site.affiliations, '  '),
       ...emailTokens(site),

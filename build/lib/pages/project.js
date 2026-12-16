@@ -213,6 +213,7 @@ function render(entry, { site, projects, manifest = readManifest() }) {
     headHtml,
     top(name, site),
     fill(loadPartial('page-index'), {
+      FILM: '',
       NAV: navSite(site.nav),
       AFFILIATIONS: affiliations(site.affiliations, '  '),
       ...emailTokens(site),

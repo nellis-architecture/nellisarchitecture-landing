@@ -1,5 +1,6 @@
-/* The film opening of the projects hub (build/lib/partials/film.html). The film is a layer above
-   the finished page, with white copies of the logo, the menu lines, the heading and the intro.
+/* The film opening of Home and the projects hub (build/lib/partials/film.html). The film is a
+   layer above the finished page, with white copies of the logo and the menu lines, and on the hub
+   of the heading and the intro.
    The first scroll crops the layer to the first project image: its edge shows the green originals
    below. Three nested layers slide against each other, so only transform and opacity move.
    Without JS the layer stays hidden. */
@@ -59,6 +60,17 @@
 
   const boxOf = (selector) => document.querySelector(selector).getBoundingClientRect();
 
+  /* The part of the first project image that shows: the card can crop it or be a little higher. */
+  function frameBox() {
+    const {
+      left, top, right, width, bottom,
+    } = boxOf('.centerProject .project__item');
+    const end = Math.min(bottom, boxOf('.centerProject .project__item picture').bottom);
+    return {
+      left, top, right, width, bottom: end, height: end - top,
+    };
+  }
+
   function put(el, {
     left, top, width, height,
   }) {
@@ -71,8 +83,9 @@
 
   function makeCopies() {
     part('burger').append(document.querySelector('.leftbar .burger svg').cloneNode(true));
-    texts = ['.categoryTitle', '.categoryIntro'].map((selector) => {
-      const page = document.querySelector(`.projectsHub ${selector}`);
+    texts = [
+      ...document.querySelectorAll('.projectsHub .categoryTitle, .projectsHub .categoryIntro'),
+    ].map((page) => {
       const copy = page.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
       part('arrow').before(copy);
@@ -106,6 +119,11 @@
     state = 'done';
     Object.entries(events).forEach(([name, fn]) => window.removeEventListener(name, fn));
     film.classList.add('is-done');
+    // From 760 px Home scrolls in this panel: the film goes with it.
+    const panel = document.querySelector('.centerProject');
+    panel.addEventListener('scroll', () => {
+      film.style.transform = `translateY(${-panel.scrollTop}px)`;
+    });
     film.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: still ? 300 : 1000, easing: 'ease-in-out', fill: 'forwards',
     }).onfinish = () => {
@@ -130,7 +148,7 @@
     const move = { duration: DURATION, easing: EASE, fill: 'forwards' };
     const width = film.clientWidth;
     const height = film.clientHeight;
-    const frame = boxOf('.projectsHub .project__item picture');
+    const frame = frameBox();
     const full = Math.max(height, frame.bottom);
     const right = width - frame.right;
     const under = full - frame.bottom;
