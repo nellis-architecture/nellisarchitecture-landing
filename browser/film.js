@@ -229,10 +229,30 @@ test('film: the cookie banner works with the keyboard', async () => {
 test('film: reduced motion shows a still image, then a fade', async () => {
   const v = await open(DESKTOP, { reducedMotion: 'reduce' });
   await check(v, 'film-still', async () => {
-    await ready(v.page);
-    assert.ok(await v.page.evaluate(() => document.querySelector('.film video').paused));
+    await v.page.waitForSelector('.film__still.is-on');
+    assert.equal(await v.page.evaluate(() => document.querySelector('.film video').src), '');
     await v.page.mouse.wheel(0, 120);
     await v.page.waitForSelector('.film', { state: 'detached', timeout: 1500 });
+  });
+});
+
+test('film: the still shows and the move lands when the film does not load', async () => {
+  const v = await open(MOBILE);
+  await check(v, 'film-blocked', async () => {
+    const { page } = v;
+    await page.route('**/*.mp4', () => {}); // no answer, as on a slow phone
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('.film__still.is-on');
+    await page.waitForLoadState();
+    const still = await page.evaluate(() => {
+      const { width, height } = document.querySelector('.film__still').getBoundingClientRect();
+      return { width, height };
+    });
+    assert.ok(still.width >= MOBILE.width && still.height >= MOBILE.height, 'fills the window');
+    assert.equal(await page.locator('.film video.is-on').count(), 0);
+    await page.keyboard.press('ArrowDown');
+    await landed(page);
+    await gone(page);
   });
 });
 

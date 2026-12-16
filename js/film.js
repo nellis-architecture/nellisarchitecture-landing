@@ -7,7 +7,7 @@
   'use strict';
 
   const DIR = '/wp-content/uploads/2026/12/';
-  // Seconds into the film, each just after a cut.
+  // Seconds into the film, each just after a cut. Still: nellis-film-shot-<n>.jpg, n from 1.
   const SHOTS = [9.5, 12.35, 16, 20.7, 57.05, 65.1, 67.9, 76.6, 104.25, 110.3, 119.1, 121.85,
     135.8, 138.8, 151.8, 157.65];
   const END = 162.5; // before the closing logo of the film
@@ -37,22 +37,35 @@
     try {
       localStorage.setItem(KEY, shot);
     } catch { /* no storage */ }
-    return SHOTS[shot];
+    return shot;
   }
 
-  function startVideo() {
-    const shot = pickShot();
-    video.addEventListener('loadedmetadata', () => {
-      video.currentTime = shot;
-    }, { once: true });
-    video.addEventListener('seeked', () => {
-      video.classList.add('is-on');
-      if (!still) video.play().catch(() => {});
-    }, { once: true });
+  /* iOS loads a video only after play(). The Low Power Mode refuses play(): the still stays. */
+  function startVideo(shot) {
     video.addEventListener('timeupdate', () => {
+      if (video.currentTime >= SHOTS[shot]) video.classList.add('is-on');
       if (video.currentTime > END) video.currentTime = 0.05;
     });
-    video.src = `${DIR}nellis-film-${root.clientWidth <= 900 ? 720 : 1080}.mp4`;
+    video.src = `${DIR}nellis-film-${root.clientWidth <= 900 ? 720 : 1080}.mp4#t=${SHOTS[shot]}`;
+    video.play().catch(() => {});
+  }
+
+  /* The still of the scene loads before the large film, which then fades in above it. It is a
+     background: the image protection of the theme wraps each <img> and breaks its size. */
+  function startScene() {
+    const shot = pickShot();
+    const picture = new Image();
+    const next = () => {
+      if (!still && state === 'open') startVideo(shot);
+    };
+    picture.addEventListener('load', () => {
+      part('still').style.backgroundImage = `url("${picture.src}")`;
+      part('still').classList.add('is-on');
+      next();
+    });
+    picture.addEventListener('error', next);
+    picture.fetchPriority = 'high';
+    picture.src = `${DIR}nellis-film-shot-${shot + 1}.jpg`;
   }
 
   const boxOf = (selector) => document.querySelector(selector).getBoundingClientRect();
@@ -135,7 +148,7 @@
     film.style.height = `${full}px`;
     part('arrow').style.animation = 'none';
     part('arrow').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
-    video.animate([
+    part('view').animate([
       { transform: `scale(${ZOOM})` },
       { transform: `translate(${shift}px, ${frame.top}px) scale(${scale})` },
     ], move);
@@ -196,7 +209,7 @@
   window.history.scrollRestoration = 'manual';
   root.classList.add('film-on', 'film-wait');
   film.hidden = false;
-  startVideo();
+  startScene();
   Object.entries(events).forEach(([name, fn]) => {
     window.addEventListener(name, fn, { passive: false });
   });

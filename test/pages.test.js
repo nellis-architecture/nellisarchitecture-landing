@@ -636,3 +636,12 @@ test('Home has the film opening, a project page does not', () => {
   assert.ok(home.indexOf('/js/film.js') < home.indexOf('<div class="site-container'));
   assert.ok(!renderProject(loadProjects(ROOT)[0], readSite(ROOT)).includes('film.js'));
 });
+
+test('each start scene of the film has its still picture', () => {
+  const script = fs.readFileSync(path.join(ROOT, 'js', 'film.js'), 'utf8');
+  const shots = script.match(/SHOTS = \[([^\]]*)/)[1].split(',');
+  shots.forEach((_, i) => assert.ok(
+    fs.existsSync(path.join(ROOT, 'wp-content/uploads/2026/12', `nellis-film-shot-${i + 1}.jpg`)),
+    `shot ${i + 1}`,
+  ));
+});
