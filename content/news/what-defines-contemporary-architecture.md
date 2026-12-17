@@ -100,7 +100,7 @@ Architecture should not have to pretend in order to be interesting.
 
 ## **Designing for a future we cannot predict**
 
-One of the challenges of architecture is that we are always designing for a future we cannot fully understand. A home being designed today may [still be occupied twenty or thirty years from now](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/).
+One of the challenges of architecture is that we are always designing for a future we cannot fully understand. A home being designed today may still be [occupied twenty or thirty years from now](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/).
 
 <br>
 
@@ -112,7 +112,7 @@ We should be thinking about how a building can accommodate change rather than de
 
 <br>
 
-The same applies to the way a building relates to its surroundings. Before considering a visual style, we need to understand the location, climate, culture and people who will use it. [A house in Dubai](https://nellisarchitecture.com/news/how-dubais-climate-shapes-every-decision-a-luxury-architect-makes/) should not automatically look or function like a house in England. The conditions are different, and the architecture should respond accordingly.
+The same applies to the way a building relates to its surroundings. Before considering a visual style, we need to understand the [location, climate, culture and people](https://nellisarchitecture.com/news/how-dubais-climate-shapes-every-decision-a-luxury-architect-makes/) who will use it. A house in Dubai should not automatically look or function like a house in England. The conditions are different, and the architecture should respond accordingly.
 
 <br>
 
@@ -120,7 +120,7 @@ Mashrabiya screens are a good example: they get reinterpreted for contemporary D
 
 <br>
 
-This is something we consider across our projects at [Nellis Architecture](https://nellisarchitecture.com/). We work in [different countries and environments](https://nellisarchitecture.com/projects/), but the intention is never to repeat the same building in a different location. The consistency should come from the principles behind the design.
+This is something we consider across our projects at [Nellis Architecture](https://nellisarchitecture.com/). We work in [different countries and environments](https://nellisarchitecture.com/projects/architecture/), but the intention is never to repeat the same building in a different location. The consistency should come from the principles behind the design.
 
 <br>
 
@@ -186,4 +186,4 @@ These are questions architects have been asking for generations. And they are st
 
 ## **What is the difference between modern and contemporary architecture?**
 
-Modern architecture names a specific design movement from the twentieth century, built on a fairly fixed set of principles. Contemporary architecture has no single style: it covers whatever is being designed and built now, so it can draw on many different influences and eras at once, as covered in [Modern vs Contemporary Villas on the Palm](https://nellisarchitecture.com/news/modern-vs-contemporary-villas-on-the-palm/).
+Modern architecture names a specific design movement from the twentieth century, built on a fairly fixed set of principles. Contemporary architecture has no single style: it covers whatever is being designed and built now, so it can draw on many different influences and eras at once, as covered in Modern vs Contemporary Villas on the Palm.
