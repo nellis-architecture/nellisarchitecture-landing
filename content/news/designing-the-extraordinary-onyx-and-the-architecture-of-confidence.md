@@ -1,16 +1,20 @@
 ---
 title: "Designing the Extraordinary: Onyx and the Architecture of Confidence"
 id: "1104"
-slug: "designing-the-extraordinary-onyx-and-the-architecture-of-confidence"
-category: "villa-design-architecture"
-date: "December 24, 2025"
-description: "Onyx is an award winning luxury villa design shaped by yacht inspired architecture, cultural symbolism and contemporary craft. Discover how a Dubai based architectural firm created a bespoke, modern residence that balances confidence, context and elegance"
-og_title: "Designing the Extraordinary | Luxury Villa Design in Africa | Nellis Architecture"
+date: December 24, 2025
+slug: designing-the-extraordinary-onyx-and-the-architecture-of-confidence
+category: villa-design-architecture
+og_title: Designing the Extraordinary | Luxury Villa Design in Africa | Nellis
+  Architecture
+description: Onyx is an award winning luxury villa design shaped by yacht
+  inspired architecture, cultural symbolism and contemporary craft. Discover how
+  a Dubai based architectural firm created a bespoke, modern residence that
+  balances confidence, context and elegance
 ---
 
 ---
 
-Every project begins with a spark. For Onyx, that spark was the idea of movement, of fluid lines, light and luxury inspired by the form of a yacht. The result became more than a high end villa design. It became a statement of confidence for [Nellis Architecture’s](https://nellisarchitecture.com/news/miraia-award-winning-5-star-single-residence-international-property-awards-2025/) first completed project on the African continent and a symbol of how contemporary residential architecture can carry identity across geography. “This project asked us to be both brave and precise,” says Lee Nellis, Principal Architect. “Extraordinary architecture happens when ambition is balanced with care. A home has to feel grounded and connected to its place, no matter how bold the concept.”
+Every project begins with a spark. For [Onyx](https://nellisarchitecture.com/projects/architecture/onyx/), that spark was the idea of movement, of fluid lines, light and luxury inspired by the form of a yacht. The result became more than a [high end villa design](https://nellisarchitecture.com/studio/architecture-design/). It became a statement of confidence for Nellis Architecture’s [first completed project on the African continent](https://nellisarchitecture.com/projects/architecture/) and a symbol of how contemporary residential architecture can carry identity across geography. “This project asked us to be both brave and precise,” says Lee Nellis, Principal Architect. “Extraordinary architecture happens when ambition is balanced with care. A home has to feel grounded and connected to its place, no matter how bold the concept.”
 
 This year, Onyx in Sierra Leone received a Five Star Award for Best Architecture, Single Residence, Sierra Leone at the African Property Awards 2025 to 2026. The recognition marks a milestone for an emerging Dubai based architectural firm with growing international reach and reinforces a belief that creative ambition and crafted execution can translate across cultures, climates and expectations.
 
@@ -22,7 +26,7 @@ This year, Onyx in Sierra Leone received a Five Star Award for Best Architecture
 
  
 
-The story of Onyx began not with a blank page, but with an inherited design that lacked direction. The original proposal was structurally workable, but aesthetically limited, a common condition in fast developing contexts where speed outpaces design quality. “We received a previous design that was, honestly, quite poor,” recalls Valentina Ezhova, who worked on the concept and modelling. “We decided to start fresh, keeping the structure but transforming the façade into something fluid and sleek.” Rather than layering decoration onto an existing shell, the team reimagined the building altogether. The new concept was rooted in motion, aerodynamic curves and the refined surfaces often associated with yacht design. Form became a continuous gesture, reducing mass and creating a sense of effortless, contemporary confidence.
+The story of Onyx began not with a blank page, but with [an inherited design that lacked direction](https://nellisarchitecture.com/news/when-the-brief-comes-pre-built-a-studio-reflection-with-pieter-ben-and-quinton-nellis-architecture/). The original proposal was structurally workable, but aesthetically limited, a common condition in fast developing contexts where speed outpaces design quality. “We received a previous design that was, honestly, quite poor,” recalls Valentina Ezhova, who worked on the concept and modelling. “We decided to start fresh, keeping the structure but transforming the façade into something fluid and sleek.” Rather than layering decoration onto an existing shell, the team reimagined the building altogether. The new concept was rooted in motion, aerodynamic curves and the refined surfaces often associated with yacht design. Form became a continuous gesture, reducing mass and creating a sense of effortless, contemporary confidence.
 
 Lee had long been fascinated by yacht design and the way it expresses movement through sculpted curvature. That fascination became both aesthetic inspiration and architectural strategy. The villa was reconceived as an object shaped by light, air and flow, elevating it from conventional residential architecture into something sculptural, modern and memorable.
 
@@ -74,9 +78,9 @@ For the design team, Onyx became a professional turning point, particularly in t
 
  
 
-For [Nellis Architecture](https://nellisarchitecture.com/news/the-craft-of-time-why-enduring-architecture-matters/), Onyx is more than a project. It is a declaration of what residential architecture can be when vision, discipline and trust align. “It was a concept we had never tried before,” says Pieter. “Seeing it realised, and then recognised at the African Property Awards, gives us confidence. It proves that our design philosophy, balancing beauty, craft and context, can resonate anywhere.” Valentina agrees. “I am proud of this one. I expected it to win. It stands apart.”
+For Nellis Architecture, Onyx is more than a project. It is a declaration of what residential architecture can be when vision, discipline and trust align. “It was a concept we had never tried before,” says Pieter. “Seeing it realised, and then recognised at the African Property Awards, gives us confidence. It proves that our design philosophy, balancing beauty, craft and context, can resonate anywhere.” Valentina agrees. “I am proud of this one. I expected it to win. It stands apart.”
 
-For a young, Dubai based architectural firm expanding internationally, the recognition marks not only expertise, but identity. “[Onyx](https://nellisarchitecture.com/projects/architecture/onyx/) confirmed that a Dubai based studio can design confidently for other regions while still feeling local,” says Lee. “It shows that if you listen carefully, research deeply and keep your standards high, the work will speak clearly in any context.”
+For a young, Dubai based architectural firm expanding internationally, the recognition marks not only expertise, but identity. “Onyx confirmed that a Dubai based studio can design confidently for other regions while still feeling local,” says Lee. “It shows that if you listen carefully, research deeply and keep your standards high, the work will speak clearly in any context.”
 
  
 
