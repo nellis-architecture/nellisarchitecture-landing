@@ -1,14 +1,20 @@
 ---
-title: "Miraia, Award-Winning 5-Star Single Residence"
-seo_title: "Miraia, Award-Winning 5-Star Single Residence | International Property Awards 2025"
+title: Miraia, Award-Winning 5-Star Single Residence
+date: November 24, 2025
+slug: miraia-award-winning-5-star-single-residence-international-property-awards-2025
+category: studio-news-culture
+seo_title: Miraia, Award-Winning 5-Star Single Residence | International
+  Property Awards 2025
+og_title: Miraia, Award-Winning 5-Star Single Residence | International Property
+  Awards 2025 - Nellis Architecture
+description: Miraia brings quiet to the coastline, uniting architectural design,
+  landscape, and villa interior design in Dubai. Created by award-winning
+  architects, the home pairs crafted detail with calm performance for modern
+  family life.
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/11/Miraia-Award-Winning-5-Star-Single-Residence-International-Property-Awards-2025.webp
+hero_alt: Miraia, Award-Winning 5-Star Single Residence | International Property
+  Awards 2025
 id: "1000"
-slug: "miraia-award-winning-5-star-single-residence-international-property-awards-2025"
-category: "studio-news-culture"
-date: "November 24, 2025"
-description: "Miraia brings quiet to the coastline, uniting architectural design, landscape, and villa interior design in Dubai. Created by award-winning architects, the home pairs crafted detail with calm performance for modern family life."
-og_title: "Miraia, Award-Winning 5-Star Single Residence | International Property Awards 2025 - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/11/Miraia-Award-Winning-5-Star-Single-Residence-International-Property-Awards-2025.webp"
-hero_alt: "Miraia, Award-Winning 5-Star Single Residence | International Property Awards 2025"
 ---
 
 ---
@@ -17,7 +23,7 @@ hero_alt: "Miraia, Award-Winning 5-Star Single Residence | International Propert
 
  
 
-Miraia, Designing Stillness on the Sea, began with a rare blank canvas. The brief asked for more than spectacle. It asked for a home that helps its owners arrive, slow, and feel composed. As Dubai architects trusted by clients searching for a top architectural firm Dubai, we framed the project around stillness, rhythm, and climate comfort.
+[Miraia](https://nellisarchitecture.com/projects/architecture/miraia/), [Designing Stillness on the Sea](https://nellisarchitecture.com/news/miraia-designing-stillness-on-the-sea-miraia/), began with a rare blank canvas. The brief asked for more than spectacle. It asked for a home that helps its owners arrive, slow, and feel composed. As Dubai architects trusted by clients searching for a top architectural firm Dubai, we framed the project around stillness, rhythm, and climate comfort.
 
 “Our aim was to create a house you feel before you reach the door, a calm sequence that lets the day fall away,” says Lee Nellis, Principal Architect.
 
@@ -31,9 +37,9 @@ Miraia, Designing Stillness on the Sea, began with a rare blank canvas. The brie
 
  
 
-At the centre sits a sunken courtyard where water, light, and movement meet. Rooms open to living elements in every direction, so the plan reads as a gentle loop rather than a line of closed boxes. Deep reveals temper glare, planted courts guide breeze, and views run from pool to garden to sky. The name Miraia combines a Latin root for reflection with a soft feminine cadence, a nod to a layout that is curving, layered, and quietly alive. “Water, shade, and planting do the heavy lifting when comfort is the goal. They settle the air and connect family life to the landscape,” says Margaret Pluta, Landscape Architect.
+At the centre sits a sunken courtyard where water, light, and movement meet. Rooms open to living elements in every direction, so the plan reads as a gentle loop rather than a line of closed boxes. Deep reveals temper glare, planted courts guide breeze, and views run from pool to garden to sky. The name Miraia combines a Latin root for reflection with a soft feminine cadence, a nod to a layout that is curving, layered, and quietly alive. “Water, shade, and planting do the heavy lifting when comfort is the goal. They settle the air and [connect family life to the landscape](https://nellisarchitecture.com/studio/landscape-architecture/),” says Margaret Pluta, Landscape Architect.
 
-This approach underpins luxury villa design by award-winning architects at Miraia. Materials are honest and tactile, with stone you want to touch and timber that will mellow with time. The result is Dubai villa interior design that feels grounded and serene, while supporting modern villa interior design with adaptable lighting and concealed storage.
+This approach underpins luxury villa design by award-winning architects at Miraia. Materials are honest and tactile, with stone you want to touch and timber that will mellow with time. The result is Dubai villa [interior design that feels grounded](https://nellisarchitecture.com/studio/interior-design/) and serene, while supporting modern villa interior design with adaptable lighting and concealed storage.
 
  
 
