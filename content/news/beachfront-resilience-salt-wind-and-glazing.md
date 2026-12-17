@@ -1,13 +1,15 @@
 ---
 title: "Beachfront Resilience: Salt, Wind, And Glazing"
-id: "989"
-slug: "beachfront-resilience-salt-wind-and-glazing"
-category: "villa-design-architecture"
-date: "November 07, 2025"
-description: "Designing Dubai beachfront villas for salt, wind, glare and humidity: marine-grade details, shaded courtyards and slim-frame glazing built for the coast."
+date: November 07, 2025
+slug: beachfront-resilience-salt-wind-and-glazing
+category: villa-design-architecture
 og_title: "Beachfront Resilience: Salt, Wind, And Glazing - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/11/qENpH5_A.jpeg"
+description: "Designing Dubai beachfront villas for salt, wind, glare and
+  humidity: marine-grade details, shaded courtyards and slim-frame glazing built
+  for the coast."
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/11/qENpH5_A.jpeg
 hero_alt: "Beachfront Resilience: Salt, Wind, And Glazing"
+id: "989"
 ---
 
 ---
@@ -16,7 +18,7 @@ hero_alt: "Beachfront Resilience: Salt, Wind, And Glazing"
 
  
 
-On the shoreline, salt, wind, glare, and humidity set the brief before style. As Dubai architects and a top architectural firm in Dubai, we create every luxury villa design around its microclimate, then refine details for comfort and longevity. Frames, fixings, and finishes are marine grade, shaded courtyards and cross-ventilation temper heat, and interiors use durable finishes suited to villa interior design in Dubai.
+On the shoreline, salt, wind, glare, and humidity set the brief before style. As Dubai architects and a top architectural firm in Dubai, we create every [luxury villa design around its microclimate](https://nellisarchitecture.com/studio/architecture-design/), then refine details for comfort and longevity. Frames, fixings, and finishes are marine grade, shaded courtyards and cross-ventilation temper heat, and interiors use durable finishes suited to villa interior design in Dubai.
 
 “We design for the site first, then for style. A luxury villa should feel fresh after the second summer and the tenth,” says Lee Nellis, Principal Architect.
 
@@ -26,7 +28,7 @@ On the shoreline, salt, wind, glare, and humidity set the brief before style. As
 
  
 
-Glazing sits on the front line of coastal architectural design. We specify Vitrocsa ultra-slim frame systems for high wind-load resistance, corrosion-tested components, and minimal sightlines that elevate modern villa interior design while protecting performance. Thresholds are flush for step-free living, and we test drainage, sealants, and stainless fixings on site.
+Glazing sits on the front line of [coastal architectural design](https://nellisarchitecture.com/news/living-with-the-sea-what-coastal-architecture-really-requires-on-palm-jumeirah/). We specify [Vitrocsa ultra-slim frame systems](https://nellisarchitecture.com/news/visiting-vitrocsa-in-switzerland-nellis-architecture-x-glassline/) for high wind-load resistance, corrosion-tested components, and minimal sightlines that elevate modern villa interior design while protecting performance. Thresholds are flush for step-free living, and we test drainage, sealants, and stainless fixings on site.
 
 “By the coast, performance comes from details you rarely notice, correct fixings, clean drainage, and verified seal lines,” says Quinton Murdoch, Associate Architect.
 
@@ -36,7 +38,7 @@ Glazing sits on the front line of coastal architectural design. We specify Vitro
 
  
 
-Roof pitches and setbacks follow coastal zone rules from the start. Discreet solar arrays supply hot water and power, while smart metering reduces grid demand. Materials and landscaping are selected for salt tolerance, low water use, and easy upkeep.
+Roof pitches and setbacks follow coastal zone rules from the start. Discreet solar arrays supply hot water and power, while smart metering reduces grid demand. Materials and landscaping are [selected for salt tolerance](https://nellisarchitecture.com/studio/landscape-architecture/), low water use, and easy upkeep.
 
  
 
@@ -50,7 +52,7 @@ The World Economic Forum highlights how strategic waterfront renewal, nature-bas
 
  
 
-A unique family retreat for private gatherings, relaxation, and wellness, Zoya combines two residences into one expansive beachfront home. Stepped angular terraces, inspired by gentle seawater ripples, frame uninterrupted sky views for sunbathing by day and stargazing at night. The plan layers a fitness room, steam bath, and a tea room overlooking a terrace with a private yoga deck, flowing water, and an infinity pool that visually merges with the sea.
+A unique family retreat for private gatherings, relaxation, and wellness, [Zoya](https://nellisarchitecture.com/projects/architecture/zoya/) combines two residences into one expansive beachfront home. Stepped angular terraces, inspired by gentle seawater ripples, frame uninterrupted sky views for sunbathing by day and stargazing at night. The plan layers a fitness room, steam bath, and a tea room overlooking a terrace with a private yoga deck, flowing water, and an infinity pool that visually merges with the sea.
 
  
 
