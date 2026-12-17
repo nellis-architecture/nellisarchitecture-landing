@@ -1,19 +1,22 @@
 ---
-title: "Water as Experience"
-seo_title: "Water as Experience | Pools, Rills and Thermal Comfort in Gulf Architecture | Nellis Architecture"
-id: "1071"
-slug: "water-as-experience-pools-rills-and-thermal-comfort"
-category: "landscape-outdoor-living"
-date: "December 18, 2025"
-description: "Exploring how pools, rills and water walls create luxury experiences and thermal comfort in Gulf architecture. A study of passive cooling, shallow water courts and shaded outdoor living by Nellis Architecture"
+title: Water as Experience
+date: December 18, 2025
+slug: water-as-experience-pools-rills-and-thermal-comfort
+category: landscape-outdoor-living
+seo_title: Water as Experience | Pools, Rills and Thermal Comfort in Gulf
+  Architecture | Nellis Architecture
 og_title: "Water as Experience: Pools, Rills and Thermal Comfort"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/12/Water-as-Experience.jpg"
-hero_alt: "Pools, Rills and Thermal Comfort"
+description: Exploring how pools, rills and water walls create luxury
+  experiences and thermal comfort in Gulf architecture. A study of passive
+  cooling, shallow water courts and shaded outdoor living by Nellis Architecture
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/12/Water-as-Experience.jpg
+hero_alt: Pools, Rills and Thermal Comfort
+id: "1071"
 ---
 
 ---
 
-In hot climates, water is more than a feature. It is a presence. A way to cool, to soften and to slow down a space. Across the Gulf, where sunlight is constant and temperatures rise quickly, water has long shaped how buildings feel and how comfort is created. For our studio, water is not an add-on. It is part of the architecture. It defines movement, anchors courtyards and transforms outdoor areas into calm, inhabitable spaces throughout the year. “Water has an emotional dimension. It changes how people breathe and behave,” says Lee Nellis, Principal Architect. “A well designed pool or rill is not decoration. It is atmosphere.”
+In hot climates, water is more than a feature. It is a presence. A way to cool, to soften and to slow down a space. Across the Gulf, where sunlight is constant and temperatures rise quickly, [water has long shaped how buildings feel](https://nellisarchitecture.com/news/water-reflection-and-stillness-islamic-garden-principles-in-contemporary-palm-jumeirah-villa-design/) and how comfort is created. For our studio, water is not an add-on. It is part of the architecture. It defines movement, anchors courtyards and transforms outdoor areas into calm, inhabitable spaces throughout the year. “Water has an emotional dimension. It changes how people breathe and behave,” says Lee Nellis, Principal Architect. “A well designed pool or rill is not decoration. It is atmosphere.”
 
  
 
@@ -21,7 +24,7 @@ In hot climates, water is more than a feature. It is a presence. A way to cool, 
 
  
 
-In [residential projects](https://nellisarchitecture.com/) across the Gulf, water is often the first signal of arrival. Still, reflecting surfaces create a sense of pause. Infinity edges extend the horizon. Courtyard pools cool the air before it enters the home.
+In [residential projects](https://nellisarchitecture.com/projects/landscape/) across the Gulf, water is often the first signal of arrival. Still, reflecting surfaces create a sense of pause. Infinity edges extend the horizon. [Courtyard pools cool the air](https://nellisarchitecture.com/studio/landscape-architecture/) before it enters the home.
 
 Common elements include:
 
@@ -117,6 +120,6 @@ Rills cut through limestone and travertine connect the main terrace to the court
 
 The upper levels frame the water below, allowing the reflecting surfaces to bounce daylight deep into the living spaces. This creates shifting patterns of light that change with the time of day, adding to the home’s sense of calm. In a region where heat can often dictate how spaces are used, Miraia’s water-led layout allows outdoor terraces and semi covered zones to remain comfortable long after midday. “Every level has a relationship to water,” says Quinton Murdoch, Associate Architect. “It is either seen, heard or felt. That continuity ties the entire building together.”
 
-The landscaping reinforces this experience. Lush planting surrounds the pool and courtyard edges, softening glare and providing additional evaporative cooling. Margaret Pluta’s planting strategy focused on species that thrive in coastal environments, maintaining comfort while keeping the home visually grounded in its setting. In [Miraia](https://nellisarchitecture.com/news/miraia-award-winning-5-star-single-residence-international-property-awards-2025/), water is not a decorative luxury. It is a tool of climate, comfort and emotion. A quiet mediator between architecture and environment. A presence that turns a large villa into a place of refuge.
+The landscaping reinforces this experience. Lush planting surrounds the pool and courtyard edges, softening glare and providing additional evaporative cooling. Margaret Pluta’s planting strategy focused on species that thrive in coastal environments, maintaining comfort while keeping the home visually grounded in its setting. In [Miraia](https://nellisarchitecture.com/projects/architecture/miraia/), water is not a decorative luxury. It is a tool of climate, comfort and emotion. A quiet mediator between architecture and environment. A presence that turns a large villa into a place of refuge.
 
 Miraia shows what is possible when water becomes part of the architectural structure itself, not something added at the end. It stands as one of the clearest expressions of our studio’s belief that the best homes are not only seen, they are felt.
