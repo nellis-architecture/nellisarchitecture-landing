@@ -1,13 +1,17 @@
 ---
 title: "25 Questions: The Art of a Good Architectural Brief"
+date: December 22, 2025
+slug: 25-questions-the-art-of-a-good-brief
+category: villa-design-architecture
 seo_title: "25 Questions: The Art of a Good Architectural Brief | Nellis Architecture"
+description: A guide to the 25 questions every architect should ask during the
+  qualification stage. Discover how Nellis Architecture shapes clearer, more
+  meaningful villa design and residential architecture briefs.
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/12/25-questions.jpg
+hero_alt: • architecture design • architect • architectural firm • villa design
+  • interior design • villa interior design • residential architecture • luxury
+  villa design Dubai
 id: "1077"
-slug: "25-questions-the-art-of-a-good-brief"
-category: "villa-design-architecture"
-date: "December 22, 2025"
-description: "A guide to the 25 questions every architect should ask during the qualification stage. Discover how Nellis Architecture shapes clearer, more meaningful villa design and residential architecture briefs."
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/12/25-questions.jpg"
-hero_alt: "• architecture design • architect • architectural firm • villa design • interior design • villa interior design • residential architecture • luxury villa design Dubai"
 ---
 
 ---
@@ -34,7 +38,7 @@ A well-structured set of questions avoids misunderstandings later. It defines ex
 
  
 
-The first part of the qualification process focuses on facts. Built-up area (BUA), Gross Floor Area (GFA), and overall scope determine whether the project requires architecture, [interior design](https://nellisarchitecture.com/news/the-craft-of-time-why-enduring-architecture-matters/), landscape design or all three.
+The first part of the qualification process focuses on facts. Built-up area (BUA), Gross Floor Area (GFA), and overall scope determine whether the project requires architecture, [interior design](https://nellisarchitecture.com/studio/interior-design/), [landscape design](https://nellisarchitecture.com/studio/landscape-architecture/) or all three.
 
 Questions that ground the project include:
 
