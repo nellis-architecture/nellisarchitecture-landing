@@ -1,14 +1,19 @@
 ---
-title: "Full Circle Moments and Firsts: A Conversation with Anastasia, Intern at Nellis Architecture"
+title: "Full Circle Moments and Firsts: A Conversation with Anastasia, Intern at
+  Nellis Architecture"
+date: August 15, 2025
+slug: full-circle-moments-and-firsts-a-conversation-with-anastasia-intern-at-nellis-architecture
+category: studio-news-culture
+og_title: "Full Circle Moments and Firsts: A Conversation with Anastasia, Intern
+  at Nellis Architecture - Nellis Architecture"
+description: "Anastasia, an architecture student from Moscow, looks back on her
+  one-month internship at Nellis Architecture in Dubai: her first time in a
+  working studio."
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/08/midjourney-editor-1755166501078.png
+hero_alt: "Full Circle Moments and Firsts: A Conversation with Anastasia, Intern
+  at Nellis Architecture"
+link: https://www.linkedin.com/posts/viktoriia-sikorska-58167271_anastasias-internship-at-nellis-architecture-activity-7362043496188338176-Fv7l?utm_source=share&utm_medium=member_desktop&rcm=ACoAAA8537EBPlGfSMMcZUVPKbi8s5i3jpm5Tqs
 id: "981"
-slug: "full-circle-moments-and-firsts-a-conversation-with-anastasia-intern-at-nellis-architecture"
-category: "studio-news-culture"
-date: "August 15, 2025"
-description: "Anastasia, an architecture student from Moscow, looks back on her one-month internship at Nellis Architecture in Dubai: her first time in a working studio."
-og_title: "Full Circle Moments and Firsts: A Conversation with Anastasia, Intern at Nellis Architecture - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/08/midjourney-editor-1755166501078.png"
-hero_alt: "Full Circle Moments and Firsts: A Conversation with Anastasia, Intern at Nellis Architecture"
-link: "https://www.linkedin.com/posts/viktoriia-sikorska-58167271_anastasias-internship-at-nellis-architecture-activity-7362043496188338176-Fv7l?utm_source=share&utm_medium=member_desktop&rcm=ACoAAA8537EBPlGfSMMcZUVPKbi8s5i3jpm5Tqs"
 ---
 
 ---
@@ -29,7 +34,7 @@ She wouldn’t call it a turning point exactly, but it planted a seed. And when 
 
 “It made asking questions easier. We even spoke the same language. Seeing someone like her in that kind of role was quietly inspiring.”
 
-That sense of welcome extended beyond language. At Nellis Architecture, Anastasia found herself in a space where interns weren’t sidelined. I wasn’t just observing. I was producing drawings, learning new tools, and working on real projects. I even got to be part of a villa on Palm Jumeirah, that’s something most students only dream of.”
+That sense of welcome extended beyond language. At Nellis Architecture, Anastasia found herself in a space where interns weren’t sidelined. I wasn’t just observing. I was producing drawings, learning new tools, and working on real projects. I even got to be part of [a villa on Palm Jumeirah](https://nellisarchitecture.com/news/what-makes-a-palm-villa-truly-luxury/), that’s something most students only dream of.”
 
  
 
@@ -59,7 +64,7 @@ Anastasia also worked on a live project in Emirates Hills, contributing to early
 
 This wasn’t her first internship, but it felt different.
 
-“At one of the last places I was exposed to, AI did quite a bit of the design work. It was a great experience, don’t get me wrong, but it felt disconnected. Here, everything is more human. You see the back and forth. You see how people challenge each other’s ideas, how everyone’s input matters.”
+“At one of the last places I was exposed to, [AI did quite a bit of the design work](https://nellisarchitecture.com/news/ai-in-home-design-useful-or-hype/). It was a great experience, don’t get me wrong, but it felt disconnected. Here, everything is more human. You see the back and forth. You see how people challenge each other’s ideas, how everyone’s input matters.”
 
 One thing she noticed early on was the way the teams are built.
 
