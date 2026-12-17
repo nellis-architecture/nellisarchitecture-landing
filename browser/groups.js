@@ -12,19 +12,26 @@ const open = async (viewport = DESKTOP, options = {}) => {
   return v;
 };
 const button = (page, n) => page.locator('.groups__btn').nth(n);
-/* The number of the project that shows in each group, with its counter. */
+/* The project that shows in each group, if the track, the counter and the line agree. */
 const counters = (page) => page.evaluate(() => [...document.querySelectorAll('.groups__group')]
-  .map((group) => [...group.querySelectorAll('.groups__item')]
-    .filter((el) => getComputedStyle(el).visibility === 'visible')
-    .map((el) => el.querySelector('.groups__count').textContent).join()));
+  .map((group) => {
+    const track = group.querySelector('.groups__list');
+    const lines = [...group.querySelectorAll('.explore__marker')];
+    const n = Math.round(track.scrollLeft / track.clientWidth);
+    return lines[n].getAttribute('aria-current') === 'true'
+      && Math.abs(track.scrollLeft - n * track.clientWidth) < 2
+      && group.querySelector('.explore__count').textContent;
+  }));
 const at = (n) => SIZES.map((size) => `${(n % size) + 1} / ${size}`);
+const arrow = (page, group, step) => page.locator('.groups__group').nth(group)
+  .locator('.explore__arrow').nth(step);
 const state = (page) => page.evaluate(() => {
   const groups = [...document.querySelectorAll('.groups__group')];
   const box = (el) => el.getBoundingClientRect();
   return {
     expanded: groups.map((g) => g.querySelector('button').getAttribute('aria-expanded')),
     links: groups.map((g) => [...g.querySelectorAll('a')]
-      .filter((a) => a.offsetParent && !a.closest('[inert]')).length),
+      .filter((a) => a.offsetParent && a.tabIndex === 0).length),
     lefts: groups.map((g) => Math.round(box(g).left - box(g.parentElement).left)),
     overflow: document.querySelector('.centerProject').scrollWidth
       - document.querySelector('.centerProject').clientWidth,
@@ -49,9 +56,15 @@ const CLOSED = ['false', 'false', 'false', 'false'];
           block: sides(document.querySelector('.groups')),
           grid: sides(document.querySelector('.project__item')),
           rows: Object.values(rows),
+          wide: [...document.querySelectorAll('.groups__group')].flatMap((g) => [...g.children]
+            .filter((el) => box(el).right > box(g).right + 1).map((el) => el.className)),
+          shape: [...document.querySelectorAll('.is-active .groups__img')]
+            .map((el) => (box(el).width / box(el).height).toFixed(2)),
         };
       });
       assert.deepEqual(got.block, got.grid);
+      assert.deepEqual(got.wide, []);
+      assert.deepEqual(got.shape, ['1.78', '1.78', '1.78', '1.78']);
       got.rows.forEach((tops) => assert.equal(new Set(tops).size, 1, JSON.stringify(got.rows)));
       const s = await state(v.page);
       assert.deepEqual([s.links, s.overflow], [[0, 0, 0, 0], 0]);
@@ -59,20 +72,59 @@ const CLOSED = ['false', 'false', 'false', 'false'];
   });
 });
 
-test('groups: the next project each 6 s, the mouse holds it', async () => {
+test('groups: the next project each 4.5 s, the mouse holds its group', async () => {
   const v = await open();
   await check(v, 'groups-auto', async () => {
     const { page } = v;
-    const start = await counters(page);
-    const first = [0, 1].find((n) => at(n).join() === start.join());
-    assert.notEqual(first, undefined, start.join());
-    await page.waitForFunction((old) => document
-      .querySelector('.groups__item.is-active .groups__count').textContent !== old, start[0]);
-    await page.waitForTimeout(1200);
-    assert.deepEqual(await counters(page), at(first + 1));
+    const name = page.locator('.groups__group').nth(0).locator('.explore__count');
     await button(page, 0).hover();
-    await page.waitForTimeout(7000);
-    assert.deepEqual(await counters(page), at(first + 1));
+    await page.waitForTimeout(1500);
+    const held = await name.textContent();
+    const free = (await counters(page))[2];
+    await page.waitForTimeout(6000);
+    assert.equal(await name.textContent(), held);
+    assert.notEqual((await counters(page))[2], free);
+  });
+});
+
+test('groups: the arrows and the lines are those of the slides below', async () => {
+  const v = await open(DESKTOP, { reducedMotion: 'reduce' });
+  await check(v, 'groups-arrows', async () => {
+    const { page } = v;
+    const look = (block) => page.evaluate((sel) => {
+      const el = document.querySelector(sel);
+      const style = (part, keys) => {
+        const s = getComputedStyle(el.querySelector(part));
+        return keys.map((k) => s[k]);
+      };
+      const x = (n) => el.querySelectorAll('.explore__arrow svg')[n].getBoundingClientRect().left;
+      return [
+        style('.explore__count', ['fontSize', 'color', 'letterSpacing']),
+        style('.explore__arrow[aria-disabled="true"] svg', ['width', 'opacity', 'transform']),
+        style('.explore__marker[aria-current="true"]', ['backgroundColor', 'height']),
+        Math.round(x(1) - x(0)),
+      ];
+    }, block);
+    assert.deepEqual(await look('.groups__group'), await look('.explore'));
+    await arrow(page, 2, 1).click();
+    await arrow(page, 2, 1).click();
+    await page.waitForTimeout(300);
+    assert.deepEqual(await counters(page), ['1 / 4', '1 / 2', '3 / 6', '1 / 6']);
+    await page.locator('.groups__group').nth(1).locator('.explore__marker').nth(1)
+      .click();
+    await page.waitForTimeout(300);
+    assert.equal((await counters(page))[1], '2 / 2');
+    assert.equal(await arrow(page, 1, 1).getAttribute('aria-disabled'), 'true');
+    assert.deepEqual((await state(page)).expanded, CLOSED, 'the arrows do not open a group');
+    await button(page, 2).click();
+    await page.waitForTimeout(500);
+    await button(page, 2).click();
+    await page.waitForTimeout(500);
+    const closed = await counters(page);
+    assert.ok(closed.every(Boolean), `track, counter and line agree: ${closed}`);
+    await arrow(page, 2, 1).click();
+    await page.waitForTimeout(300);
+    assert.equal((await counters(page))[2], `${parseInt(closed[2], 10) + 1} / 6`);
   });
 });
 
@@ -80,7 +132,8 @@ test('groups: a click opens in place, another group takes its place, a click clo
   const v = await open();
   await check(v, 'groups-open', async () => {
     const { page } = v;
-    await page.locator('.groups__group').nth(2).click({ position: { x: 60, y: 300 } });
+    await page.locator('.groups__group').nth(2).locator('.groups__img').first()
+      .click();
     await page.waitForTimeout(1800);
     let s = await state(page);
     assert.deepEqual(s.expanded, ['false', 'false', 'true', 'false']);
@@ -156,11 +209,6 @@ test('groups: reduced motion has no auto move, a filter leaves the groups', asyn
     const { page } = v;
     await page.waitForTimeout(7000);
     assert.deepEqual(await counters(page), at(0));
-    assert.deepEqual(
-      await page.evaluate(() => [...new Set([...document
-        .querySelectorAll('.groups__item')].map((el) => getComputedStyle(el).transitionDuration))]),
-      ['0s'],
-    );
     await page.locator('.nav__project_item a:visible', { hasText: 'landscape' }).first().click();
     await page.waitForSelector('.projectsMore[hidden]', { state: 'attached' });
     await button(page, 1).click();
@@ -172,6 +220,6 @@ test('groups: without JS all projects are links', async () => {
   const v = await visit('/', DESKTOP, { javaScriptEnabled: false });
   await check(v, 'groups-no-js', async () => {
     assert.equal(await v.page.locator('.groups__item a:visible').count(), 18);
-    assert.equal(await v.page.locator('.groups__count:visible').count(), 0);
+    assert.equal(await v.page.locator('.groups .explore__arrow:visible').count(), 0);
   });
 });

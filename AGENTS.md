@@ -83,7 +83,7 @@ Change the source file, then run the commands. Never edit a generated file by ha
 | The "View more projects" button on Home | `js/view-more.js`, `build/lib/partials/view-more.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The slide at the page end of the projects hub | `js/projects-list.js` | `npm run lint && npm test && npm run test:browser` |
 | The project groups on Home | `js/groups.js`, `build/lib/partials/group*.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
-| The "Explore by category" slides on Home | `js/explore.js`, `build/lib/partials/explore*.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
+| The "Explore by category" slides and the slides of the project groups on Home | `js/explore.js`, `build/lib/partials/explore*.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The film opening of Home | `js/film.js`, `build/lib/partials/film.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The contact and the brief form in the browser | `js/forms.js` | `npm run lint && npm test && npm run test:browser` |
 | The cookie banner and the analytics consent | `js/consent.js`, `build/lib/partials/analytics.html` | `npm run build && npm run lint && npm test && npm run test:browser` |

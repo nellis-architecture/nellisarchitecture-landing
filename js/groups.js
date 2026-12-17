@@ -1,25 +1,24 @@
-/* The project groups of Home. A closed group shows its projects one after another. A click opens
-   the group in place: its projects are links, the other groups move to the side.
-   Without JS all projects show as links. */
+/* The project groups of Home. A closed group shows its projects as slides (js/explore.js). A click
+   opens the group in place: its projects are links, the other groups move to the side. */
 (function projectGroups() {
   'use strict';
 
-  const DELAY = 6000;
   const block = document.querySelector('.groups');
   if (!block) return;
   const groups = [...block.querySelectorAll('.groups__group')];
   const heads = [...block.querySelectorAll('.groups__head')];
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let open = null;
-  let over = false;
-  let turn = 0;
 
   function apply() {
     block.classList.toggle('is-open', Boolean(open));
     groups.forEach((group) => {
       group.classList.toggle('is-open', group === open);
       group.querySelector('.groups__btn').setAttribute('aria-expanded', group === open);
-      group.querySelector('.groups__list').toggleAttribute('inert', group !== open);
+      group.querySelector('.groups__list').setAttribute('aria-hidden', group !== open);
+      group.querySelectorAll('.groups__item a').forEach((a) => {
+        a.setAttribute('tabindex', group === open ? 0 : -1);
+      });
     });
   }
 
@@ -44,22 +43,14 @@
     });
   }
 
-  /* The mouse or the keyboard focus on the block holds the projects. */
-  function tick() {
-    if (open || over || block.querySelector(':focus-visible')) return;
-    turn += 1;
-    groups.forEach((group) => {
-      const items = [...group.querySelectorAll('.groups__item')];
-      items.forEach((item, i) => item.classList.toggle('is-active', i === turn % items.length));
-    });
-  }
-
-  groups.forEach((group) => group.querySelector('.groups__btn')
-    .addEventListener('click', () => toggle(group)));
-  ['pointerenter', 'pointerleave'].forEach((type) => block.addEventListener(type, (event) => {
-    over = type === 'pointerenter' && event.pointerType === 'mouse';
+  /* A click on any part of a closed group opens it, except the arrows and the lines. The title
+     closes an open group. */
+  groups.forEach((group) => group.addEventListener('click', (event) => {
+    const on = (part) => event.target.closest(part);
+    if (group === open ? !on('.groups__btn') : on('.groups__foot')) return;
+    event.preventDefault();
+    toggle(group);
   }));
 
   apply();
-  if (!still) setInterval(tick, DELAY);
 }());

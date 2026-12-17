@@ -31,8 +31,14 @@ const CLOSED_PROJECT = {
   TYPE_SET: '',
 };
 
-/* The project groups (js/groups.js). A project is named by its file in content/projects/: the
-   file name stays after a slug change. The link has the text, so the alt is empty. */
+/* One line marker per slide. */
+const markers = (names, indent) => names.map((name) => `${' '.repeat(indent)
+}<button type="button" class="explore__marker" aria-label="${escAttr(name)}"></button>`)
+  .join('\n');
+
+/* The project groups (js/groups.js, js/explore.js). A project is named by its file in
+   content/projects/: the file name stays after a slug change. The link has the text, so the alt
+   is empty. */
 function groups(list, projects, manifest) {
   const item = loadPartial('group-item');
   const group = loadPartial('group');
@@ -45,14 +51,12 @@ function groups(list, projects, manifest) {
     GROUPS: list.map((g) => fill(group, {
       TITLE: escText(g.title),
       TEXT: escText(g.text),
-      ITEMS: g.projects.map(find).map((e, i, all) => fill(item, {
-        ACTIVE: i ? '' : ' is-active',
+      TOTAL: g.projects.length,
+      MARKERS: markers(g.projects.map((name) => find(name).name), 32),
+      ITEMS: g.projects.map(find).map((e) => fill(item, {
         HREF: escAttr(e.url),
         IMG: picture({ src: listImage(e), alt: '', slot: 'group' }, manifest),
-        PART: Math.round((100 * (i + 1)) / all.length),
         NAME: escText(e.name),
-        N: i + 1,
-        TOTAL: all.length,
         PLACE: escText(place(e.p)),
       })).join('\n'),
     })).join('\n'),
@@ -72,8 +76,7 @@ function explore(list, manifest) {
       TITLE: escText(e.title),
       TEXT: escText(e.text),
     })).join('\n'),
-    MARKERS: list.map((e) => `${' '.repeat(28)}<button type="button" class="explore__marker" `
-      + `aria-label="${escAttr(e.title)}"></button>`).join('\n'),
+    MARKERS: markers(list.map((e) => e.title), 28),
   });
 }
 

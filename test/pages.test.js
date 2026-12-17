@@ -709,11 +709,12 @@ test('Home: the 4 project groups name real projects (LND-139)', () => {
       g.projects.map((name) => urls.get(name)),
       g.title,
     );
-    assert.equal(count(groups[i], ' is-active'), 1, g.title);
+    assert.equal(count(groups[i], 'class="explore__marker"'), g.projects.length, g.title);
+    assert.equal(count(groups[i], 'class="explore__arrow"'), 2, g.title);
     assert.ok(groups[i].includes(`>1 / ${g.projects.length}</span>`), g.title);
   });
   assert.ok(!block.includes('project__'), 'the theme scripts count and change these classes');
-  assert.ok(!block.includes('inert'), 'the links work without JS');
+  assert.ok(!/aria-hidden="true"><li|tabindex/.test(block), 'the links work without JS');
   assert.ok(block.includes('<span class="groups__place">Dubai, UAE</span>'), 'no area: no comma');
 });
 

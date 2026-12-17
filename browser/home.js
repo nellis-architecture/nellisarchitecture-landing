@@ -89,7 +89,7 @@ const list = (page) => page.evaluate(() => {
     count: more.hidden ? '' : more.querySelector('.projectsMore__count').textContent,
     button: !more.hidden && !more.querySelector('.projectsMore__btn').hidden,
     dots: document.querySelectorAll('.new--decor').length,
-    slides: document.querySelectorAll('.explore__slide').length,
+    slides: document.querySelectorAll('.explore .explore__slide').length,
     gap: document.querySelector('.elscroll').offsetHeight,
   };
 });
@@ -126,13 +126,14 @@ VIEWPORTS.forEach(([label, viewport]) => {
     const v = await visit('/', viewport);
     await check(v, `home-more-filter-${label}`, async () => {
       const { page } = v;
-      await page.locator('.explore__marker').nth(2).click();
+      await page.locator('.explore .explore__marker').nth(2).click();
       await page.waitForFunction(() => {
-        const track = document.querySelector('.explore__track');
+        const track = document.querySelector('.explore .explore__track');
         return Math.abs(track.scrollLeft - 2 * track.clientWidth) < 2;
       });
-      await page.locator('.explore__label').first().hover();
-      const slide = await page.evaluate(() => document.querySelector('.explore__track').scrollLeft);
+      await page.locator('.explore .explore__label').first().hover();
+      const slide = await page.evaluate(() => document
+        .querySelector('.explore .explore__track').scrollLeft);
       /* A script click: Playwright would scroll to the link first. */
       const filter = async (name, file) => {
         await page.evaluate((text) => [...document.querySelectorAll('.nav__project_item a')]
@@ -151,8 +152,9 @@ VIEWPORTS.forEach(([label, viewport]) => {
       await page.waitForTimeout(300);
       await filter('landscape', 'landscape_1.html');
       await filter('architecture', 'architecture_1.html');
-      const now = await page.evaluate(() => [document.querySelector('.explore__track').scrollLeft,
-        document.querySelector('.explore__count').textContent]);
+      const now = await page.evaluate(() => [document
+        .querySelector('.explore .explore__track').scrollLeft,
+      document.querySelector('.explore .explore__count').textContent]);
       assert.deepEqual(now, [slide, '3 / 5'], 'the filter does not move the slides');
       await page.locator('.allButton:visible').first().click();
       await page.waitForSelector('.projectsMore:not([hidden])');
