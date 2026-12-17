@@ -137,6 +137,8 @@ const styles = (page, selectors) => page.evaluate(({ list, names }) => list.map(
         .map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
       assert.ok(title.left >= logo.right || title.top >= logo.bottom, 'clear of the logo');
       assert.ok(title.top > 0 && title.bottom <= intro.top && intro.bottom + 20 <= item.top);
+      // The gap of the projects hub. Below 1180 px the filter list is in it.
+      if (viewport.width >= 1180) assert.ok(Math.abs(item.top - intro.bottom - 70) < 1);
       const look = () => page.evaluate((list) => list.map((s) => {
         const { left, width, height } = document.querySelector(s).getBoundingClientRect();
         return [left, width, height, getComputedStyle(document.querySelector(s)).color];

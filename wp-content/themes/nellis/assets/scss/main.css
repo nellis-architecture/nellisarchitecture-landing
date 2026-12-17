@@ -7306,7 +7306,7 @@ h5, h6 {
 }
 
 .homeIntro {
-  padding: 50px 40px 70px;
+  padding: 50px 40px 0;
 }
 
 /* The up arrow (burger.js) scrolls to the container: go to the text above it. */
@@ -7321,7 +7321,7 @@ h5, h6 {
 
 @media (max-width: 1919px) {
   .homeIntro {
-    padding: 50px 50px 70px;
+    padding: 50px 50px 0;
   }
 }
 
