@@ -143,7 +143,9 @@ test('SEO values are escaped and $& stays literal', () => {
   assert.equal(t.DESCRIPTION, 'D &quot;q&quot; &lt;b&gt; &amp; $&amp;');
   assert.equal(t.OG_DESCRIPTION, t.DESCRIPTION);
   const site = read('site');
-  const html = index.render({ h1: 'H', explore: [], seo }, {
+  const html = index.render({
+    h1: 'H', groups: [], explore: [], seo,
+  }, {
     site, page: pageOf('index'), projects: loadProjects(ROOT),
   });
   assert.ok(html.includes(`<title>${t.TITLE}</title>`));

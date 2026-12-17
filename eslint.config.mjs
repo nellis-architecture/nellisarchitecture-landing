@@ -26,6 +26,7 @@ export default [
       '!js/projects-list.js',
       '!js/view-more.js',
       '!js/explore.js',
+      '!js/groups.js',
       '!js/film.js',
       '!js/forms.js',
       '!js/consent.js',

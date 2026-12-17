@@ -660,7 +660,8 @@ const renderHome = (content = HOME) => homePage.render(content, {
 test('Home: the cards, then View more, the 5 slides and the dots (LND-140)', () => {
   const html = renderHome();
   const order = ['<div class="projectGrid">', '<div class="projectsMore" hidden>',
-    '<section class="explore"', '<div class="elscroll">', '<div class="new--decor">'];
+    '<section class="groups"', '<section class="explore"',
+    '<div class="elscroll">', '<div class="new--decor">'];
   const at = order.map((s) => {
     assert.equal(count(html, s), 1, s);
     return html.indexOf(s);
@@ -692,8 +693,50 @@ test('Home escapes the text of the slides', () => {
   assert.ok(!html.includes('<i>'));
 });
 
+test('Home: the 4 project groups name real projects (LND-139)', () => {
+  const block = renderHome().split('<section class="groups"')[1].split('</section>')[0];
+  assert.match(block, /<h2 [^>]*>Project groups<\/h2>/);
+  const groups = block.split('<div class="groups__group">').slice(1);
+  assert.deepEqual(HOME.groups.map((g) => g.title), ['Residential Villas in UAE',
+    'Award Winning Projects', 'Commercial Projects', 'International Projects']);
+  assert.equal(groups.length, 4);
+  const urls = new Map(loadProjects(ROOT).map((e) => [e.filename, e.url]));
+  HOME.groups.forEach((g, i) => {
+    assert.match(groups[i], new RegExp(`<h3 [^>]*><button [^>]*>${g.title}<`));
+    assert.ok(groups[i].includes(`>${escText(g.text)}</p>`), g.title);
+    assert.deepEqual(
+      [...groups[i].matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]),
+      g.projects.map((name) => urls.get(name)),
+      g.title,
+    );
+    assert.equal(count(groups[i], ' is-active'), 1, g.title);
+    assert.ok(groups[i].includes(`>1 / ${g.projects.length}</span>`), g.title);
+  });
+  assert.ok(!block.includes('project__'), 'the theme scripts count and change these classes');
+  assert.ok(!block.includes('inert'), 'the links work without JS');
+  assert.ok(block.includes('<span class="groups__place">Dubai, UAE</span>'), 'no area: no comma');
+});
+
+test('Home: a group escapes its text, finds a project by its file and stops on a bad name', () => {
+  const groups = (g) => renderHome({ ...HOME, groups: [g] });
+  const html = groups({ title: 'A & <b>', text: '<i>x</i>', projects: ['zoya'] });
+  assert.ok(html.includes('>A &amp; &lt;b&gt;<svg'));
+  assert.ok(!html.includes('<i>'));
+  assert.throws(() => groups({ title: 'A', text: '', projects: ['nope'] }), /no project "nope"/);
+  const [first] = loadProjects(ROOT);
+  const moved = homePage.render({
+    ...HOME, groups: [{ title: 'A', text: '', projects: ['file-name'] }],
+  }, {
+    site: readSite(ROOT),
+    page: PAGES.find((p) => p.content === 'index'),
+    projects: [{ ...first, filename: 'file-name', url: '/projects/architecture/new-slug/' }],
+  });
+  assert.ok(moved.split('class="groups"')[1].includes('href="/projects/architecture/new-slug/"'));
+});
+
 test('a project page has no View more and no slides', () => {
   const html = renderProject(loadProjects(ROOT)[0], readSite(ROOT));
   assert.ok(!html.includes('projectsMore'));
   assert.ok(!html.includes('class="explore'));
+  assert.ok(!html.includes('class="groups'));
 });

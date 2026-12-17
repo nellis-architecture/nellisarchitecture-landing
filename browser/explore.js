@@ -107,7 +107,7 @@ const HOLDS = {
     await page.locator('.explore__label').first().click();
   },
   'the keyboard focus': async (page) => {
-    await page.locator('.projectsMore__btn').focus();
+    await page.locator('.groups__btn').last().focus();
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');

@@ -8,7 +8,7 @@ const {
   DOMAIN, organization, pageUrl, seoTokens,
 } = require('../seo');
 const {
-  CATEGORIES, CATEGORY_KEYS, categoryHref, inCategory, listImage, cardAlt,
+  CATEGORIES, CATEGORY_KEYS, categoryHref, inCategory, listImage, cardAlt, place,
 } = require('../projects');
 const { picture, readManifest } = require('../images');
 
@@ -46,9 +46,6 @@ function items(list, manifest, partial = 'category-item', altOf = cardAlt) {
     LOCATION: location(e.p),
   })).join('\n');
 }
-
-/* One line "area, region" (no <br>), for the alt text. */
-const place = (p) => [p.area, p.region].filter((t) => t && t.trim()).join(', ');
 
 const hubAlt = (e) => {
   if (e.p.card_alt) return e.p.card_alt;

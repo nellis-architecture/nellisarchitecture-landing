@@ -1,5 +1,49 @@
 {
   "h1": "Award-Winning Architect in Dubai",
+  "groups": [
+    {
+      "title": "Residential Villas in UAE",
+      "text": "Villas on Palm Jumeirah and Palm Jebel Ali sit by the sea, while homes in Emirates Hills look onto the fairways. The layout of each home takes its cues from the plot, the view and how the family uses the house day to day.",
+      "projects": [
+        "zoya",
+        "aurea",
+        "moya",
+        "miraia"
+      ]
+    },
+    {
+      "title": "Award Winning Projects",
+      "text": "At the 2025–2026 International Property Awards, Miraia on Palm Jebel Ali won Best Architecture Single Residence Dubai. Villa Onyx in Freetown won Best Architecture Single Residence Sierra Leone and Best Residential Property Sierra Leone.",
+      "projects": [
+        "miraia",
+        "onyx"
+      ]
+    },
+    {
+      "title": "Commercial Projects",
+      "text": "Our work includes shops, places to stay and workplaces. We look at how people enter and move through each building, where daylight reaches and how the entrance meets the street.",
+      "projects": [
+        "atelier",
+        "w44",
+        "zephyr",
+        "evergreens-hotel",
+        "skye-residences",
+        "orel"
+      ]
+    },
+    {
+      "title": "International Projects",
+      "text": "We have projects in Greece, Sierra Leone and Iraq. The light, terrain and materials available locally differ from site to site and inform what we design.",
+      "projects": [
+        "athena",
+        "onyx",
+        "evergreens",
+        "evergreens-hotel",
+        "west-links",
+        "orel"
+      ]
+    }
+  ],
   "explore": [
     {
       "title": "Architecture",

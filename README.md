@@ -33,6 +33,7 @@ js/project-switch.js  # project pages: switch the open project in place
 js/projects-list.js   # projects hub: the slide at the page end
 js/view-more.js       # Home: View more projects
 js/explore.js         # Home: the Explore by category slides
+js/groups.js          # Home: the project groups
 js/film.js            # Home: the film opening
 content/news/*.md     # news source of truth (edited via the CMS)
 content/pages/*.json  # page content source of truth (edited via the CMS)

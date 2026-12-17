@@ -28,6 +28,9 @@ const listImage = (entry) => entry.p.list_image || entry.p.card_image;
 
 const cardAlt = (entry) => entry.p.card_alt || entry.name;
 
+/* One line "area, region" (no <br>). */
+const place = (p) => [p.area, p.region].filter((t) => t && t.trim()).join(', ');
+
 function check(p, source) {
   const fail = (why) => {
     throw new Error(`${source}: ${why}`);
@@ -186,6 +189,7 @@ module.exports = {
   inCategory,
   listImage,
   cardAlt,
+  place,
   loadProjects,
   checkUploads,
   hashTarget,

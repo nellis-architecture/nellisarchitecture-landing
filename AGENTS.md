@@ -82,6 +82,7 @@ Change the source file, then run the commands. Never edit a generated file by ha
 | The project switch on a project page | `js/project-switch.js` | `npm run lint && npm test && npm run test:browser` |
 | The "View more projects" button on Home | `js/view-more.js`, `build/lib/partials/view-more.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The slide at the page end of the projects hub | `js/projects-list.js` | `npm run lint && npm test && npm run test:browser` |
+| The project groups on Home | `js/groups.js`, `build/lib/partials/group*.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The "Explore by category" slides on Home | `js/explore.js`, `build/lib/partials/explore*.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The film opening of Home | `js/film.js`, `build/lib/partials/film.html` | `npm run build && npm run lint && npm test && npm run test:browser` |
 | The contact and the brief form in the browser | `js/forms.js` | `npm run lint && npm test && npm run test:browser` |
@@ -108,6 +109,7 @@ Each test file owns a flow:
 - `browser/home.js` — the Home grid, View more, the sidebar filters, the remembered filter, the old `/#proj=<Name>` and `/#<category>` URLs.
 - `browser/projects.js` — a project page: the thumbnail column, the open project, the sidebar filter.
 - `browser/pages.js` — the `/projects/` hub (the all projects list), the category pages, the menu links, and the sweep of every page (with a landing page and an author page) for JS errors and horizontal overflow.
+- `browser/groups.js` — the project groups of Home.
 - `browser/explore.js` — the Explore by category slides of Home.
 - `browser/film.js` — the film opening of Home.
 - `browser/news.js` — the `/news/` index, a post, the switcher (with the author section), the sidebar.
@@ -130,7 +132,7 @@ Scope: our own code (`build-news.js`, `build/lib/`, `js/static-backend.js`, futu
 - Plain JavaScript. No TypeScript. No framework.
 - Build scripts run on Node with zero runtime dependencies. Add a dependency only when a card needs it. Dev tools go in `devDependencies`.
 - Browser code runs without a bundler. Keep the existing theme scripts working.
-- Base: Airbnb via `eslint-config-airbnb-extended` (`eslint.config.mjs`). Linted files: `build-news.js`, `build/make-images.js`, `build/lib/**/*.js`, `infra/**/*.js`, `js/static-backend.js`, `js/project-switch.js`, `js/projects-list.js`, `js/view-more.js`, `js/explore.js`, `js/film.js`, `js/forms.js`, `js/consent.js`, `worker/**`, `test/`, `browser/**`, `eslint.config.mjs`. Add new own files to the config.
+- Base: Airbnb via `eslint-config-airbnb-extended` (`eslint.config.mjs`). Linted files: `build-news.js`, `build/make-images.js`, `build/lib/**/*.js`, `infra/**/*.js`, `js/static-backend.js`, `js/project-switch.js`, `js/projects-list.js`, `js/view-more.js`, `js/explore.js`, `js/groups.js`, `js/film.js`, `js/forms.js`, `js/consent.js`, `worker/**`, `test/`, `browser/**`, `eslint.config.mjs`. Add new own files to the config.
 - Build scripts: synchronous `fs` calls and `console` output are allowed (`n/no-sync`, `no-console` off).
 - Browser scripts: `'use strict'` inside the IIFE (`strict: function`). Underscore fields are allowed for shim internals (`no-underscore-dangle` off).
 - Build scripts export their pure functions and run only when called directly (`require.main === module`), so tests can import them.

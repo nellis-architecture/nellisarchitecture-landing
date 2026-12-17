@@ -5,7 +5,7 @@ const {
   head, top, affiliations, navSite, follow, footer, emailTokens, phoneTokens, year,
 } = require('../chrome');
 const { seoTokens, yoastPage } = require('../seo');
-const { earlyScript } = require('../projects');
+const { earlyScript, listImage, place } = require('../projects');
 const { picture, prioritize, readManifest } = require('../images');
 const { grid } = require('./grid');
 
@@ -30,6 +30,34 @@ const CLOSED_PROJECT = {
   CONTENT: '',
   TYPE_SET: '',
 };
+
+/* The project groups (js/groups.js). A project is named by its file in content/projects/: the
+   file name stays after a slug change. The link has the text, so the alt is empty. */
+function groups(list, projects, manifest) {
+  const item = loadPartial('group-item');
+  const group = loadPartial('group');
+  const find = (name) => {
+    const entry = projects.find((e) => e.filename === name);
+    if (!entry) throw new Error(`content/pages/index.json: groups: no project "${name}"`);
+    return entry;
+  };
+  return fill(loadPartial('groups'), {
+    GROUPS: list.map((g) => fill(group, {
+      TITLE: escText(g.title),
+      TEXT: escText(g.text),
+      ITEMS: g.projects.map(find).map((e, i, all) => fill(item, {
+        ACTIVE: i ? '' : ' is-active',
+        HREF: escAttr(e.url),
+        IMG: picture({ src: listImage(e), alt: '', slot: 'group' }, manifest),
+        PART: Math.round((100 * (i + 1)) / all.length),
+        NAME: escText(e.name),
+        N: i + 1,
+        TOTAL: all.length,
+        PLACE: escText(place(e.p)),
+      })).join('\n'),
+    })).join('\n'),
+  });
+}
 
 /* The "Explore by category" slides (js/explore.js). The link has the text, so the alt is empty. */
 function explore(list, manifest) {
@@ -73,7 +101,8 @@ function render(content, {
         CENTER_CLASS: '',
         PROJECT_COUNT: projects.length,
         GRID: grid(projects, { manifest }),
-        BLOCKS: loadPartial('view-more') + explore(content.explore, manifest),
+        BLOCKS: loadPartial('view-more') + groups(content.groups, projects, manifest)
+          + explore(content.explore, manifest),
         FOLLOW: followHtml,
         ...emailTokens(site),
         ...phoneTokens(site),
