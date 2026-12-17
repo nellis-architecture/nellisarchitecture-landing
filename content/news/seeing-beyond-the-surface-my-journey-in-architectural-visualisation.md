@@ -1,14 +1,17 @@
 ---
 title: "Seeing Beyond the Surface: My Journey in Architectural Visualisation"
-id: "979"
-slug: "seeing-beyond-the-surface-my-journey-in-architectural-visualisation"
-category: "studio-news-culture"
-date: "August 11, 2025"
-description: "An architect and visualiser on why visualisation is a design tool, not decoration: starting with light to tell a story and let people feel a space early."
-og_title: "Seeing Beyond the Surface: My Journey in Architectural Visualisation - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/08/Franklin-Linked-In-scaled.jpg"
+date: August 11, 2025
+slug: seeing-beyond-the-surface-my-journey-in-architectural-visualisation
+category: studio-news-culture
+og_title: "Seeing Beyond the Surface: My Journey in Architectural Visualisation
+  - Nellis Architecture"
+description: "An architect and visualiser on why visualisation is a design tool,
+  not decoration: starting with light to tell a story and let people feel a
+  space early."
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/08/Franklin-Linked-In-scaled.jpg
 hero_alt: "Seeing Beyond the Surface: My Journey in Architectural Visualisation"
-link: "https://www.linkedin.com/posts/nellis-architecture_exploring-the-art-of-architectural-visualisation-activity-7360556052435603457-F90C?utm_source=share&utm_medium=member_desktop&rcm=ACoAAA8537EBPlGfSMMcZUVPKbi8s5i3jpm5Tqs"
+link: https://www.linkedin.com/posts/nellis-architecture_exploring-the-art-of-architectural-visualisation-activity-7360556052435603457-F90C?utm_source=share&utm_medium=member_desktop&rcm=ACoAAA8537EBPlGfSMMcZUVPKbi8s5i3jpm5Tqs
+id: "979"
 ---
 
 ---
@@ -25,7 +28,7 @@ I am not just a visualiser — I am a trained and qualified architect. My backgr
 
 Whenever I start a visual, I always begin with light. Not just for practical reasons — because light creates mood. It brings warmth, defines space, and invites atmosphere. It’s what makes a space feel alive. I think about how it touches the edges of a building, how it casts shadows, how it hints at what’s beyond. It’s not just about making something look nice — it’s about making it feel real. Building Depth: How I Bring Designs to Life At Nellis Architecture, I don’t just create images. I try to create stories.
 
-I always start with the landscape — the setting shapes everything. Then the lighting. And finally, the interiors. Each element adds a layer. The goal isn’t just realism — it’s resonance. A sense that something is happening just beyond the frame. When it works, you don’t just see the design. You sense it.
+I always [start with the landscape](https://nellisarchitecture.com/studio/landscape-architecture/) — the setting shapes everything. Then the lighting. And finally, the interiors. Each element adds a layer. The goal isn’t just realism — it’s resonance. A sense that something is happening just beyond the frame. When it works, you don’t just see the design. You sense it.
 
  
 
@@ -41,7 +44,7 @@ One concept I’m inspired by is Ecoscaping — a landscaping approach that blen
 
  
 
-Over the years, I’ve worked with a range of tools — from D5 to newer AI-powered platforms. But I’ve learned it’s not about using the newest thing. It’s about using what works. D5 is my go-to because it’s fast, intuitive, and allows me to stay focused on the emotion of the image. But in the end, the tool doesn’t make the render — the thinking does.
+Over the years, I’ve worked with a range of tools — from D5 to [newer AI-powered platforms](https://nellisarchitecture.com/news/ai-in-home-design-useful-or-hype/). But I’ve learned it’s not about using the newest thing. It’s about using what works. D5 is my go-to because it’s fast, intuitive, and allows me to stay focused on the emotion of the image. But in the end, the tool doesn’t make the render — the thinking does.
 
  
 
