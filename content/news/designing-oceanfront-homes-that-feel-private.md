@@ -1,13 +1,16 @@
 ---
-title: "Designing Oceanfront Homes That Feel Private Without Closing Off the View"
+title: Designing Oceanfront Homes That Feel Private Without Closing Off the View
+date: July 30, 2026
+slug: designing-oceanfront-homes-that-feel-private
+category: villa-design-architecture
+og_title: Designing Oceanfront Homes That Feel Private | Luxury Home Design
+  Dubai | Nellis Architecture
+description: On Dubai's waterfront, privacy and view are usually treated as
+  opposing demands. The most considered oceanfront homes are designed so that
+  neither has to be sacrificed for the other.
+hero: https://nellisarchitecture.com/wp-content/uploads/2026/07/Luxury-home-design-Dubai-scaled.jpg
+hero_alt: Luxury home design Dubai
 id: "1928"
-slug: "designing-oceanfront-homes-that-feel-private"
-category: "villa-design-architecture"
-date: "July 30, 2026"
-description: "On Dubai's waterfront, privacy and view are usually treated as opposing demands. The most considered oceanfront homes are designed so that neither has to be sacrificed for the other."
-og_title: "Designing Oceanfront Homes That Feel Private | Luxury Home Design Dubai | Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2026/07/Luxury-home-design-Dubai-scaled.jpg"
-hero_alt: "Luxury home design Dubai"
 ---
 
 ---
@@ -34,11 +37,11 @@ As Lee Nellis often puts it, a view you cannot enjoy without feeling watched is 
 
  
 
-Most waterfront briefs default to one of two instincts. The first is to maximise glazing, treating floor-to-ceiling glass as the point of the entire project. The second is to compensate for the exposure that creates by adding height, screens or planting after the fact, often undoing the openness the glazing was meant to provide.
+Most waterfront briefs default to one of two instincts. The first is to maximise glazing, treating [floor-to-ceiling glass](https://nellisarchitecture.com/news/beachfront-resilience-salt-wind-and-glazing/) as the point of the entire project. The second is to compensate for the exposure that creates by adding height, screens or planting after the fact, often undoing the openness the glazing was meant to provide.
 
  
 
-Both instincts share the same mistake. They treat privacy and view as a trade-off to be balanced, rather than a geometry problem to be solved. Sightlines are specific. A person standing in a neighbouring first-floor bedroom can see into a ground-floor lounge at one angle and nothing at all a metre to the left.
+Both instincts share the same mistake. They treat [privacy and view as a trade-off](https://nellisarchitecture.com/news/how-to-maximise-views-without-sacrificing-privacy-luxury/) to be balanced, rather than a geometry problem to be solved. Sightlines are specific. A person standing in a neighbouring first-floor bedroom can see into a ground-floor lounge at one angle and nothing at all a metre to the left.
 
  
 
@@ -54,7 +57,7 @@ Once privacy is understood as a question of angle, distance and elevation rather
 
  
 
-On a waterfront plot, the client brief is only half the information required. The other half comes from the site itself, and it needs to be read before a single room is placed on the plan.
+On a waterfront plot, [the client brief is only half](https://nellisarchitecture.com/news/25-questions-the-art-of-a-good-brief/) the information required. The other half comes from the site itself, and it needs to be read before a single room is placed on the plan.
 
  
 
@@ -70,11 +73,11 @@ For oceanfront communities such as Palm Jumeirah, where plots sit close together
 
  
 
-Long before glazing, shading or landscape are considered, the massing of the building is already deciding how private the home will feel. These decisions do more to resolve privacy than any material specified afterwards: how volumes are arranged, where upper floors step back, which elevation is allowed to open fully and which is deliberately more restrained.
+Long before glazing, shading or landscape are considered, [the massing of the building](https://nellisarchitecture.com/studio/architecture-design/) is already deciding how private the home will feel. These decisions do more to resolve privacy than any material specified afterwards: how volumes are arranged, where upper floors step back, which elevation is allowed to open fully and which is deliberately more restrained.
 
  
 
-In Villa Aurea on Palm Jumeirah, this played out directly in how the building was oriented on its plot. The social and living spaces were positioned to open fully toward the water, while the massing along the neighbouring boundary was handled with more restraint, using level changes and considered window placement rather than glazing at the same scale as the sea-facing elevation.
+In Villa [Aurea](https://nellisarchitecture.com/projects/architecture/aurea/) on Palm Jumeirah, this played out directly in how the building was oriented on its plot. The social and living spaces were positioned to open fully toward the water, while the massing along the neighbouring boundary was handled with more restraint, using level changes and considered window placement rather than glazing at the same scale as the sea-facing elevation.
 
  
 
@@ -94,7 +97,7 @@ The more effective approach uses landscape, level and screening in combination. 
 
  
 
-This is a principle we have applied inland as much as on the coast. In Miro, Umm Al Sheif, villas sit close together on tightly configured plots, where privacy was resolved through setback, planting and section, rather than perimeter walling. The same approach translates to the water, where the cost of a solid boundary is a lost view, not a lost garden.
+This is a principle we have applied inland as much as on the coast. In [Miro](https://nellisarchitecture.com/projects/architecture/miro/), Umm Al Sheif, villas sit close together on tightly configured plots, where privacy was resolved through setback, planting and section, rather than perimeter walling. The same approach translates to the water, where the cost of a solid boundary is a lost view, not a lost garden.
 
  
 
