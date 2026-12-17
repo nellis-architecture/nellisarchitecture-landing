@@ -13,7 +13,7 @@ description: In Dubai, climate is never a backdrop to design. It is the first
 
 ---
 
-A room can be designed anywhere. A home, in Dubai, cannot. For a [**residential architect in Dubai**](https://nellisarchitecture.com/news/mediterranean-inspired-luxury-home-design-dubai-residential-architecture-uae-nellis-architecture/), climate is not a site condition to be managed once the design has been decided. It is the first constraint the design must answer – present before the brief is finished, and still active on the hottest afternoon of a home’s fortieth summer.
+A room can be designed anywhere. A home, in Dubai, cannot. For a [**residential architect in Dubai**](https://nellisarchitecture.com/studio/architecture-design/), climate is not a site condition to be managed once the design has been decided. It is the first constraint the design must answer – present before the brief is finished, and still active on the hottest afternoon of a home’s fortieth summer.
 
  
 
@@ -33,7 +33,7 @@ This is the premise Nellis Architecture designs from on every residential commis
 
  
 
-Long before a plan is drawn, the sun has already made several decisions for the architect. Its path across a given plot determines which elevations will carry the heaviest thermal load, which rooms will receive soft morning light and which will face the punishing intensity of a western sun in July. A [residential architect in Dubai](https://nellisarchitecture.com/studio/architecture-design/) who begins design without first resolving this is designing against the site, not with it.
+Long before a plan is drawn, the sun has already made several decisions for the architect. Its path across a given plot determines which elevations will carry the heaviest thermal load, which rooms will receive soft morning light and which will face the punishing intensity of a western sun in July. A residential architect in Dubai who begins design without first resolving this is designing against the site, not with it.
 
  
 
