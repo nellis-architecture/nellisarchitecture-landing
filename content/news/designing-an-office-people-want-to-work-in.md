@@ -14,11 +14,11 @@ hero: wp-content/uploads/news/photo_04-11-2026-_1_38_31_pm-1-.jpg
 
 <br>
 
-The final 15 percent of a project is often the part that feels the longest. By that stage, most of the big things are already there. The walls are up, the glass is in, the major services are working and, from the outside, it can look almost finished. But anyone who has built a house, fitted out an office or [worked through the final stages of a project](https://nellisarchitecture.com/news/aurea-on-site-protecting-the-design-as-it-becomes-real/) will know that "almost finished" can contain an extraordinary amount of work.
+The final 15 percent of a project is often the part that feels the longest. By that stage, most of the big things are already there. The walls are up, the glass is in, the major services are working and, from the outside, it can look almost finished. But anyone who has built a house, [fitted out an office](https://nellisarchitecture.com/studio/interior-design/) or [worked through the final stages of a project](https://nellisarchitecture.com/news/aurea-on-site-protecting-the-design-as-it-becomes-real/) will know that "almost finished" can contain an extraordinary amount of work.
 
 <br>
 
-Our [new office at Expo City Dubai](https://nellisarchitecture.com/contact/) has been a useful reminder of that. It has also taught us more about workplace design than any brief or precedent study could have.
+Our [new office at Expo City Dubai](https://nellisarchitecture.com/news/nellis-architecture-2025-reflections-culture-clarity-and-the-year-of-momentum/) has been a useful reminder of that. It has also taught us more about workplace design than any brief or precedent study could have.
 
 <br>
 
@@ -108,7 +108,7 @@ As those coverings have come down, one of the biggest transformations has simply
 
 <br>
 
-That is an important part of workplace design for us. [Wellness should not be something applied at the end](https://nellisarchitecture.com/news/crafting-wellness-at-nellis-architecture-a-year-of-reflection-and-growth/) through a few plants and some decorative language. It begins with basic questions about how people feel in a space.
+That is an important [part of workplace design](https://nellisarchitecture.com/news/crafting-wellness-at-nellis-architecture-a-year-of-reflection-and-growth/) for us. Wellness should not be something applied at the end through a few plants and some decorative language. It begins with basic questions about how people feel in a space.
 
 <br>
 
@@ -148,7 +148,7 @@ Perhaps it will be when the last approval comes through, or the final piece of f
 
 <br>
 
-That distinction is important because, as architects, we spend months imagining spaces before anyone inhabits them. We predict movement, behaviour and interaction. We decide where people may want privacy, where they might gather and where they may stop for an unplanned conversation. But [architecture is only really tested once life enters it](https://nellisarchitecture.com/news/when-design-is-tested-what-actually-matters/).
+That distinction is important because, as architects, we spend months imagining spaces before anyone inhabits them. We predict movement, behaviour and interaction. We decide where people may want privacy, where they might gather and where they may stop for an unplanned conversation. But architecture is only really [tested once life enters it](https://nellisarchitecture.com/news/when-design-is-tested-what-actually-matters/).
 
 <br>
 
