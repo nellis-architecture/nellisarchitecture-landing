@@ -1,13 +1,16 @@
 ---
 title: "Systems Thinking in Architecture: Designing Systems, Not Just Villas"
+date: July 9, 2026
+slug: systems-thinking-in-architecture-sustainable-architecture-uae
+category: villa-design-architecture
+og_title: Systems Thinking in Architecture | Sustainable Architecture UAE |
+  Nellis Architecture
+description: The most enduring luxury homes in Dubai and the UAE are not
+  designed room by room. They are designed as systems - where climate,
+  technology, structure and daily life are resolved together from the beginning.
+hero: https://nellisarchitecture.com/wp-content/uploads/2026/07/Systems-Thinking-in-Architecture-Sustainable-Architecture-UAE-Nellis-Architecture-scaled.jpg
+hero_alt: Sustainable Architecture UAE
 id: "1841"
-slug: "systems-thinking-in-architecture-sustainable-architecture-uae"
-category: "villa-design-architecture"
-date: "July 9, 2026"
-description: "The most enduring luxury homes in Dubai and the UAE are not designed room by room. They are designed as systems - where climate, technology, structure and daily life are resolved together from the beginning."
-og_title: "Systems Thinking in Architecture | Sustainable Architecture UAE | Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2026/07/Systems-Thinking-in-Architecture-Sustainable-Architecture-UAE-Nellis-Architecture-scaled.jpg"
-hero_alt: "Sustainable Architecture UAE"
 ---
 
 ---
@@ -50,7 +53,7 @@ In practice, no design decision exists in isolation. Orientation influences glaz
 
  
 
-For [sustainable architecture UAE](https://nellisarchitecture.com/news/the-architecture-of-shade-in-the-uae/), this integration is not optional. The Gulf climate is demanding in ways that punish disconnected decision-making directly. Over-glazing a west elevation for views can increase energy demand, running costs and reduce comfort.
+For [sustainable architecture UAE](https://nellisarchitecture.com/news/sustainable-architecture-for-dubai-homes/), this integration is not optional. The Gulf climate is demanding in ways that punish disconnected decision-making directly. Over-glazing a west elevation for views can increase energy demand, running costs and reduce comfort.
 
  
 
@@ -74,7 +77,7 @@ One of the most important – and least visible – dimensions of systems thinki
 
  
 
-Structural decisions determine which walls can be removed as the household changes. They determine whether spans can be extended, whether upper floors can be reconfigured, whether the home can grow or be adapted without fundamental intervention. In [bespoke residential architecture UAE](https://nellisarchitecture.com/news/how-architecture-in-the-uae-reflects-modern-regional-identity/), where clients are often commissioning homes intended to serve a family across generations, this adaptability is not theoretical. It is a practical requirement.
+Structural decisions determine which walls can be removed as the household changes. They determine whether spans can be extended, whether upper floors can be reconfigured, whether the home can grow or be adapted without fundamental intervention. In [bespoke residential architecture UAE](https://nellisarchitecture.com/studio/architecture-design/), where clients are often commissioning homes intended to serve a family across generations, this adaptability is not theoretical. It is a practical requirement.
 
  
 
@@ -184,4 +187,4 @@ The goal is not to predict the future, but to design for it. Systems thinking cr
 
  
 
-This article establishes [Nellis Architecture](https://nellisarchitecture.com/) as a practice that thinks beyond individual design decisions toward the integrated performance of the whole building. It targets clients who are sophisticated enough to understand the difference between a home that looks resolved and one that actually performs – and positions the firm as the practice equipped to deliver the latter. The editorial tone distinguishes the piece from conventional luxury residential marketing and aligns with the thought leadership positioning the brand is developing.
+This article establishes Nellis Architecture as a practice that thinks beyond individual design decisions toward the integrated performance of the whole building. It targets clients who are sophisticated enough to understand the difference between a home that looks resolved and one that actually performs – and positions the firm as the practice equipped to deliver the latter. The editorial tone distinguishes the piece from conventional luxury residential marketing and aligns with the thought leadership positioning the brand is developing.
