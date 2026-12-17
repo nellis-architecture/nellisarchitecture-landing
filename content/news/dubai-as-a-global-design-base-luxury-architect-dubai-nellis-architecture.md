@@ -118,7 +118,7 @@ Dubai architecture firms at the serious end of the residential market draw on ta
 
  
 
-For international clients whose own design expectations are formed by exposure across multiple architectural cultures, this diversity is not incidental. It is part of what they are commissioning. They are not simply buying a building. They are engaging with a practice whose design intelligence is broad enough to translate their internationally formed brief into something that belongs completely to its location in Dubai.
+For international clients whose own design expectations are formed by exposure across multiple architectural cultures, this diversity is not incidental. It is part of what they are commissioning. They are not simply buying a building. They are engaging with a practice whose design intelligence is broad enough to translate their [internationally formed brief](https://nellisarchitecture.com/studio/architecture-design/) into something that belongs completely to its location in Dubai.
 
  
 
