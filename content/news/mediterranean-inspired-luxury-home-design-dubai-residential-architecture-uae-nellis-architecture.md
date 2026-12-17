@@ -1,14 +1,19 @@
 ---
-title: "Mediterranean-Inspired Luxury Home Design Dubai"
-seo_title: "Mediterranean-Inspired Luxury Home Design Dubai | Residential Architecture UAE | Nellis Architecture"
+title: Mediterranean-Inspired Luxury Home Design Dubai
+date: May 30, 2026
+slug: mediterranean-inspired-luxury-home-design-dubai-residential-architecture-uae-nellis-architecture
+category: villa-design-architecture
+seo_title: Mediterranean-Inspired Luxury Home Design Dubai | Residential
+  Architecture UAE | Nellis Architecture
+og_title: From the Mediterranean to the Gulf, Designing Homes That Are Meant to
+  Be Lived In
+description: How Mediterranean design principles shape luxury residential
+  architecture in Dubai, focusing on light, shade and spaces designed for real
+  everyday living.
+hero: https://nellisarchitecture.com/wp-content/uploads/2026/05/architectural-design-services-Nellis-Architecture-2.jpg
+hero_alt: From the Mediterranean to the Gulf, Designing Homes That Are Meant to
+  Be Lived In
 id: "1656"
-slug: "mediterranean-inspired-luxury-home-design-dubai-residential-architecture-uae-nellis-architecture"
-category: "villa-design-architecture"
-date: "May 30, 2026"
-description: "How Mediterranean design principles shape luxury residential architecture in Dubai, focusing on light, shade and spaces designed for real everyday living."
-og_title: "From the Mediterranean to the Gulf, Designing Homes That Are Meant to Be Lived In"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2026/05/architectural-design-services-Nellis-Architecture-2.jpg"
-hero_alt: "From the Mediterranean to the Gulf, Designing Homes That Are Meant to Be Lived In"
 ---
 
 ---
@@ -51,7 +56,7 @@ In villa design across Palm Jumeirah and Emirates Hills, this principle is incre
 
  
 
-[Architectural design services](https://nellisarchitecture.com/news/architectural-design-across-the-uae-luxury-home-design-dubai/) that prioritise this approach create homes that feel more balanced. The boundary between inside and outside becomes less rigid, allowing for a more fluid lifestyle. Smart home automation can support this by controlling shading systems and adjusting environmental conditions, but the effectiveness of these systems depends on the underlying spatial strategy.
+Architectural [design services that prioritise this approach](https://nellisarchitecture.com/studio/architecture-design/) create homes that feel more balanced. The boundary between inside and outside becomes less rigid, allowing for a more fluid lifestyle. Smart home automation can support this by controlling shading systems and adjusting environmental conditions, but the effectiveness of these systems depends on the underlying spatial strategy.
 
  
 
@@ -75,7 +80,7 @@ Luxury home design in Dubai is beginning to shift towards a more considered use 
 
  
 
-[Dubai villa interior design](https://nellisarchitecture.com/news/architectural-design-across-the-uae-luxury-home-design-dubai/) is also evolving in this direction. Interior design companies in Dubai are focusing on how materials interact with light, selecting finishes that soften rather than reflect it. This contributes to a more stable visual environment, reducing the need for constant adjustment.
+Dubai [villa interior design](https://nellisarchitecture.com/studio/interior-design/) is also evolving in this direction. Interior design companies in Dubai are focusing on how materials interact with light, selecting finishes that soften rather than reflect it. This contributes to a more stable visual environment, reducing the need for constant adjustment.
 
  
 
@@ -103,7 +108,7 @@ In luxury villa design, this is leading to a reassessment of material selection.
 
  
 
-[Interior design companies in Dubai](https://nellisarchitecture.com/news/architectural-design-across-the-uae-luxury-home-design-dubai/) are working closely with architects to ensure that this consistency is maintained throughout the home. Materials are chosen not only for their appearance, but for how they contribute to the overall experience of the space.
+[Interior design companies](https://nellisarchitecture.com/news/top-interior-design-companies-dubai-guide/) in Dubai are working closely with architects to ensure that this consistency is maintained throughout the home. Materials are chosen not only for their appearance, but for how they contribute to the overall experience of the space.
 
  
 
@@ -127,7 +132,7 @@ In the UAE, where residential architecture is often driven by scale and visual i
 
  
 
-Long term [luxury villa design in Dubai](https://nellisarchitecture.com/news/when-design-is-tested-what-actually-matters/) increasingly reflects this thinking. Homes are being designed to support a range of activities, from social gatherings to quiet retreat, without requiring significant reconfiguration. This creates a more resilient and adaptable environment.
+[Long term luxury villa design](https://nellisarchitecture.com/news/when-design-is-tested-what-actually-matters/) in Dubai increasingly reflects this thinking. Homes are being designed to support a range of activities, from social gatherings to quiet retreat, without requiring significant reconfiguration. This creates a more resilient and adaptable environment.
 
  
 
