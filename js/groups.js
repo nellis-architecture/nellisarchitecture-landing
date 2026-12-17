@@ -15,7 +15,9 @@
     groups.forEach((group) => {
       group.classList.toggle('is-open', group === open);
       group.querySelector('.groups__btn').setAttribute('aria-expanded', group === open);
-      group.querySelector('.groups__list').setAttribute('aria-hidden', group !== open);
+      const list = group.querySelector('.groups__list');
+      list.setAttribute('aria-hidden', group !== open);
+      list.setAttribute('tabindex', -1); // a scroller without links is a Tab stop in Chrome
       group.querySelectorAll('.groups__item a').forEach((a) => {
         a.setAttribute('tabindex', group === open ? 0 : -1);
       });

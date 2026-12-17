@@ -217,6 +217,9 @@ const pageEnd = (page, up) => page.evaluate(async (by) => {
       const v = await visit(where, { width, height });
       let got;
       await check(v, `pages-hub-side${where.replace(/\//g, '-')}${width}`, async () => {
+        // The list moves 2px while the page loads.
+        await v.page.waitForLoadState('load');
+        await v.page.evaluate(() => document.fonts.ready);
         got = await v.page.evaluate(() => [...document
           .querySelectorAll('.leftbar .allproject, .leftbar .nav__project_item a')].map((el) => {
           const r = el.getBoundingClientRect();

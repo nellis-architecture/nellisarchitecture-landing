@@ -177,6 +177,9 @@ test('groups: the keyboard opens a group, a project link goes to its page', asyn
   await check(v, 'groups-keyboard', async () => {
     const { page } = v;
     await button(page, 0).focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => document.activeElement.className), 'explore__marker');
+    await button(page, 0).focus();
     await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     assert.equal(
