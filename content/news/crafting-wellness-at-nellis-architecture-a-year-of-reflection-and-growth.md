@@ -1,14 +1,17 @@
 ---
 title: "Crafting Wellness at Nellis Architecture: A Year of Reflection and Growth"
-id: "961"
-slug: "crafting-wellness-at-nellis-architecture-a-year-of-reflection-and-growth"
-category: "studio-news-culture"
-date: "January 31, 2025"
-description: "A year of team wellness at Nellis Architecture: how we build connection, respect and community in our studio, as meaningful as the very spaces we design."
-og_title: "Crafting Wellness at Nellis Architecture: A Year of Reflection and Growth - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/02/image_2025-03-22_01-30-43-1.png"
+date: January 31, 2025
+slug: crafting-wellness-at-nellis-architecture-a-year-of-reflection-and-growth
+category: studio-news-culture
+og_title: "Crafting Wellness at Nellis Architecture: A Year of Reflection and
+  Growth - Nellis Architecture"
+description: "A year of team wellness at Nellis Architecture: how we build
+  connection, respect and community in our studio, as meaningful as the very
+  spaces we design."
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/02/image_2025-03-22_01-30-43-1.png
 hero_alt: "Crafting Wellness at Nellis Architecture: A Year of Reflection and Growth"
-link: "https://www.linkedin.com/pulse/crafting-wellness-nellis-architecture-year-reflection-h2vrf/?trackingId=Zl%2F%2BF5ACSXWl0DeNrm7JxQ%3D%3D"
+link: https://www.linkedin.com/pulse/crafting-wellness-nellis-architecture-year-reflection-h2vrf/?trackingId=Zl%2F%2BF5ACSXWl0DeNrm7JxQ%3D%3D
+id: "961"
 ---
 
 ---
@@ -25,7 +28,7 @@ One of the proudest achievements of the past year has been cultivating a team dy
 
 We believe that, creating an ecosystem of mutual respect and camaraderie is extremely important, if we want everyone to be engaged, and actively involved in our cultural initiatives.
 
-Our team members don’t just work together, and their relationships extend beyond the office walls. From team-building activities held during work hours (because weekends are sacred) to supporting those new to the UAE as they navigate life in a different country, our focus has been on creating a workplace that feels like a community. For some, this means attending art festivals or networking events together; for others, it’s as simple as being that support system until they find their feet in Dubai. This approach has become an essential part of who we are.
+[Our team members](https://nellisarchitecture.com/people/) don’t just work together, and their relationships extend beyond the office walls. From team-building activities held during work hours (because weekends are sacred) to supporting those new to the UAE as they navigate life in a different country, our focus has been on creating a workplace that feels like a community. For some, this means attending art festivals or networking events together; for others, it’s as simple as being that support system until they find their feet in Dubai. This approach has become an essential part of who we are.
 
  
 
@@ -35,7 +38,7 @@ Our team members don’t just work together, and their relationships extend beyo
 
 Work-life balance isn’t just a buzzword for us; it’s non-negotiable.
 
-We want to ensure that overtime is a rare exception, not a rule. We want our team to live their lives fully, cherishing time with family, pets, and passions outside of work. Our office location remains a deliberate choice, to make sure that it is the most convenient for everyone, with access to outdoor spaces, groceries, restaurants, and affordable parking. It’s always about what’s best for the well-being of our people, and rarely about the appearance.
+We want to ensure that overtime is a rare exception, not a rule. We want our team to live their lives fully, cherishing time with family, pets, and passions outside of work. [Our office location](https://nellisarchitecture.com/news/designing-an-office-people-want-to-work-in/) remains a deliberate choice, to make sure that it is the most convenient for everyone, with access to outdoor spaces, groceries, restaurants, and affordable parking. It’s always about what’s best for the well-being of our people, and rarely about the appearance.
 
 When we do spend time together as a team, the atmosphere is intentionally crafted to inspire and rejuvenate, not drain.
 
