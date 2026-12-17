@@ -10,6 +10,7 @@
   const track = block.querySelector('.explore__track');
   const slides = [...track.children];
   const markers = [...block.querySelectorAll('.explore__marker')];
+  const arrows = [...block.querySelectorAll('.explore__arrow')];
   const count = block.querySelector('.explore__count');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0; // the slide that shows
@@ -23,6 +24,8 @@
     count.textContent = `${index + 1} / ${slides.length}`;
     slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
     markers.forEach((marker, i) => marker.setAttribute('aria-current', i === index));
+    arrows.forEach((arrow) => arrow
+      .setAttribute('aria-disabled', !slides[index + Number(arrow.dataset.step)]));
   }
 
   function go(index) {
@@ -51,9 +54,11 @@
   ['pointerdown', 'wheel'].forEach((type) => track.addEventListener(type, () => {
     moving = false;
   }, { passive: true }));
-  block.querySelectorAll('.explore__arrow').forEach((arrow) => {
-    arrow.addEventListener('click', () => go(target + Number(arrow.dataset.step)));
-  });
+  /* As the project slides: the arrows stop at the first and at the last slide. */
+  arrows.forEach((arrow) => arrow.addEventListener('click', () => {
+    const index = target + Number(arrow.dataset.step);
+    if (slides[index]) go(index);
+  }));
   markers.forEach((marker, i) => marker.addEventListener('click', () => go(i)));
   ['pointerenter', 'pointerleave'].forEach((type) => block.addEventListener(type, (event) => {
     over = type === 'pointerenter' && event.pointerType === 'mouse';

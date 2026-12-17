@@ -52,21 +52,31 @@ const count = (page) => page.locator('.explore__count').textContent();
   });
 });
 
-test('explore: the arrows go round, two quick clicks move two slides', async () => {
+test('explore: the arrows stop at the ends, two quick clicks move two slides', async () => {
   const v = await open();
   await check(v, 'explore-arrows', async () => {
     const { page } = v;
+    const off = () => page.evaluate(() => [...document.querySelectorAll('.explore__arrow')]
+      .map((el) => [el.getAttribute('aria-disabled'),
+        getComputedStyle(el.querySelector('svg')).opacity].join(' ')));
+    await shows(page, 1);
+    assert.deepEqual(await off(), ['true 0.4', 'false 1']);
+    await page.locator('.explore__arrow').first().click({ force: true });
+    await page.waitForTimeout(600);
     await shows(page, 1);
     await next(page).click();
     await page.waitForTimeout(100);
     await next(page).click();
     await shows(page, 3);
+    assert.deepEqual(await off(), ['false 1', 'false 1']);
     await page.locator('.explore__marker').nth(4).click();
     await shows(page, 5);
-    await next(page).click();
-    await shows(page, 1);
+    assert.deepEqual(await off(), ['false 1', 'true 0.4']);
+    await next(page).click({ force: true });
+    await page.waitForTimeout(600);
+    assert.equal(await count(page), '5 / 5');
     await page.locator('.explore__arrow').first().click();
-    await shows(page, 5);
+    await shows(page, 4);
   });
 });
 

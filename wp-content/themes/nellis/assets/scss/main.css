@@ -7505,32 +7505,44 @@ h5, h6 {
   background: #E2C68D;
 }
 
+/* The arrows and the counter are as under the project slides (.swiper__nav). */
 .explore__count {
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  color: rgba(0, 47, 34, 0.62);
+  font-size: 16px;
+  line-height: 1.45;
+  color: #00372a;
 }
 
+.explore__head .explore__controls {
+  gap: 15px;
+}
+
+/* 12px around the 16px arrow: a larger area to tap. */
 .explore__arrow {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid rgba(0, 47, 34, 0.12);
-  border-radius: 0;
-  background: transparent;
-  color: #004331;
-  font-family: inherit;
-  font-size: 15px;
+  margin: 0 -12px;
+  padding: 12px;
+  border: 0;
+  background: none;
   cursor: pointer;
-  transition: background-color 0.25s, color 0.25s;
 }
 
-.explore__arrow:hover,
+.explore__arrow svg {
+  display: block;
+}
+
+.explore__arrow[data-step="-1"] svg {
+  transform: rotate(180deg);
+}
+
+.explore__arrow[aria-disabled="true"] {
+  cursor: default;
+}
+
+.explore__arrow[aria-disabled="true"] svg {
+  opacity: 0.4;
+}
+
 .explore__arrow:focus-visible {
-  background: #004331;
-  color: #FBFDFD;
+  outline: 1px solid #00372a;
 }
 
 .explore__track {
