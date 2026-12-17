@@ -1,14 +1,17 @@
 ---
-title: "How We Approach Dubai Villa Interior Design on Palm Jumeirah"
-seo_title: "How We Approach Dubai Villa Interior Design on Palm Jumeirah | Nellis Architecture"
+title: How We Approach Dubai Villa Interior Design on Palm Jumeirah
+date: May 8, 2026
+slug: how-we-approach-dubai-villa-interior-design-on-palm-jumeirah-nellis-architecture
+category: interior-design
+seo_title: How We Approach Dubai Villa Interior Design on Palm Jumeirah | Nellis
+  Architecture
+og_title: How We Approach Dubai Villa Interior Design on Palm Jumeirah
+description: How Dubai villa interior design on Palm Jumeirah is shaped by
+  light, climate and lifestyle, and why architecture and interiors must be
+  designed as one continuous experience.
+hero: https://nellisarchitecture.com/wp-content/uploads/2026/05/Dubai-villa-interior-design-Nellis-Architecture-scaled.jpg
+hero_alt: How We Approach Dubai Villa Interior Design on Palm Jumeirah
 id: "1608"
-slug: "how-we-approach-dubai-villa-interior-design-on-palm-jumeirah-nellis-architecture"
-category: "interior-design"
-date: "May 8, 2026"
-description: "How Dubai villa interior design on Palm Jumeirah is shaped by light, climate and lifestyle, and why architecture and interiors must be designed as one continuous experience."
-og_title: "How We Approach Dubai Villa Interior Design on Palm Jumeirah"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2026/05/Dubai-villa-interior-design-Nellis-Architecture-scaled.jpg"
-hero_alt: "How We Approach Dubai Villa Interior Design on Palm Jumeirah"
 ---
 
 ---
@@ -35,7 +38,7 @@ Before any interior decisions are made, we begin with the site. On Palm Jumeirah
 
  
 
-[Dubai villa interior design](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/) that ignores this produces spaces that feel inconsistent, comfortable at one time of day and difficult at another. We map how light moves across the building from morning through to evening, and across seasons. That understanding informs where living spaces sit, how openings are positioned, and how materials respond to the environment.
+[Dubai villa interior design](https://nellisarchitecture.com/studio/interior-design/) that ignores this produces spaces that feel inconsistent, comfortable at one time of day and difficult at another. We map how light moves across the building from morning through to evening, and across seasons. That understanding informs where living spaces sit, how openings are positioned, and how materials respond to the environment.
 
  
 
@@ -59,7 +62,7 @@ This is not simply a design preference. It directly affects how a space is exper
 
  
 
-At this level, Dubai villa interior design requires genuine integration. When architecture and interiors are disconnected, even the most capable [interior design companies in Dubai](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/) are working within limitations that cannot be fully resolved later.
+At this level, Dubai villa interior design requires genuine integration. When architecture and interiors are disconnected, even [the most capable interior design companies](https://nellisarchitecture.com/news/top-interior-design-companies-dubai-guide/) in Dubai are working within limitations that cannot be fully resolved later.
 
  
 
@@ -123,7 +126,7 @@ Arrival begins before the front door. The approach, the entrance, the transition
 
  
 
-[Interior design companies in Dubai](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/) often focus on individual spaces, but at this level, the sequence is what matters. The threshold, the corridor, the transition between spaces, these are not secondary elements. They are what create coherence.
+Interior design companies in Dubai often focus on individual spaces, but at this level, the sequence is what matters. The threshold, the corridor, the transition between spaces, these are not secondary elements. They are what create coherence.
 
  
 
@@ -139,7 +142,7 @@ Clients who build on Palm Jumeirah are choosing a way of life, not just a locati
 
  
 
-[Smart home automation](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/) supports this by allowing environments to respond intuitively, adjusting lighting, shading and temperature without interrupting the experience. However, these systems remain secondary to the architecture itself.
+Smart home automation supports this by [allowing environments to respond](https://nellisarchitecture.com/news/smart-home-automation-dubai/) intuitively, adjusting lighting, shading and temperature without interrupting the experience. However, these systems remain secondary to the architecture itself.
 
  
 
@@ -147,4 +150,4 @@ Architecture project management in Dubai ensures that these decisions are carrie
 
  
 
-Palm Jumeirah asks a great deal of the [architecture firms in Dubai](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/) that work there. It rewards those that respond with equal care and attention.
+Palm Jumeirah asks a great deal of the [architecture firms in Dubai](https://nellisarchitecture.com/projects/architecture/) that work there. It rewards those that respond with equal care and attention.
