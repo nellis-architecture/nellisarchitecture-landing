@@ -7652,13 +7652,13 @@ h5, h6 {
   height: 24px;
   padding: 11px 0;
   border: 0;
-  background: rgba(0, 47, 34, 0.18) content-box;
+  background: rgba(227, 199, 141, 0.4) content-box;
   cursor: pointer;
   transition: background-color 0.3s;
 }
 
 .explore__marker[aria-current="true"] {
-  background-color: #004331;
+  background-color: #E3C78D;
 }
 
 .explore__cta {
