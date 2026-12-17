@@ -178,6 +178,7 @@ const SCROLL_TO_CURRENT = [
 function panel(entry, projects, manifest, site, followHtml) {
   const html = fill(loadPartial('index-projects'), {
     CENTER_CLASS: ' centerMini',
+    INTRO: '',
     PROJECT_COUNT: projects.length,
     GRID: grid(projects, { slot: 'thumb', current: entry.url, manifest }),
     BLOCKS: '',

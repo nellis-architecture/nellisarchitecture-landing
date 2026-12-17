@@ -638,6 +638,8 @@ test('Home has the film opening, a project page does not', () => {
   const hub = readContent(ROOT, 'projects');
   assert.ok(home.includes(`<p class="film__title">${escText(hub.h1)}</p>`));
   assert.ok(home.includes(`<p class="film__intro">${escText(hub.intro)}</p>`));
+  assert.ok(home.includes(`<h2 class="homeIntro__title">${escText(hub.h1)}</h2>`));
+  assert.ok(home.includes(`<p class="homeIntro__text">${escText(hub.intro)}</p>`));
   assert.ok(!renderProject(loadProjects(ROOT)[0], readSite(ROOT)).includes('film.js'));
 });
 

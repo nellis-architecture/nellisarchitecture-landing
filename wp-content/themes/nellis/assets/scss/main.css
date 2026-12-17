@@ -7264,8 +7264,9 @@ h5, h6 {
   }
 }
 
-/* Projects hub heading and intro (LND-137). */
+/* Projects hub heading and intro (LND-137), also over the film and at the top of Home (LND-144). */
 .projectsHub .categoryTitle,
+.homeIntro__title,
 .film__title {
   max-width: 22em;
   margin: 20px 0 0;
@@ -7279,6 +7280,7 @@ h5, h6 {
 }
 
 .projectsHub .categoryIntro,
+.homeIntro__text,
 .film__intro {
   max-width: none;
   margin-top: 24px;
@@ -7290,14 +7292,53 @@ h5, h6 {
 
 @media screen and (max-width: 759px) {
   .projectsHub .categoryTitle,
+  .homeIntro__title,
   .film__title {
     font-size: clamp(17px, 5.2vw, 26px);
   }
 
   .projectsHub .categoryIntro,
+  .homeIntro__text,
   .film__intro {
     font-size: 14px;
     line-height: 1.6;
+  }
+}
+
+.homeIntro {
+  padding: 50px 40px 70px;
+}
+
+/* The sidebar marks the filter. */
+.homeIntro ~ .container .howCategoryActive {
+  display: none;
+}
+
+@media (max-width: 1919px) {
+  .homeIntro {
+    padding: 50px 50px 70px;
+  }
+}
+
+@media (max-width: 1179px) {
+  .homeIntro {
+    padding: 50px 16px 0;
+  }
+}
+
+@media (max-width: 980px) {
+  .homeIntro {
+    padding-top: 100px;
+  }
+
+  .homeIntro + #categoryMob {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 759px) {
+  .homeIntro {
+    padding-top: 18px;
   }
 }
 

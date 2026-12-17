@@ -80,11 +80,12 @@ function explore(list, manifest) {
   });
 }
 
-/* hub: content/pages/projects.json, its heading and intro show over the film. */
+/* hub: content/pages/projects.json, its heading and intro show over the film and above the grid. */
 function render(content, {
   site, page, projects, manifest = readManifest(), hub = { h1: '', intro: '' },
 }) {
   const followHtml = follow(site.follow);
+  const intro = { TITLE: escText(hub.h1), INTRO: escText(hub.intro) };
   return [
     head({
       ...HEAD,
@@ -94,7 +95,7 @@ function render(content, {
     }),
     top(content.h1, site),
     fill(loadPartial('page-index'), {
-      FILM: fill(loadPartial('film'), { TITLE: escText(hub.h1), INTRO: escText(hub.intro) }),
+      FILM: fill(loadPartial('film'), intro),
       NAV: navSite(site.nav),
       AFFILIATIONS: affiliations(site.affiliations, '  '),
       ...emailTokens(site),
@@ -102,6 +103,7 @@ function render(content, {
       /* The first grid image is the page priority image. */
       PROJECTS: prioritize(fill(loadPartial('index-projects'), {
         CENTER_CLASS: '',
+        INTRO: fill(loadPartial('home-intro'), intro),
         PROJECT_COUNT: projects.length,
         GRID: grid(projects, { manifest }),
         BLOCKS: loadPartial('view-more') + groups(content.groups, projects, manifest)

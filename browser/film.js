@@ -129,8 +129,28 @@ const styles = (page, selectors) => page.evaluate(({ list, names }) => list.map(
       await page.waitForTimeout(400);
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.film__text'))
         .opacity), '0');
+      // The text stays above the first project, and goes on with its look of the projects hub.
+      await gone(page);
+      assert.deepEqual(film, await styles(page, ['.homeIntro__title', '.homeIntro__text']));
+      const [title, intro, item, logo] = await page.evaluate(() => ['.homeIntro__title',
+        '.homeIntro__text', '.centerProject .project__item', '.leftbar .logo img']
+        .map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
+      assert.ok(title.left >= logo.right || title.top >= logo.bottom, 'clear of the logo');
+      assert.ok(title.top > 0 && title.bottom <= intro.top && intro.bottom + 20 <= item.top);
+      const look = () => page.evaluate((list) => list.map((s) => {
+        const { left, width, height } = document.querySelector(s).getBoundingClientRect();
+        return [left, width, height, getComputedStyle(document.querySelector(s)).color];
+      }), page.url().includes('/projects/') ? ['.categoryTitle', '.categoryIntro']
+        : ['.homeIntro__title', '.homeIntro__text']);
+      const home = await look();
       await page.goto(new URL('/projects/', page.url()).href);
       assert.deepEqual(film, await styles(page, ['.categoryTitle', '.categoryIntro']));
+      (await look()).forEach((box, i) => {
+        assert.equal(box.pop(), home[i].pop());
+        box.forEach((size, j) => {
+          assert.ok(Math.abs(size - home[i][j]) <= 2, `${home[i]} / ${box}`);
+        });
+      });
     });
   });
 });
@@ -154,6 +174,8 @@ test('film: Home with a remembered filter lands on its first project', async () 
       .getAttribute('href') !== href, all);
     await page.keyboard.press('ArrowDown');
     await landed(page);
+    assert.equal(await page.locator('.homeIntro').isVisible(), true);
+    assert.equal(await page.locator('.howCategoryActive:visible').count(), 0);
   });
 });
 
