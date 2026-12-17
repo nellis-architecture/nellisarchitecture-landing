@@ -1,13 +1,17 @@
 ---
-title: "Contemporary Luxury Architecture: What the World’s Best Residential Homes Have in Common"
+title: "Contemporary Luxury Architecture: What the World’s Best Residential
+  Homes Have in Common"
+date: July 5, 2026
+slug: contemporary-luxury-architecture-what-the-best-homes-share
+category: villa-design-architecture
+og_title: Contemporary Luxury Architecture | What the Best Homes Share | Nellis
+  Architecture
+description: What the world’s most considered luxury homes share - and why
+  exceptional residential architecture is defined by precision, restraint and
+  lasting design intelligence.
+hero: https://nellisarchitecture.com/wp-content/uploads/2026/07/Contemporary-Luxury-Architecture-What-the-Best-Homes-Share-Nellis-Architecture-scaled.jpg
+hero_alt: Contemporary Luxury Architecture
 id: "1817"
-slug: "contemporary-luxury-architecture-what-the-best-homes-share"
-category: "villa-design-architecture"
-date: "July 5, 2026"
-description: "What the world’s most considered luxury homes share - and why exceptional residential architecture is defined by precision, restraint and lasting design intelligence."
-og_title: "Contemporary Luxury Architecture | What the Best Homes Share | Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2026/07/Contemporary-Luxury-Architecture-What-the-Best-Homes-Share-Nellis-Architecture-scaled.jpg"
-hero_alt: "Contemporary Luxury Architecture"
 ---
 
 ---
@@ -66,7 +70,7 @@ The world’s best contemporary luxury homes – from Beirut penthouses to Calif
 
  
 
-In [luxury villa architecture UAE](https://nellisarchitecture.com/news/dubai-as-a-global-design-base-luxury-architect-dubai-nellis-architecture/), this becomes an architectural decision with real consequences. A home that is glare-affected by midday, or uniformly bright without variation, loses much of what makes interior space feel inhabited and alive. The refinement lies in working with light as a material. It is as important as the stone on the floor or the timber on the ceiling.
+In [luxury villa architecture UAE](https://nellisarchitecture.com/studio/architecture-design/), this becomes an architectural decision with real consequences. A home that is glare-affected by midday, or uniformly bright without variation, loses much of what makes interior space feel inhabited and alive. The refinement lies in working with light as a material. It is as important as the stone on the floor or the timber on the ceiling.
 
  
 
@@ -158,7 +162,7 @@ This is where bespoke residential architecture UAE differs from premium volume d
 
  
 
-For those commissioning homes in Dubai and across the Emirates, this level of engagement is what separates a [luxury architect Dubai](https://nellisarchitecture.com/news/dubai-as-a-global-design-base-luxury-architect-dubai-nellis-architecture/) from a practice simply operating at a premium price point.
+For those commissioning homes in Dubai and across the Emirates, this level of engagement is what separates a [luxury architect Dubai](https://nellisarchitecture.com/) from a practice simply operating at a premium price point.
 
  
 
@@ -214,4 +218,4 @@ As Pieter Delport often reflects, the homes that last are the ones that were des
 
  
 
-This article positions [Nellis Architecture](https://nellisarchitecture.com/) within a global frame of reference, demonstrating that the practice brings internationally informed design intelligence to each project. It establishes the firm as a luxury architect Dubai capable of delivering refined contemporary living at the highest level, while grounding the discussion in principles that resonate with clients commissioning bespoke homes across the UAE.
+This article positions Nellis Architecture within a global frame of reference, demonstrating that the practice brings internationally informed design intelligence to each project. It establishes the firm as a luxury architect Dubai capable of delivering refined contemporary living at the highest level, while grounding the discussion in principles that resonate with clients commissioning bespoke homes across the UAE.
