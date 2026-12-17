@@ -1,12 +1,15 @@
 ---
 title: "Living Tomorrow: Reflections on the Future of Home Design"
+date: July 1, 2025
+slug: living-tomorrow-reflections-on-the-future-of-home-design
+category: dubai-lifestyle-trends
+og_title: "Living Tomorrow: Reflections on the Future of Home Design - Nellis
+  Architecture"
+link: https://www.linkedin.com/pulse/living-tomorrow-reflections-future-home-design-nellis-architecture-ijrdf/
 id: "973"
-slug: "living-tomorrow-reflections-on-the-future-of-home-design"
-category: "dubai-lifestyle-trends"
-date: "July 1, 2025"
-description: "Reflections from the INDEX Dubai panel Living Tomorrow: how the way we live is changing, and what that means for the homes and the cities we design next."
-og_title: "Living Tomorrow: Reflections on the Future of Home Design - Nellis Architecture"
-link: "https://www.linkedin.com/pulse/living-tomorrow-reflections-future-home-design-nellis-architecture-ijrdf/"
+description: "Reflections from the INDEX Dubai panel Living Tomorrow: how the
+  way we live is changing, and what that means for the homes and the cities we
+  design next."
 ---
 
 ---
@@ -61,7 +64,7 @@ That felt like confirmation. People don’t just want buildings. They want persp
 
 Our role isn’t to project an idea onto a site. It’s to interpret a life.
 
-You’re not designing for a demographic — you’re designing for a daughter who dances barefoot in the hallway. For a father who rises with the sun. For a family who gathers under a shaded courtyard every Sunday. For rhythms that aren’t generic — they’re specific, textured, and evolving.
+You’re not designing for a demographic — you’re designing for a daughter who dances barefoot in the hallway. For a father who rises with the sun. For a family who [gathers under a shaded courtyard](https://nellisarchitecture.com/news/indoor-outdoor-living-in-the-gulf-climate-shading-and-landscape-nellis-architecture/) every Sunday. For rhythms that aren’t generic — they’re specific, textured, and evolving.
 
  
 
@@ -69,7 +72,7 @@ You’re not designing for a demographic — you’re designing for a daughter w
 
  
 
-Even as our projects grow in scale — from villas to neighbourhoods, homes to boutique hotels — we carry this same approach forward. Growth doesn’t mean becoming less personal. It means becoming more intentional.
+Even as our projects grow in scale — [from villas to neighbourhoods](https://nellisarchitecture.com/projects/), homes to [boutique hotels](https://nellisarchitecture.com/projects/master-planning/evergreens-hotel/) — we carry this same approach forward. Growth doesn’t mean becoming less personal. It means becoming more intentional.
 
 Boutique Scale, Lasting Impact We see this playing out in our hospitality work too. Our current hotel project is small — just 25 keys. But it’s designed to be deeply human. It’s a space for presence, not just convenience.
 
