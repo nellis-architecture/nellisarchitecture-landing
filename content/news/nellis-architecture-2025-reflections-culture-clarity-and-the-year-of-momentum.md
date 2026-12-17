@@ -1,20 +1,24 @@
 ---
-title: "Nellis Architecture 2025 Reflections: Culture, Clarity and the Year of Momentum"
+title: "Nellis Architecture 2025 Reflections: Culture, Clarity and the Year of
+  Momentum"
+date: December 17, 2025
+slug: nellis-architecture-2025-reflections-culture-clarity-and-the-year-of-momentum
+category: studio-news-culture
+og_title: Nellis Architecture 2025 Reflections | Studio Culture and Momentum | Dubai
+description: A reflective conversation with Nellis Architecture leaders on
+  growth, culture and design momentum. Discover how a Dubai based architectural
+  firm strengthened its identity in 2025 and set the stage for a new era from
+  its new studio at Expo City.
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/12/Nellis-Architecture-2025-Reflections.jpg
+hero_alt: Nellis Architecture 2025
 id: "1063"
-slug: "nellis-architecture-2025-reflections-culture-clarity-and-the-year-of-momentum"
-category: "studio-news-culture"
-date: "December 17, 2025"
-description: "A reflective conversation with Nellis Architecture leaders on growth, culture and design momentum. Discover how a Dubai based architectural firm strengthened its identity in 2025 and set the stage for a new era from its new studio at Expo City."
-og_title: "Nellis Architecture 2025 Reflections | Studio Culture and Momentum | Dubai"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/12/Nellis-Architecture-2025-Reflections.jpg"
-hero_alt: "Nellis Architecture 2025"
 ---
 
 ---
 
 2025 has been a year defined by movement. A year of new beginnings, bold architectural work and the quiet, consistent rhythms that turn ambition into momentum. For Nellis Architecture, it has been a year of shifting scale, expanding capacity and building culture with intention.
 
-“Driving to work every day with a smile and a purpose,” says Lee Nellis, Founder and Studio Head. “I am loving our continuous growth and the steps that move us forward. I am proud of the team culture we have built, and I am excited to see where it can take us.”
+“Driving to work every day with a smile and a purpose,” says Lee Nellis, Founder and Studio Head. “I am loving our continuous growth and the steps that move us forward. I am proud of [the team culture we have built](https://nellisarchitecture.com/people/), and I am excited to see where it can take us.”
 
 This sense of clarity has shaped not only design output, but the studio’s identity, operations and spatial evolution. From exploring new typologies to opening a new home at Expo City, 2025 has marked a formative step for a young, award winning, Dubai based architectural firm expanding its voice across the Middle East.
 
@@ -72,7 +76,7 @@ In an industry often driven by spectacle, the studio measures success differentl
 
 The year’s biggest highlight was immediate and unanimous. Expo City.
 
-“Finding our new home was a defining moment,” says Lee. “It is more than an address. It is a symbol of where we are headed as a studio.” The new office represents maturity and momentum. A physical reflection of identity. “The new Expo City office represents growth, maturity and ambition,” says Sasha. “It is a space that reflects who we are becoming.”
+“Finding our new home was a defining moment,” says Lee. “It is more than an address. It is a symbol of where we are headed as a studio.” The new office represents maturity and momentum. A physical reflection of identity. “The [new Expo City office](https://nellisarchitecture.com/news/designing-an-office-people-want-to-work-in/) represents growth, maturity and ambition,” says Sasha. “It is a space that reflects who we are becoming.”
 
 For a Dubai based architectural firm designing bespoke residential architecture across the region, environment matters. The new space offers capacity for scale, collaboration and experimentation.
 
@@ -82,7 +86,7 @@ For a Dubai based architectural firm designing bespoke residential architecture 
 
  
 
-With the final month of 2025 underway, there is more to achieve. “We want to start by New Year, so we can move early next year,” says Sasha. Lee adds, “That, and to finish strong. Ten more villa projects, maybe even a hotel. It’s about keeping the momentum going and setting the tone for 202.”
+With the final month of 2025 underway, there is more to achieve. “We want to start by New Year, so we can move early next year,” says Sasha. Lee adds, “That, and to finish strong. [Ten more villa projects](https://nellisarchitecture.com/projects/), maybe even a hotel. It’s about keeping the momentum going and setting the tone for 202.”
 
 Ambition is not expressed through urgency, but through rhythm, process and shared intent.
 
@@ -96,7 +100,7 @@ Ambition is not expressed through urgency, but through rhythm, process and share
 
  
 
-As [Nellis Architecture](https://nellisarchitecture.com/) prepares to enter 2026 from its new base at Expo City, the energy is unmistakable. Growth has not arrived through acceleration, but through alignment. Not from noise, but from clarity.
+As Nellis Architecture prepares to enter 2026 from its new base at Expo City, the energy is unmistakable. Growth has not arrived through acceleration, but through alignment. Not from noise, but from clarity.
 
 The past year has reaffirmed a belief at the core of the studio’s work. The strength of a practice is not measured only in projects won, but in the culture that carries them forward. Architecture is made by people. Culture is the architecture that shapes them.
 
