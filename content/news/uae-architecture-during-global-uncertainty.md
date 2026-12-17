@@ -1,13 +1,18 @@
 ---
-title: "UAE Architecture During Global Uncertainty: How Dubai’s Architecture Sector Continues to Grow Through Global Change"
+title: "UAE Architecture During Global Uncertainty: How Dubai’s Architecture
+  Sector Continues to Grow Through Global Change"
+date: July 7, 2026
+slug: uae-architecture-during-global-uncertainty
+category: dubai-lifestyle-trends
+og_title: UAE Architecture During Global Uncertainty | Architecture Firms in
+  Dubai | Nellis Architecture
+description: While architecture industries in many parts of the world have
+  contracted under economic and political pressure, Dubai’s has not. An
+  examination of why - and what it means for those commissioning residential
+  projects in the UAE.
+hero: https://nellisarchitecture.com/wp-content/uploads/2026/07/UAE-Architecture-During-Global-Uncertainty-Architecture-Firms-in-Dubai-Nellis-Architecture-scaled.jpg
+hero_alt: UAE Architecture
 id: "1833"
-slug: "uae-architecture-during-global-uncertainty"
-category: "dubai-lifestyle-trends"
-date: "July 7, 2026"
-description: "While architecture industries in many parts of the world have contracted under economic and political pressure, Dubai’s has not. An examination of why - and what it means for those commissioning residential projects in the UAE."
-og_title: "UAE Architecture During Global Uncertainty | Architecture Firms in Dubai | Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2026/07/UAE-Architecture-During-Global-Uncertainty-Architecture-Firms-in-Dubai-Nellis-Architecture-scaled.jpg"
-hero_alt: "UAE Architecture"
 ---
 
 ---
@@ -26,7 +31,7 @@ This is not coincidence, and it is not simply momentum carried forward from the 
 
  
 
-For [architecture firms in Dubai](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/), this sustained activity presents both an opportunity and a responsibility. The opportunity is clear. The responsibility is to ensure that what is being built during this period is genuinely worth building – considered, durable and designed for how people will actually live in it over the long term.
+For [architecture firms in Dubai](https://nellisarchitecture.com/projects/architecture/), this sustained activity presents both an opportunity and a responsibility. The opportunity is clear. The responsibility is to ensure that what is being built during this period is genuinely worth building – considered, durable and designed for how people will actually live in it over the long term.
 
  
 
@@ -110,7 +115,7 @@ For practices committed to bespoke residential work, this is a productive pressu
 
  
 
-The pace of development in Dubai can create pressure to deliver quickly and move on. For the broader development market, this pressure is understandable. For [luxury residential architecture](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/), it is a risk worth naming directly.
+The pace of development in Dubai can create pressure to deliver quickly and move on. For the broader development market, this pressure is understandable. For [luxury residential architecture](https://nellisarchitecture.com/studio/architecture-design/), it is a risk worth naming directly.
 
  
 
@@ -146,7 +151,7 @@ For those commissioning residential projects in the UAE – whether primary home
 
  
 
-The responsibility that falls to [architecture firms in Dubai](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/) is to meet that moment with the seriousness it warrants. To produce work that will define the residential character of the city not just in the short term, but across the decades of occupation and ownership that follow completion.
+The responsibility that falls to architecture firms in Dubai is to meet that moment with the seriousness it warrants. To produce work that will define the residential character of the city not just in the short term, but across the decades of occupation and ownership that follow completion.
 
  
 
@@ -162,4 +167,4 @@ As Ashley Bothma often reflects, the question is never whether to build. The que
 
  
 
-This article positions [Nellis Architecture](https://nellisarchitecture.com/) within the broader narrative of Dubai as a stable and sophisticated architectural environment, reinforcing the firm’s credibility to international clients who are choosing the UAE as a long-term base. It establishes the practice as one that thinks beyond the immediate commission – one engaged with the conditions, responsibilities and standards that define serious residential architecture in a market of this significance.
+This article positions Nellis Architecture within the broader narrative of Dubai as a stable and sophisticated architectural environment, reinforcing the firm’s credibility to international clients who are choosing the UAE as a long-term base. It establishes the practice as one that thinks beyond the immediate commission – one engaged with the conditions, responsibilities and standards that define serious residential architecture in a market of this significance.
