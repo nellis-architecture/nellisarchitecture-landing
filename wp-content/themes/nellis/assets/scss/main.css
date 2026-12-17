@@ -7309,6 +7309,11 @@ h5, h6 {
   padding: 50px 40px 70px;
 }
 
+/* The up arrow (burger.js) scrolls to the container: go to the text above it. */
+.homeIntro ~ .container {
+  scroll-margin-top: 100vh;
+}
+
 /* The sidebar marks the filter. */
 .homeIntro ~ .container .howCategoryActive {
   display: none;

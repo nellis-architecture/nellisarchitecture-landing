@@ -265,3 +265,16 @@ CARD_PAGES.forEach(([pathname, count]) => [1180, 2560].forEach((width) => {
     });
   });
 }));
+
+// The theme shows the up arrow from 1180 px.
+test('home: the up arrow goes to the top, above the text', async () => {
+  const v = await visit('/');
+  await check(v, 'home-up', async () => {
+    const { page } = v;
+    const scrolled = () => page.evaluate(() => document.querySelector('.centerProject').scrollTop);
+    await page.locator('.groups').scrollIntoViewIfNeeded();
+    assert.ok(await scrolled() > 0);
+    await page.click('.arrowUp');
+    await page.waitForFunction(() => document.querySelector('.centerProject').scrollTop === 0);
+  });
+});
