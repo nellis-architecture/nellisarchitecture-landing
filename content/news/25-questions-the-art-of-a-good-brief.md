@@ -18,7 +18,7 @@ id: "1077"
 
 Some of the best homes begin with a conversation long before a drawing is made. A design brief is more than a checklist. It is how an architect begins to understand the rhythm of a family, the priorities of a lifestyle, and the way a home should make its occupants feel. The questions asked at the start shape the clarity that follows. At [Nellis Architecture](https://nellisarchitecture.com/), the qualification process is deliberately gentle. It is structured enough to bring definition, yet open enough for clients to express what matters most. The 25 questions we use are not bureaucratic steps. They are invitations, helping both client and architect find the project’s true direction.
 
-“Most clients do not start with a perfect brief. They start with a sense of what a home could be,” says [**Lee Nellis, Principal Architect**](https://www.linkedin.com/in/leenellis). “Our job is to ask the right questions so the vision becomes clear, grounded, and buildable.”
+“Most clients do not start with a perfect brief. They start with a sense of what a home could be,” says [**Lee Nellis, Principal Architect**](https://nellisarchitecture.com/people/). “Our job is to ask the right questions so the vision becomes clear, grounded, and buildable.”
 
 These 25 questions form the foundation of that clarity.
 
@@ -38,7 +38,7 @@ A well-structured set of questions avoids misunderstandings later. It defines ex
 
  
 
-The first part of the qualification process focuses on facts. Built-up area (BUA), Gross Floor Area (GFA), and overall scope determine whether the project requires architecture, [interior design](https://nellisarchitecture.com/studio/interior-design/), [landscape design](https://nellisarchitecture.com/studio/landscape-architecture/) or all three.
+The first part of the qualification process focuses on facts. Built-up area (BUA), Gross Floor Area (GFA), and overall scope determine whether the project requires [architecture](https://nellisarchitecture.com/studio/architecture-design/), [interior design](https://nellisarchitecture.com/studio/interior-design/), [landscape design](https://nellisarchitecture.com/studio/landscape-architecture/) or all three.
 
 Questions that ground the project include:
 
@@ -140,7 +140,7 @@ These questions ensure that both the design and the delivery strategy are aligne
 
  
 
-[The award-winning **Miraia**](https://nellisarchitecture.com/news/nellis-architecture-2025-reflections-culture-clarity-and-the-year-of-momentum/) residence demonstrates how the answers to these 25 questions shape a coherent, elegant and deeply personal home. Located on a coastal site and designed around layered terraces, privacy, long water views, and precise interior detailing, Miraia was born from a clear brief: a home that feels sculpted rather than constructed.
+[The award-winning **Miraia**](https://nellisarchitecture.com/projects/architecture/miraia/) residence demonstrates how the answers to these 25 questions shape a coherent, elegant and deeply personal home. Located on a coastal site and designed around layered terraces, privacy, long water views, and precise interior detailing, Miraia was born from a clear brief: a home that feels sculpted rather than constructed.
 
 Its success at the International Property Awards 2025 is a reminder that the strongest projects begin with clarity, conversation, and shared intention.
 
