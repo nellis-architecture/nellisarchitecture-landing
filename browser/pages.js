@@ -72,6 +72,7 @@ const SWEEP = ['/', '/projects/', ...CATEGORY_KEYS.map((cat) => `/projects/${cat
   '/projects/architecture/zoya/', '/news/', '/news/category/interior-design/',
   '/news/ai-in-home-design-useful-or-hype/',
   '/contact/', '/studio/', '/studio/architecture-design/', '/studio/landscape-architecture/',
+  '/studio/villa-renovation/',
   '/people/', '/people/author-sweep/', '/privacy/', '/landing-sweep/'];
 
 const VIEWPORTS = [['desktop', DESKTOP], ['mobile', MOBILE]];

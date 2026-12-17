@@ -29,6 +29,7 @@ const REGISTRY = [
   'index.html', 'studio/index.html',
   'studio/architecture-design/index.html', 'studio/interior-design/index.html',
   'studio/landscape-architecture/index.html', 'studio/master-planning/index.html',
+  'studio/villa-renovation/index.html',
   'people/index.html', 'privacy/index.html',
   'projects/index.html', 'contact/index.html',
   'projects/architecture/index.html', 'projects/interior-design/index.html',
@@ -61,11 +62,12 @@ test('a noindex file in content/landing/ stays out of the registry test render',
   pages.forEach((p) => assert.equal(p.noindex, false, p.file));
 });
 
-test('the 4 Studio service pages: breadcrumb, own SEO, a link to their projects', () => {
+test('the 5 Studio service pages: breadcrumb, own SEO, a link to their projects', () => {
   const pages = renderPages(ROOT);
   const studioHtml = pages.find((p) => p.file === 'studio/index.html').html;
   [['architecture-design', 'architecture'], ['interior-design', 'interior-design'],
-    ['landscape-architecture', 'landscape'], ['master-planning', 'master-planning']]
+    ['landscape-architecture', 'landscape'], ['master-planning', 'master-planning'],
+    ['villa-renovation', 'architecture']]
     .forEach(([slug, cat]) => {
       const { html } = pages.find((p) => p.file === `studio/${slug}/index.html`);
       const content = readContent(ROOT, `studio-${slug}`);

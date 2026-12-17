@@ -399,6 +399,11 @@ collections:
         file: "content/pages/studio-master-planning.md"
         preview_path: "studio/master-planning/"
         fields: *service_fields
+      - name: "studio-villa-renovation"
+        label: "Studio service: Villa Renovation"
+        file: "content/pages/studio-villa-renovation.md"
+        preview_path: "studio/villa-renovation/"
+        fields: *service_fields
 
   # Landing pages: content/landing/<slug>.md builds /<slug>/ (LND-031).
   - name: "landing"

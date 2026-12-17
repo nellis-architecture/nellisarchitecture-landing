@@ -17,7 +17,7 @@ const { loadLanding, checkLanding } = require('./landing');
 
 /* The Studio services: /studio/<slug>/ from content/pages/studio-<slug>.md. */
 const SERVICES = ['architecture-design', 'interior-design', 'landscape-architecture',
-  'master-planning'];
+  'master-planning', 'villa-renovation'];
 
 /* slug is fixed in code: the page URL is /<slug>/ (Home: /). */
 const PAGES = [
