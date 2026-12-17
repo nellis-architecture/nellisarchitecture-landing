@@ -1,14 +1,17 @@
 ---
 title: "Building Trust Not Just Buildings: Marketing the Nellis Way"
-id: "971"
-slug: "building-trust-not-just-buildings-marketing-the-nellis-way"
-category: "studio-news-culture"
-date: "June 3, 2025"
-description: "Our marketing team on telling the Nellis Architecture story: revealing the craft, thinking and people behind each project rather than reinventing them."
-og_title: "Building Trust Not Just Buildings: Marketing the Nellis Way - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/06/Screenshot-2025-07-25-at-09.52.02.png"
+date: June 3, 2025
+slug: building-trust-not-just-buildings-marketing-the-nellis-way
+category: studio-news-culture
+og_title: "Building Trust Not Just Buildings: Marketing the Nellis Way - Nellis
+  Architecture"
+description: "Our marketing team on telling the Nellis Architecture story:
+  revealing the craft, thinking and people behind each project rather than
+  reinventing them."
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/06/Screenshot-2025-07-25-at-09.52.02.png
 hero_alt: "Building Trust Not Just Buildings: Marketing the Nellis Way"
-link: "https://www.linkedin.com/pulse/building-trust-just-buildings-marketing-nellis-way-m7jvf/?trackingId=7V2KwM5CSWCp4tFj5nVMDA%3D%3D"
+link: https://www.linkedin.com/pulse/building-trust-just-buildings-marketing-nellis-way-m7jvf/?trackingId=7V2KwM5CSWCp4tFj5nVMDA%3D%3D
+id: "971"
 ---
 
 ---
@@ -53,7 +56,7 @@ It’s easy to show a finished project: beautiful images, clean lines, polished 
 
 “We don’t just show a building. We explain the intention behind every curve, material choice, every detail. Our aim is to show that architecture isn’t just about construction — it’s about creating experiences, memories, and lives.” – Kateryna
 
-We strive to make the unseen visible — the thinking behind the forms, humanity behind the renderings.
+We strive to make the unseen visible — the thinking behind the forms, [humanity behind the renderings](https://nellisarchitecture.com/news/seeing-beyond-the-surface-my-journey-in-architectural-visualisation/).
 
  
 
