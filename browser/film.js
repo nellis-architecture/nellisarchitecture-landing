@@ -14,10 +14,10 @@ const moving = (page) => page.evaluate(() => !document.documentElement.classList
 const gone = (page) => page.waitForSelector('.film', { state: 'detached' });
 
 /* The moment the film lies on the first project: the distance of each white copy from its
-   original, and of the visible film from the image. */
+   original, and of the visible film from the image. One call: the film fades out after it. */
 const landing = async (page) => {
-  await page.waitForSelector('.film.is-done', { state: 'attached' });
-  return page.evaluate(() => {
+  const done = await page.waitForFunction(() => {
+    if (!document.querySelector('.film.is-done')) return null;
     const box = (s) => document.querySelector(s).getBoundingClientRect();
     const off = (a, b) => Math.max(...['left', 'top', 'right', 'bottom']
       .map((side) => Math.abs(a[side] - b[side])));
@@ -38,6 +38,7 @@ const landing = async (page) => {
       burger: off(box('.film__burger'), box('.leftbar .burger svg')),
     };
   });
+  return done.jsonValue();
 };
 const landed = async (page) => Object.entries(await landing(page))
   .forEach(([name, distance]) => assert.ok(distance < 1, `${name}: ${distance}px`));

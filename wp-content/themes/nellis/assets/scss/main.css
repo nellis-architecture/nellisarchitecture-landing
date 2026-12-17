@@ -7546,8 +7546,9 @@ h5, h6 {
 }
 
 .groups__item a {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap; /* a long name moves "View project" to the next line */
+  justify-content: space-between;
   align-items: baseline;
   gap: 2px 12px;
   color: #004331;
@@ -7555,7 +7556,7 @@ h5, h6 {
 
 .groups__img {
   position: relative;
-  grid-column: 1 / -1;
+  width: 100%;
   aspect-ratio: 4 / 3;
   margin-bottom: 12px;
   overflow: hidden;
@@ -7619,7 +7620,7 @@ h5, h6 {
 }
 
 .groups__place {
-  grid-column: 1 / -1;
+  width: 100%;
 }
 
 .js .groups__group:not(.is-open) .groups__view,
@@ -7718,9 +7719,9 @@ html:not(.js) .groups__line,
 
 @media (prefers-reduced-motion: reduce) {
   .js .groups__img img[loading="lazy"],
-  .js .groups__group .groups__item {
+  .groups .groups__group .groups__item {
     animation: none;
-    transition: none;
+    transition: none !important;
   }
 }
 

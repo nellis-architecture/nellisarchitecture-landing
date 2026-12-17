@@ -102,6 +102,23 @@ test('groups: a click opens in place, another group takes its place, a click clo
   });
 });
 
+[940, 700, 480].forEach((width) => {
+  test(`groups: a long name stays in its open card (${width})`, async () => {
+    const v = await open({ width, height: 800 });
+    await check(v, `groups-fit-${width}`, async () => {
+      await button(v.page, 3).click();
+      await v.page.waitForTimeout(1800);
+      const wide = await v.page.evaluate(() => [...document
+        .querySelectorAll('.groups__group.is-open .groups__item')].filter((item) => {
+        const { right } = item.getBoundingClientRect();
+        return [...item.querySelectorAll('.groups__img, .groups__project, .groups__view')]
+          .some((el) => el.getBoundingClientRect().right > right + 1);
+      }).map((item) => item.querySelector('.groups__project').textContent));
+      assert.deepEqual(wide, []);
+    });
+  });
+});
+
 test('groups: the keyboard opens a group, a project link goes to its page', async () => {
   const v = await open();
   await check(v, 'groups-keyboard', async () => {
@@ -139,6 +156,11 @@ test('groups: reduced motion has no auto move, a filter leaves the groups', asyn
     const { page } = v;
     await page.waitForTimeout(7000);
     assert.deepEqual(await counters(page), at(0));
+    assert.deepEqual(
+      await page.evaluate(() => [...new Set([...document
+        .querySelectorAll('.groups__item')].map((el) => getComputedStyle(el).transitionDuration))]),
+      ['0s'],
+    );
     await page.locator('.nav__project_item a:visible', { hasText: 'landscape' }).first().click();
     await page.waitForSelector('.projectsMore[hidden]', { state: 'attached' });
     await button(page, 1).click();
