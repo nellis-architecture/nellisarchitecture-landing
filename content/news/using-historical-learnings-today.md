@@ -1,14 +1,16 @@
 ---
-title: "Using Historical Learnings Today"
+title: Using Historical Learnings Today
+date: March 19, 2025
+slug: using-historical-learnings-today
+category: studio-news-culture
+og_title: Using Historical Learnings Today - Nellis Architecture
+description: In an age of AI and digital tools, what does architecture lose when
+  it moves away from craftsmanship? A personal path from art to architecture and
+  back.
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/02/image_2025-03-22_01-36-57-1.png
+hero_alt: Using Historical Learnings Today
+link: https://www.linkedin.com/pulse/using-historical-learnings-today-nellis-architecture-ytc8f/
 id: "965"
-slug: "using-historical-learnings-today"
-category: "studio-news-culture"
-date: "March 19, 2025"
-description: "In an age of AI and digital tools, what does architecture lose when it moves away from craftsmanship? A personal path from art to architecture and back."
-og_title: "Using Historical Learnings Today - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/02/image_2025-03-22_01-36-57-1.png"
-hero_alt: "Using Historical Learnings Today"
-link: "https://www.linkedin.com/pulse/using-historical-learnings-today-nellis-architecture-ytc8f/"
 ---
 
 ---
@@ -45,11 +47,11 @@ Technology has enabled us to model, iterate, and construct at unprecedented spee
 
  
 
-I’ve always believed in getting hands-on with design. Sketching ideas, building physical models, standing on site as materials come together – these experiences ground us in the tangible aspects of architecture. Yet, many firms have moved away from these practices in favor of digital-only workflows. While software like Revit and AI-driven tools optimize efficiency, they sometimes create distance between the architect and the built environment.
+I’ve always believed in getting hands-on with design. Sketching ideas, building physical models, standing on site as materials come together – these experiences ground us in the tangible aspects of architecture. Yet, many firms have moved away from these practices in favor of digital-only workflows. While software like Revit and [AI-driven tools optimize efficiency](https://nellisarchitecture.com/news/ai-in-home-design-useful-or-hype/), they sometimes create distance between the architect and the built environment.
 
 “I believe in maintaining balance. Digital tools are indispensable, but they should never replace the tactile processes that connect us to our craft.”
 
-The act of drawing by hand fosters a direct relationship between mind and medium. Physical models provide insights that digital renderings often miss. And being on site, engaging with materials and the construction process, ensures that design remains a human, sensory experience.
+The act of drawing by hand fosters a direct relationship between mind and medium. Physical models provide insights that [digital renderings often miss](https://nellisarchitecture.com/news/seeing-beyond-the-surface-my-journey-in-architectural-visualisation/). And being on site, engaging with materials and the construction process, ensures that design remains a human, sensory experience.
 
  
 
@@ -59,9 +61,9 @@ The act of drawing by hand fosters a direct relationship between mind and medium
 
 As we move forward, we must be intentional about what we bring with us from the past.
 
-The future of architecture should not be a departure from history but an evolution that respects its lessons. Technology will continue to shape our processes, but the essence of architecture—human creativity, craftsmanship, and storytelling—must remain at its core.
+[The future of architecture](https://nellisarchitecture.com/news/how-the-world-got-smaller-architecture-tech-and-keeping-design-real/) should not be a departure from history but an evolution that respects its lessons. Technology will continue to shape our processes, but the essence of architecture—human creativity, craftsmanship, and storytelling—must remain at its core.
 
-At Nellis Architecture, we bring these ideas into every project. It’s not just about design; it’s about keeping that hands-on, crafted approach alive. Our designs draw from historical wisdom while adapting to contemporary needs. We strive to integrate technology without losing the essence of craft. Because ultimately, architecture is not just about structures; it’s about the experiences they create, the stories they tell, and the legacy they leave behind.
+At Nellis Architecture, we bring these ideas into every project. It’s not just about design; it’s about keeping that hands-on, crafted approach alive. Our designs [draw from historical wisdom](https://nellisarchitecture.com/news/heritage-and-innovation-in-dubai-architecture-how-tradition-meets-modern-design/) while adapting to contemporary needs. We strive to integrate technology without losing the essence of craft. Because ultimately, architecture is not just about structures; it’s about the experiences they create, the stories they tell, and the legacy they leave behind.
 
 As we learn from what there was, craft what there is, and shape what’s to come, the challenge remains: how do we innovate without losing touch with our roots? The answer, I believe, lies in balance—between past and present, tradition and technology, efficiency and artistry. Only then can we build a future that is as enduring as the masterpieces of history.
 
