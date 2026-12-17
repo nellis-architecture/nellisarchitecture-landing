@@ -1,13 +1,17 @@
 ---
 title: "The Craft of Time: Why Enduring Architecture Matters"
-id: "1052"
-slug: "the-craft-of-time-why-enduring-architecture-matters"
-category: "villa-design-architecture"
-date: "December 15, 2025"
-description: "The Craft of Time explores how a leading, Dubai-based architectural firm creates luxury residential architecture rooted in care, context, and precision. Discover why bespoke villa design and premium villa interior design endure when shaped with purpose and crafted to last."
-og_title: "The Craft of Time | Luxury Residential Architecture and Villa Design | Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/12/The-Craft-of-Time.jpg"
+date: December 15, 2025
+slug: the-craft-of-time-why-enduring-architecture-matters
+category: villa-design-architecture
+og_title: The Craft of Time | Luxury Residential Architecture and Villa Design |
+  Nellis Architecture
+description: The Craft of Time explores how a leading, Dubai-based architectural
+  firm creates luxury residential architecture rooted in care, context, and
+  precision. Discover why bespoke villa design and premium villa interior design
+  endure when shaped with purpose and crafted to last.
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/12/The-Craft-of-Time.jpg
 hero_alt: "The Craft of Time: Why Enduring Architecture Matters"
+id: "1052"
 ---
 
 ---
@@ -22,7 +26,7 @@ For a Dubai-based architectural firm surrounded by speed, innovation, and modern
 
  
 
-Across the Middle East, each project begins long before a drawing is made. A luxury villa design on the waterfront, a contemporary family home inland, or a bespoke villa interior design shaped around cultural needs. Every brief carries a rhythm. Listening to it is part of the craft.
+Across the Middle East, each project begins long before a drawing is made. A luxury villa design on the waterfront, a contemporary family home inland, or a [bespoke villa interior design](https://nellisarchitecture.com/studio/interior-design/) shaped around cultural needs. Every brief carries a rhythm. Listening to it is part of the craft.
 
 “Time is a material in our work,” says Lee Nellis, Principal Architect. “When you begin with care, the home grows with the family rather than ageing away from them.”
 
@@ -46,7 +50,7 @@ Quality in architecture design is quiet. It sits in well-calibrated lighting, in
 
  
 
-In Dubai and across the UAE, the craft of time informs our approach to [premium villa design](https://nellisarchitecture.com/projects/master-planning/evergreens-hotel/). Planting that matures into shade, materials that gain depth as they age, and layouts that adapt to family life. This is how contemporary residential architecture becomes part of a long-term story.
+In Dubai and across the UAE, the craft of time informs our approach to [premium villa design](https://nellisarchitecture.com/studio/architecture-design/). [Planting that matures into shade](https://nellisarchitecture.com/studio/landscape-architecture/), [materials that gain depth as they age](https://nellisarchitecture.com/news/why-longevity-is-becoming-the-new-definition-of-luxury-luxury-villa-design-dubai-nellis-architecture/), and layouts that adapt to family life. This is how contemporary residential architecture becomes part of a long-term story.
 
 “Our responsibility is to make sure every detail is delivered correctly on site,” says Quinton Murdoch, Associate Architect. “Precision is what turns a concept into a home that lasts.”
 
