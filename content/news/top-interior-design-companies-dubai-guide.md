@@ -161,4 +161,4 @@ Timelines depend on scope, and on whether construction or renovation work is inv
 
 <br>
 
-See also: [our interior design studio](https://nellisarchitecture.com/studio/interior-design/) and [completed interior design projects](https://nellisarchitecture.com/projects/interior-design/), or [get in touch](https://nellisarchitecture.com/contact/) to talk through yours.
+See also: our interior design studio and [completed interior design projects](https://nellisarchitecture.com/projects/interior-design/), or [get in touch](https://nellisarchitecture.com/contact/) to talk through yours.
