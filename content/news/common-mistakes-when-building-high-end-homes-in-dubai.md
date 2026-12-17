@@ -23,7 +23,7 @@ Building a high-end home in Dubai is often described as a dream project. A blank
 
 One of the most common mistakes we see is prioritising visual impact before understanding how a home will actually be lived in. Clients arrive with strong references. International homes. Striking façades. Social media inspiration. While these references can be useful, they are rarely rooted in Dubai’s climate, lifestyle or regulatory environment. A villa architect in Dubai must think first about orientation, solar exposure and privacy before form. Large expanses of glazing may look appealing, but without careful consideration they can lead to excessive heat gain and uncomfortable interiors. “We often have to gently reframe the conversation,” says Lee Nellis, Principal Architect. “A beautiful home in Dubai is one that feels good at every hour of the day, not just one that photographs well.”
 
-[Luxury villa design in Dubai](https://nellisarchitecture.com/) begins with understanding how spaces are used. When families gather. How privacy shifts between public and private areas. How light moves across the site. Form should emerge from those decisions, not lead them.
+[Luxury villa design in Dubai](https://nellisarchitecture.com/studio/architecture-design/) begins with understanding how spaces are used. When families gather. How privacy shifts between public and private areas. How light moves across the site. Form should emerge from those decisions, not lead them.
 
 ### Underestimating climate and heat gain
 
@@ -75,4 +75,4 @@ This level of involvement distinguishes top architecture companies in Dubai from
 
 Building high-end homes in Dubai is not about avoiding mistakes altogether. It is about recognising where projects tend to falter and designing processes that anticipate those challenges. The most successful homes we have worked on share common traits. Clear intent. Early integration. Respect for climate. Strong collaboration. Thoughtful decision making. As an architectural firm Dubai homeowners trust for bespoke residential architecture, our role is not simply to design beautiful spaces. It is to guide clients through complexity with clarity and care.“Good architecture is as much about listening as it is about drawing,” Lee reflects. “When we understand how people want to live, everything else falls into place.”Luxury villa design in Dubai is a journey. When approached with patience and purpose, it results in homes that feel calm, resilient and deeply personal.
 
-Explore our approach to [luxury villa design across](https://nellisarchitecture.com/) Dubai and the UAE.
+Explore our approach to [luxury villa design across](https://nellisarchitecture.com/projects/) Dubai and the UAE.
