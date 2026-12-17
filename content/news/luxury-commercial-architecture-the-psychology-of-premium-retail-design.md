@@ -27,7 +27,7 @@ This is not a marketing effect. It is an architectural one.
 
  
 
-For brands seeking to establish or reinforce a position at the top of their category, the building is rarely treated as decoration around the product. It functions as an argument – a physical case for why the brand deserves the price it asks and the attention it commands. [**Luxury commercial architecture**](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/), handled well, does not describe desirability. It manufactures the conditions in which desirability is felt.
+For brands seeking to establish or reinforce a position at the top of their category, the building is rarely treated as decoration around the product. It functions as an argument – a physical case for why the brand deserves the price it asks and the attention it commands. [**Luxury commercial architecture**](https://nellisarchitecture.com/studio/interior-design/), handled well, does not describe desirability. It manufactures the conditions in which desirability is felt.
 
  
 
