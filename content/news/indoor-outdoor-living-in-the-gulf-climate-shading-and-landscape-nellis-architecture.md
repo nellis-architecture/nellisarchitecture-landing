@@ -1,14 +1,21 @@
 ---
-title: "Indoor–Outdoor Living in the Gulf"
-seo_title: "Indoor–Outdoor Living in the Gulf | Climate, Shading and Landscape | Nellis Architecture"
+title: Indoor–Outdoor Living in the Gulf
+date: December 29, 2025
+slug: indoor-outdoor-living-in-the-gulf-climate-shading-and-landscape-nellis-architecture
+category: landscape-outdoor-living
+seo_title: Indoor–Outdoor Living in the Gulf | Climate, Shading and Landscape |
+  Nellis Architecture
+og_title: Indoor–Outdoor Living in the Gulf | Climate, Shading and Landscape
+description: A guide to indoor–outdoor living in the Gulf, exploring openable
+  glazing, natural materials, cooling technologies, shading and landscape
+  design. Discover how Nellis Architecture creates climate-responsive villas for
+  year-round comfort.
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/12/Indoor-Outdoor-Living-in-the-Gulf.png
+hero_alt: indoor outdoor living gulf luxury villa design uae residential
+  architecture middle east architecture design dubai sliding glazing villa pivot
+  glazing villa gulf climate architecture landscape design gulf Dubai Villa
+  Interior Design Best Architecture firms in Dubai Architecture firms in dubai
 id: "1114"
-slug: "indoor-outdoor-living-in-the-gulf-climate-shading-and-landscape-nellis-architecture"
-category: "landscape-outdoor-living"
-date: "December 29, 2025"
-description: "A guide to indoor–outdoor living in the Gulf, exploring openable glazing, natural materials, cooling technologies, shading and landscape design. Discover how Nellis Architecture creates climate-responsive villas for year-round comfort."
-og_title: "Indoor–Outdoor Living in the Gulf | Climate, Shading and Landscape"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/12/Indoor-Outdoor-Living-in-the-Gulf.png"
-hero_alt: "indoor outdoor living gulf luxury villa design uae residential architecture middle east architecture design dubai sliding glazing villa pivot glazing villa gulf climate architecture landscape design gulf Dubai Villa Interior Design Best Architecture firms in Dubai Architecture firms in dubai"
 ---
 
 ---
@@ -77,7 +84,7 @@ This often includes:
 
 - High-performance wall insulation to complement all systems
 
-Thermal comfort is never an afterthought. It is engineered into the [architecture](https://nellisarchitecture.com/news/quiet-luxury-and-the-secret-of-wabi-sabi/) from day one.
+[Thermal comfort is never an afterthought](https://nellisarchitecture.com/news/water-as-experience-pools-rills-and-thermal-comfort/). It is engineered into the architecture from day one.
 
  
 
@@ -97,7 +104,7 @@ Shading is not an accessory. It is a necessity. External canopies, deep overhang
 
  
 
-Indoor–outdoor living in the Gulf relies on landscape as much as [architecture](https://nellisarchitecture.com/news/beachfront-resilience-salt-wind-and-glazing/). Trees cast shade, water features cool the air, and planting softens boundaries between interior and exterior.
+Indoor–outdoor living in the Gulf relies on [landscape as much as architecture](https://nellisarchitecture.com/studio/landscape-architecture/). Trees cast shade, water features cool the air, and planting softens boundaries between interior and exterior.
 
  
 
@@ -113,7 +120,7 @@ Indoor–outdoor living is a living threshold rather than a static feature. It e
 
  
 
-For [Nellis Architecture](https://nellisarchitecture.com/news/miraia-designing-stillness-on-the-sea-miraia/), the aim is simple. Create homes that feel connected, breathable and calm. Homes that allow nature to be felt, even in the Gulf’s extremes. When the architecture opens, the landscape answers. When the climate shifts, the home adapts. And when everything is designed with intention, the boundary between inside and outside becomes beautifully thin.
+For [Nellis Architecture](https://nellisarchitecture.com/), the aim is simple. Create homes that feel connected, breathable and calm. Homes that allow nature to be felt, even in the Gulf’s extremes. When the architecture opens, the landscape answers. When the climate shifts, the home adapts. And when everything is designed with intention, the boundary between inside and outside becomes beautifully thin.
 
  
 
