@@ -1,13 +1,18 @@
 ---
-title: "Why International Clients Continue to Choose Dubai for Bespoke Residential Architecture"
+title: Why International Clients Continue to Choose Dubai for Bespoke
+  Residential Architecture
+date: Aug 14, 2026
+slug: why-international-clients-continue-to-choose-dubai-for-bespoke-residential-architecture
+category: dubai-lifestyle-trends
+og_title: Why International Clients Choose Dubai | Luxury Architect Dubai |
+  Nellis Architecture
+description: Many international clients arrive in Dubai having already built
+  elsewhere. What keeps them choosing it, commission after commission, has less
+  to do with the city than with the architects who understand both worlds. A
+  look at why, through the lens of a luxury architect in Dubai.
+hero: https://nellisarchitecture.com/wp-content/uploads/2026/08/Why-International-Clients-Choose-Dubai-Luxury-Architect-Dubai-Nellis-Architecture.jpg
+hero_alt: Luxury Architect Dubai
 id: "1947"
-slug: "why-international-clients-continue-to-choose-dubai-for-bespoke-residential-architecture"
-category: "dubai-lifestyle-trends"
-date: "Aug 14, 2026"
-description: "Many international clients arrive in Dubai having already built elsewhere. What keeps them choosing it, commission after commission, has less to do with the city than with the architects who understand both worlds. A look at why, through the lens of a luxury architect in Dubai."
-og_title: "Why International Clients Choose Dubai | Luxury Architect Dubai | Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2026/08/Why-International-Clients-Choose-Dubai-Luxury-Architect-Dubai-Nellis-Architecture.jpg"
-hero_alt: "Luxury Architect Dubai"
 ---
 
 ---
@@ -22,7 +27,7 @@ This matters more than it might first appear. A client building for the first ti
 
  
 
-For a [luxury architect in Dubai](https://nellisarchitecture.com/news/future-proofing-a-palm-jumeirah-home-luxury-villa-design-dubai-nellis-architecture/), this is the client who matters most to understand. They are not choosing a location. They are choosing a way of being listened to.
+For a [luxury architect in Dubai](https://nellisarchitecture.com/), this is the client who matters most to understand. They are not choosing a location. They are choosing a way of being listened to.
 
  
 
@@ -46,7 +51,7 @@ It is a demanding standard, but it is also a fair one. A home is not a short-ter
 
  
 
-This is where Nellis Architecture’s own background shapes the way the practice works with clients from overseas. Lee Nellis and Sasha Kiseleva did not begin their careers in Dubai. Both practiced internationally first, working across different regulatory systems, climates and cultural expectations of what a home should provide, before establishing the studio here.
+This is where Nellis Architecture’s own background shapes the way the practice works with clients from overseas. Lee Nellis and Sasha Kiseleva did not begin their careers in Dubai. Both practiced internationally first, [working across different regulatory systems](https://nellisarchitecture.com/news/dubai-as-a-global-design-base-luxury-architect-dubai-nellis-architecture/), climates and cultural expectations of what a home should provide, before establishing the studio here.
 
  
 
@@ -122,4 +127,4 @@ That, more than any single feature of the city, is why international clients con
 
  
 
-This article positions [Nellis Architecture’s](https://nellisarchitecture.com/) international client relationships around Lee and Sasha’s personal backgrounds practicing outside the UAE before establishing the studio in Dubai. It reframes the question of why clients choose Dubai away from lifestyle and tax factors, and toward the quality of listening and process that an experienced, internationally minded architect brings to a bespoke residential commission.
+This article positions Nellis Architecture’s international client relationships around Lee and Sasha’s personal backgrounds practicing outside the UAE before establishing the studio in Dubai. It reframes the question of why clients choose Dubai away from lifestyle and tax factors, and toward the quality of listening and process that an experienced, internationally minded architect brings to a bespoke residential commission.
