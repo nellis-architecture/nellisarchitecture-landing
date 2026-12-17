@@ -1,13 +1,15 @@
 ---
-title: "Quiet Luxury and the Secret of Wabi-Sabi"
+title: Quiet Luxury and the Secret of Wabi-Sabi
+date: September 30, 2025
+slug: quiet-luxury-and-the-secret-of-wabi-sabi
+category: interior-design
+og_title: Quiet Luxury and the Secret of Wabi-Sabi - Nellis Architecture
+description: "Quiet luxury in Dubai homes: how Wabi-Sabi, honest materials, calm
+  light and a serene neutral palette create interiors that feel composed and
+  last longer."
+hero: https://nellisarchitecture.com/wp-content/uploads/2025/09/quiet.webp
+hero_alt: Quiet Luxury and the Secret of Wabi-Sabi
 id: "985"
-slug: "quiet-luxury-and-the-secret-of-wabi-sabi"
-category: "interior-design"
-date: "September 30, 2025"
-description: "Quiet luxury in Dubai homes: how Wabi-Sabi, honest materials, calm light and a serene neutral palette create interiors that feel composed and last longer."
-og_title: "Quiet Luxury and the Secret of Wabi-Sabi - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/09/quiet.webp"
-hero_alt: "Quiet Luxury and the Secret of Wabi-Sabi"
 ---
 
 ---
@@ -36,9 +38,9 @@ Wabi-Sabi guides this calm. The colour palette is neutral and serene, with beige
 
  
 
-Quiet luxury aligns with luxury villa design that performs well every day. We start with passive moves: deep reveals for shade, cross ventilation, planted courts, and controlled daylight. Then we refine details in our luxury villa interior design: soft acoustic finishes, durable natural floors, warm metal accents, and joinery that hides the clutter. This approach suits Dubai villa interior design, where privacy, family rhythm, and climate comfort matter. It also supports modern interior villa design with clean lines, calm surfaces, and lighting that can shift from morning focus to evening warmth.
+Quiet luxury aligns with luxury villa design that [performs well every day](https://nellisarchitecture.com/news/the-difference-between-expensive-and-valuable-in-luxury-architecture/). We start with passive moves: [deep reveals for shade](https://nellisarchitecture.com/news/the-architecture-of-shade-in-the-uae/), cross ventilation, planted courts, and controlled daylight. Then we refine details in [our luxury villa interior design](https://nellisarchitecture.com/studio/interior-design/): soft acoustic finishes, durable natural floors, warm metal accents, and joinery that hides the clutter. This approach suits Dubai villa interior design, where privacy, family rhythm, and climate comfort matter. It also supports modern interior villa design with clean lines, calm surfaces, and lighting that can shift from morning focus to evening warmth.
 
-You can see this restraint in our Zephyr concept, where indoor and outdoor rooms flow without fuss. Bifolds open to shaded terraces, lighting is warm and quiet, and a simple structural rhythm carries the eye. The result feels effortless, yet each choice is precise: a joinery return set by hand, a reveal tuned for breeze and shade, a palette that sits naturally beside water and planting.
+You can see this restraint in [our Zephyr concept](https://nellisarchitecture.com/projects/architecture/zephyr/), where indoor and outdoor rooms flow without fuss. Bifolds open to shaded terraces, lighting is warm and quiet, and a simple structural rhythm carries the eye. The result feels effortless, yet each choice is precise: a joinery return set by hand, a reveal tuned for breeze and shade, a palette that sits naturally beside water and planting.
 
 “We reduce until the space breathes, then we stop,” says Quinton Murdoch, Associate Architect.
 
