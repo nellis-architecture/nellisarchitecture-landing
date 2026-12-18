@@ -8276,3 +8276,8 @@ a[href^="tel:"] {
 .currentProject:focus {
   outline: none;
 }
+
+/* The Adobe Acrobat browser extension adds a floating AI button to each page: hide it. */
+#aiFabShadowRoot {
+  display: none !important;
+}

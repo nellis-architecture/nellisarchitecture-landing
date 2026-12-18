@@ -349,6 +349,22 @@ VIEWPORTS.forEach(([label, viewport]) => {
   });
 });
 
+['/', '/news/'].forEach((where) => {
+  test(`pages: no Adobe Acrobat button on ${where}`, async () => {
+    const v = await visit(where, DESKTOP);
+    await check(v, `pages-no-adobe${where.replace(/\//g, '-')}`, async () => {
+      const shown = await v.page.evaluate(() => {
+        const host = document.createElement('div');
+        host.id = 'aiFabShadowRoot';
+        host.style.opacity = '1';
+        document.documentElement.append(host);
+        return getComputedStyle(host).display;
+      });
+      assert.equal(shown, 'none');
+    });
+  });
+});
+
 test('pages: the menu navigates', async () => {
   const v = await visit('/', DESKTOP);
   await check(v, 'pages-menu-nav', async () => {
