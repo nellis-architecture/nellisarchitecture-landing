@@ -4340,6 +4340,7 @@ header {
 
 .footer .polit a {
   color: var(--col-bej);
+  white-space: nowrap;
 }
 
 #foot {
@@ -7124,7 +7125,7 @@ h5, h6 {
 }
 
 /* Cookie consent (LND-098, js/consent.js). Under the form modals (.modalBG, 100000). */
-.footer .polit .cookieSettings {
+.footer .polit a + a {
   margin-left: 16px;
 }
 
