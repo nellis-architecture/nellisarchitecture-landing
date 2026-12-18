@@ -29,6 +29,11 @@
   // Taken before the footer scripts change the page (img-protect wraps the images).
   cache.set(current, parser.parseFromString(document.documentElement.outerHTML, 'text/html'));
 
+  // From 760 px the page scrolls in the open project: it takes the focus, so the keys scroll it.
+  const opened = document.querySelector('.currentProject');
+  opened.tabIndex = -1;
+  if (document.activeElement === document.body) opened.focus({ preventScroll: true });
+
   function swiperOptions() {
     const theme = document.querySelector('.currentProject2 .swiper');
     if (!theme || !theme.swiper) return SWIPER_OPTIONS;

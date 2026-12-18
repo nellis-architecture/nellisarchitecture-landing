@@ -156,3 +156,16 @@ test('project: the open thumb is scrolled into view (desktop)', async () => {
     }, ZOYA);
   });
 });
+
+test('project: the keys scroll the open project (desktop)', async () => {
+  const v = await visit(ZOYA, DESKTOP);
+  await check(v, 'project-keys', async () => {
+    const { page } = v;
+    await page.keyboard.press('PageDown');
+    await page.keyboard.press('ArrowDown');
+    await page.waitForFunction(() => document.querySelector('.currentProject').scrollTop > 300);
+    const outline = await page.evaluate(() => getComputedStyle(document.activeElement)
+      .outlineStyle);
+    assert.equal(outline, 'none');
+  });
+});

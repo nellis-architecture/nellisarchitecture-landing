@@ -8270,3 +8270,9 @@ h5, h6 {
 a[href^="tel:"] {
   white-space: nowrap;
 }
+
+/* The scroll panels take the focus for the keys: no focus frame. */
+.centerProject:focus,
+.currentProject:focus {
+  outline: none;
+}

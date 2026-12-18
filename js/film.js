@@ -108,8 +108,13 @@
     state = 'done';
     Object.entries(events).forEach(([name, fn]) => window.removeEventListener(name, fn));
     film.classList.add('is-done');
-    // From 760 px Home scrolls in this panel: the film goes with it.
+    // From 760 px Home scrolls in this panel: the film goes with it, and the keys scroll it.
     const panel = document.querySelector('.centerProject');
+    const { activeElement } = document;
+    panel.tabIndex = -1;
+    if (!activeElement || activeElement === document.body || film.contains(activeElement)) {
+      panel.focus({ preventScroll: true });
+    }
     panel.addEventListener('scroll', () => {
       film.style.transform = `translateY(${-panel.scrollTop}px)`;
     });

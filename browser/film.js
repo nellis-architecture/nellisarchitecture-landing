@@ -101,6 +101,22 @@ test('film: the film goes with the page during the fade', async () => {
   });
 });
 
+test('film: after the film the keys scroll the project grid', async () => {
+  const v = await open();
+  await check(v, 'film-keys', async () => {
+    const { page } = v;
+    await ready(page);
+    await page.keyboard.press('ArrowDown');
+    await gone(page);
+    await page.keyboard.press('PageDown');
+    await page.keyboard.press('ArrowDown');
+    await page.waitForFunction(() => document.querySelector('.centerProject').scrollTop > 300);
+    const outline = await page.evaluate(() => getComputedStyle(document.activeElement)
+      .outlineStyle);
+    assert.equal(outline, 'none');
+  });
+});
+
 const TEXT = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing',
   'textTransform'];
 const styles = (page, selectors) => page.evaluate(({ list, names }) => list.map((s) => {
