@@ -337,6 +337,18 @@ VIEWPORTS.forEach(([label, viewport]) => {
   });
 });
 
+[1440, 430, 360].forEach((width) => {
+  test(`pages: a phone number in the text of /faq/ stays on one line (${width})`, async () => {
+    const v = await visit('/faq/', { width, height: 900 });
+    await check(v, `pages-faq-phone-${width}`, async () => {
+      const lines = await v.page.evaluate(() => [...document.querySelectorAll('a[href^="tel:"]')]
+        .filter((a) => !a.closest('footer')).map((a) => a.getClientRects().length));
+      assert.ok(lines.length > 0, 'no phone link in the text');
+      assert.ok(lines.every((n) => n === 1), String(lines));
+    });
+  });
+});
+
 test('pages: the menu navigates', async () => {
   const v = await visit('/', DESKTOP);
   await check(v, 'pages-menu-nav', async () => {

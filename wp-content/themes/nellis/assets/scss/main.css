@@ -8266,3 +8266,7 @@ h5, h6 {
   }
 }
 /*# sourceMappingURL=main.css.map */
+/* A phone number never breaks across lines. */
+a[href^="tel:"] {
+  white-space: nowrap;
+}
