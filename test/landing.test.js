@@ -7,6 +7,7 @@ const {
   MARK, loadLanding, checkLanding, pruneLanding,
 } = require('../build/lib/landing');
 const { renderPages, writePages } = require('../build/lib/pages');
+const { faq } = require('../build/lib/pages/service');
 const { readManifest } = require('../build/lib/images');
 const { sitemap, writeRedirects } = require('../build-news');
 
@@ -97,6 +98,28 @@ test('the generated schema is one WebPage and one BreadcrumbList under Home', ()
   assert.deepEqual(graph[1].itemListElement.map((i) => [i.position, i.name]), [
     [1, 'Home'], [2, 'Dubai Villas'],
   ]);
+});
+
+test('a page whose sections are all questions adds FAQPage data with plain answers', () => {
+  const body = '## One?\n\nA [link](/contact/), **bold**.\n\n- Item\n\n## Two?\n\nB';
+  const { html } = renderLanding(['slug: villas', 'h1: Dubai Villas'], body);
+  const [{ '@graph': [webPage] }] = ldJson(html);
+  assert.deepEqual(webPage['@type'], ['WebPage', 'FAQPage']);
+  assert.deepEqual(webPage.mainEntity, [
+    {
+      '@type': 'Question',
+      name: 'One?',
+      acceptedAnswer: { '@type': 'Answer', text: 'A link, bold. Item' },
+    },
+    { '@type': 'Question', name: 'Two?', acceptedAnswer: { '@type': 'Answer', text: 'B' } },
+  ]);
+});
+
+test('no FAQPage data: one question, a section with no question, an empty answer', () => {
+  assert.equal(faq('## One?\n\nA'), null);
+  assert.equal(faq('## One?\n\nA\n\n## Two\n\nB'), null);
+  assert.equal(faq('## One?\n\n## Two?\n\nB'), null);
+  assert.equal(faq(''), null);
 });
 
 test('the custom schema follows the generated schema; bad JSON names the file', () => {

@@ -1353,19 +1353,39 @@ function crumbs(title, studio) {
     + `<span aria-current="page">${escText(title)}</span></nav>\n            `;
 }
 
-function schema(url, name, description, title, studio) {
+const plain = (md) => String(md || '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/\*+/g, '').replace(/^[ \t]*[-+][ \t]+/gm, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+/* A page whose sections (## headings) are all questions is an FAQ page: FAQPage data. */
+function faq(body) {
+  const parts = String(body || '').split(/^##[ \t]+(.+)$/m);
+  const items = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    items.push({ q: parts[i].trim(), a: plain(parts[i + 1]) });
+  }
+  if (items.length < 2 || !items.every(({ q, a }) => q.endsWith('?') && a)) return null;
+  return items.map(({ q, a }) => ({
+    '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: a },
+  }));
+}
+
+function schema(url, name, description, title, studio, body) {
   const parent = studio ? [{ name: 'Studio', item: `${DOMAIN}/studio/` }] : [];
+  const questions = faq(body);
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebPage',
+        '@type': questions ? ['WebPage', 'FAQPage'] : 'WebPage',
         '@id': url,
         url,
         name,
         description,
         breadcrumb: { '@id': `${url}#breadcrumb` },
         inLanguage: 'en-US',
+        ...(questions && { mainEntity: questions }),
       },
       {
         '@type': 'BreadcrumbList',
@@ -1385,7 +1405,14 @@ function render(content, { site, page, manifest }) {
     BEFORE: page.before || '',
     OG_TYPE: 'article',
     MODIFIED_TIME: '',
-    SCHEMA: schema(url, titleOf(content), seo.description || '', content.title, studio),
+    SCHEMA: schema(
+      url,
+      titleOf(content),
+      seo.description || '',
+      content.title,
+      studio,
+      content.body,
+    ),
     ...seoTokens(content, page),
   // Shortcut: no dates, so drop the empty modified_time line (as on the category pages).
   }).replace('\t<meta property="article:modified_time" content="" />\n', '');
@@ -1404,7 +1431,7 @@ function render(content, { site, page, manifest }) {
   ].join('\n');
 }
 
-module.exports = { render };
+module.exports = { render, faq };
 
 },
 "build/lib/pages/studio.js": function (module, exports, require, __dirname, process) {
