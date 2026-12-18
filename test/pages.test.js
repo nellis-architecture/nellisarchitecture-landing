@@ -604,6 +604,22 @@ test('every footer links Privacy policy to /privacy/ and Got skills to the skill
   });
 });
 
+test('every footer links FAQ to /faq/ in a new tab (LND-147)', () => {
+  const site = readSite(ROOT);
+  const [entry] = loadProjects(ROOT);
+  const pages = renderPages(ROOT, undefined, POSTS).map((p) => [p.file, p.html]);
+  pages.push([entry.url, renderProject(entry, site)]);
+  const template = path.join(ROOT, 'build', 'news-template.html');
+  pages.push([template, fs.readFileSync(template, 'utf8')]);
+  const link = /<div class="polit">\s*<a href="\/faq\/" target="_blank">FAQ<\/a>/g;
+  pages.forEach(([name, html]) => {
+    const footers = html.match(/<div class="polit">/g) || [];
+    const faq = html.match(link) || [];
+    assert.ok(footers.length > 0, name);
+    assert.equal(faq.length, footers.length, name);
+  });
+});
+
 test('no page and no news template has an empty phone link', () => {
   const site = readSite(ROOT);
   const [entry] = loadProjects(ROOT);
