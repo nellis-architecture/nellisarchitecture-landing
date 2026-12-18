@@ -431,7 +431,7 @@ test('readSite throws one error that names content/pages/site.json and the item'
   assert.throws(() => readSite(dir), {
     message: 'content/pages/site.json:\nnav[0]: expected an object with "label" and "link"',
   });
-  assert.deepEqual(readSite(ROOT).nav.length, 5);
+  assert.deepEqual(readSite(ROOT).nav.length, 6);
   fs.rmSync(dir, { recursive: true });
 });
 
@@ -618,6 +618,16 @@ test('every footer links FAQ to /faq/ in a new tab (LND-147)', () => {
     assert.ok(footers.length > 0, name);
     assert.equal(faq.length, footers.length, name);
   });
+});
+
+test('every page menu has FAQ after Contact (LND-147)', () => {
+  const site = readSite(ROOT);
+  const [entry] = loadProjects(ROOT);
+  const pages = renderPages(ROOT, undefined, POSTS).map((p) => [p.file, p.html]);
+  pages.push([entry.url, renderProject(entry, site)]);
+  const menu = new RegExp('href="/contact/"[^>]*>Contact</a>\\s*</li>\\s*'
+    + '<li class="nav-item">\\s*<a href="/faq/"[^>]*>FAQ</a>');
+  pages.forEach(([name, html]) => assert.match(html, menu, name));
 });
 
 test('no page and no news template has an empty phone link', () => {

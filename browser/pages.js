@@ -66,6 +66,7 @@ const MENU = {
   Contact: '/contact/',
   Studio: '/studio/',
   People: '/people/',
+  FAQ: '/faq/',
 };
 
 const SWEEP = ['/', '/projects/', ...CATEGORY_KEYS.map((cat) => `/projects/${cat}/`),
@@ -113,6 +114,19 @@ VIEWPORTS.forEach(([label, viewport]) => {
         }, MENU);
         assert.deepEqual(links, MENU);
       });
+    });
+  });
+
+  /* LND-147: the open menu shows every site.json item, top to bottom, in the file order. */
+  test(`pages: the open menu keeps the site.json order (${label})`, async () => {
+    const v = await visit('/contact/', viewport);
+    await check(v, `pages-menu-order-${label}`, async () => {
+      await v.page.locator('.leftbar .burger').click();
+      const shown = await v.page.evaluate(() => [...document.querySelectorAll('header .nav-item')]
+        .map((li) => [li.getBoundingClientRect().top, li.textContent.trim()])
+        .sort((a, b) => a[0] - b[0])
+        .map(([, text]) => text));
+      assert.deepEqual(shown, readSite(ROOT).nav.map((it) => it.label));
     });
   });
 });
