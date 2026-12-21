@@ -1,6 +1,5 @@
 ---
 title: "Aurea On Site: Protecting the Design as It Becomes Real"
-id: "1997"
 date: September 10, 2026
 slug: aurea-on-site-protecting-the-design-as-it-becomes-real
 category: studio-news-culture
@@ -8,6 +7,9 @@ og_title: "Aurea On Site: Protecting the Design as It Becomes Real - Nellis Arch
 description: "Aurea on site: how Lee Nellis acts as Design Guardian, keeping the
   design intent intact as structure, services and budgets turn the drawings into
   a real home."
+hero: /wp-content/uploads/2026/06/6-scaled.jpg
+hero_alt: Aurea villa by Nellis Architecture seen across the pool from the beach
+id: "1997"
 ---
 
 ---
