@@ -103,7 +103,7 @@ Margaret Pluta, Landscape Architect, notes: “A successful Palm Jumeirah garden
 
  
 
-Future-proofing is also about anticipating how clients’ lives may change. A Palm Jumeirah home might start as a family residence and later become a quieter retreat, or even a multi-generational home. Flexibility is designed into circulation routes, bedroom layouts, and service areas to support these shifts. We often design secondary staircases, adaptable guest suites, or spaces that can transition between private and shared use. These decisions are subtle, but they allow the home to respond to new needs without major renovation. This is one of the key distinctions between bespoke residential architecture and more generic luxury villa design.
+Future-proofing is also about anticipating how clients’ lives may change. A Palm Jumeirah home might start as a family residence and later become a quieter retreat, or even [a multi-generational home](https://nellisarchitecture.com/news/villa-layout-design-dubai/). Flexibility is designed into circulation routes, bedroom layouts, and service areas to support these shifts. We often design secondary staircases, adaptable guest suites, or spaces that can transition between private and shared use. These decisions are subtle, but they allow the home to respond to new needs without major renovation. This is one of the key distinctions between bespoke residential architecture and more generic luxury villa design.
 
 ### 
 
