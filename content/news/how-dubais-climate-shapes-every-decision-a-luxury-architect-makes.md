@@ -1,6 +1,5 @@
 ---
 title: How Dubai Climate Shapes Every Decision a Luxury Architect Makes
-id: "1959"
 date: August 14, 2026
 slug: how-dubais-climate-shapes-every-decision-a-luxury-architect-makes
 category: villa-design-architecture
@@ -9,6 +8,10 @@ og_title: How Dubai's Climate Shapes Architecture | Residential Architect Dubai
 description: In Dubai, climate is never a backdrop to design. It is the first
   client any residential architect in Dubai must satisfy, shaping orientation,
   envelope and form long before an interior decision is made.
+hero: /wp-content/uploads/2025/04/Miro-3-1-scaled.jpg
+hero_alt: Shaded terrace under a deep timber pergola at the Miro villa by Nellis
+  Architecture
+id: "1959"
 ---
 
 ---
