@@ -55,7 +55,7 @@ The second is the structure of demand. Dubai’s luxury residential market is no
 
  
 
-The third factor is the continued commitment to infrastructure investment. Roads, utilities, connectivity and public realm continue to be developed at a scale that sustains confidence in new residential areas and makes previously underdeveloped locations viable for serious architectural commissions.
+The third factor is the continued commitment to infrastructure investment. Roads, utilities, connectivity and [public realm](https://nellisarchitecture.com/news/mixed-use-development-design/) continue to be developed at a scale that sustains confidence in new residential areas and makes previously underdeveloped locations viable for serious architectural commissions.
 
  
 
