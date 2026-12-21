@@ -9,7 +9,7 @@ og_title: How to Choose an Architecture Firm in Dubai for Your Luxury Villa
 description: How to choose the right architecture firm in Dubai for a luxury
   villa, focusing on design philosophy, integration, local expertise and
   long-term performance
-hero: https://nellisarchitecture.com/wp-content/uploads/2026/05/architecture-firm-in-Dubai-Nellis-Architecture.jpg
+hero: /wp-content/uploads/news/architecture-firm-in-dubai-nellis-architecture.jpg
 hero_alt: Architecture Firm in Dubai - Nellis Architecture
 id: "1605"
 ---
