@@ -5,11 +5,13 @@ slug: living-tomorrow-reflections-on-the-future-of-home-design
 category: dubai-lifestyle-trends
 og_title: "Living Tomorrow: Reflections on the Future of Home Design - Nellis
   Architecture"
-link: https://www.linkedin.com/pulse/living-tomorrow-reflections-future-home-design-nellis-architecture-ijrdf/
-id: "973"
 description: "Reflections from the INDEX Dubai panel Living Tomorrow: how the
   way we live is changing, and what that means for the homes and the cities we
   design next."
+hero: /wp-content/uploads/news/lumen-family-living-room-nellis-architecture.jpg
+hero_alt: Living room with built-in shelving in the Lumen interior by Nellis Architecture
+link: https://www.linkedin.com/pulse/living-tomorrow-reflections-future-home-design-nellis-architecture-ijrdf/
+id: "973"
 ---
 
 ---
@@ -36,7 +38,7 @@ One theme that came up — and that we’ve been exploring deeply at Nellis — 
 
 I referenced a favourite example — Ljubljana, Slovenia — a city that removed cars from its centre since 2007. A decade later, the streets didn’t just look different — they felt different. Calmer. Greener. More human.
 
-It’s a reminder that small design choices have the power to shift entire ways of life. As we look toward future homes and neighbourhoods, we’re asking: what would it mean to design around people, not vehicles? Around movement, not just mechanics?
+It’s a reminder that small design choices have the power to shift entire ways of life. As we look toward [future homes and neighbourhoods](https://nellisarchitecture.com/news/mixed-use-development-design/), we’re asking: what would it mean to design around people, not vehicles? Around movement, not just mechanics?
 
  
 
