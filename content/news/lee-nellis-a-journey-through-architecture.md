@@ -1,14 +1,16 @@
 ---
 title: "Lee Nellis: A Journey Through Architecture"
-id: "956"
-slug: "lee-nellis-a-journey-through-architecture"
-category: "studio-news-culture"
-date: "December 6, 2024"
-description: "Lee Nellis on his path from the Scottish Highlands and the University of Strathclyde to founding Nellis Architecture in Dubai, with craftsmanship at its core."
+date: December 6, 2024
+slug: lee-nellis-a-journey-through-architecture
+category: studio-news-culture
 og_title: "Lee Nellis: A Journey Through Architecture - Nellis Architecture"
-hero: "https://nellisarchitecture.com/wp-content/uploads/2025/07/Sasha-Lee-025.jpeg"
+description: Lee Nellis on his path from the Scottish Highlands and the
+  University of Strathclyde to founding Nellis Architecture in Dubai, with
+  craftsmanship at its core.
+hero: /wp-content/uploads/news/lee-nellis-portrait-nellis-architecture.jpg
 hero_alt: "Lee Nellis: A Journey Through Architecture"
-link: "https://www.linkedin.com/feed/update/urn:li:activity:7270774026141093888"
+link: https://www.linkedin.com/feed/update/urn:li:activity:7270774026141093888
+id: "956"
 ---
 
 Lee Nellis: A Journey in Architecture and Studio Founding in Dubai
