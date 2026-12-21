@@ -10,7 +10,7 @@ description: Many international clients arrive in Dubai having already built
   elsewhere. What keeps them choosing it, commission after commission, has less
   to do with the city than with the architects who understand both worlds. A
   look at why, through the lens of a luxury architect in Dubai.
-hero: https://nellisarchitecture.com/wp-content/uploads/2026/08/Why-International-Clients-Choose-Dubai-Luxury-Architect-Dubai-Nellis-Architecture.jpg
+hero: /wp-content/uploads/news/why-international-clients-choose-dubai-nellis-architecture.jpg
 hero_alt: Luxury Architect Dubai
 id: "1947"
 ---
