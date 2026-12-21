@@ -31,7 +31,7 @@ For brands seeking to establish or reinforce a position at the top of their cate
 
  
 
-For architecture firms in Dubai working across retail, hospitality and branded residential space, understanding this psychology is not a stylistic preference. It is central to the brief.
+For architecture firms in Dubai working across [retail, hospitality and branded residential space](https://nellisarchitecture.com/news/mixed-use-development-design/), understanding this psychology is not a stylistic preference. It is central to the brief.
 
  
 
