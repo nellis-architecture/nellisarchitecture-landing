@@ -1,6 +1,5 @@
 ---
 title: "Designing the Extraordinary: Onyx and the Architecture of Confidence"
-id: "1104"
 date: December 24, 2025
 slug: designing-the-extraordinary-onyx-and-the-architecture-of-confidence
 category: villa-design-architecture
@@ -10,6 +9,9 @@ description: Onyx is an award winning luxury villa design shaped by yacht
   inspired architecture, cultural symbolism and contemporary craft. Discover how
   a Dubai based architectural firm created a bespoke, modern residence that
   balances confidence, context and elegance
+hero: /wp-content/uploads/2026/01/Onyx-2-scaled.jpg
+hero_alt: Onyx villa by Nellis Architecture with curved terraces above the pool
+id: "1104"
 ---
 
 ---
