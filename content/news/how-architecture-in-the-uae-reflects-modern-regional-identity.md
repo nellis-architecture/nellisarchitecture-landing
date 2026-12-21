@@ -66,7 +66,7 @@ The risk with any conversation about architectural identity is that it collapses
 
  
 
-In the UAE, this means understanding how families live – the role of the majlis, the separation of family and guest spaces, and the transition from public to private. These are not cultural details to be illustrated in a mood board. They are the basis on which a floor plan should be constructed.
+In the UAE, this means understanding how families live – [the role of the majlis](https://nellisarchitecture.com/news/villa-layout-design-dubai/), the separation of family and guest spaces, and the transition from public to private. These are not cultural details to be illustrated in a mood board. They are the basis on which a floor plan should be constructed.
 
  
 
