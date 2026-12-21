@@ -9,7 +9,7 @@ og_title: Common Mistakes When Building High-End Homes in Dubai
 description: An architect’s perspective on the most common mistakes made when
   building high-end homes in Dubai, from climate response to design coordination
   and long-term planning.
-hero: https://nellisarchitecture.com/wp-content/uploads/2026/01/Common-Mistakes-When-Building-High-End-Homes-in-Dubai-Nellis.jpg
+hero: /wp-content/uploads/news/common-mistakes-building-high-end-homes-dubai-nellis.jpg
 hero_alt: Dubai villa interior design • architect Dubai • architectural firm
   Dubai • villa architect Dubai
 id: "1182"
