@@ -122,7 +122,7 @@ In many ways, designing our own office has reinforced something we already under
 
 <br>
 
-We want to understand how the family lives, where they naturally gather, how they entertain, where they want privacy and how they move through the house during an ordinary day. The architecture grows from those behaviours. A workplace should not be approached differently.
+We want to understand [how the family lives](https://nellisarchitecture.com/news/villa-layout-design-dubai/), where they naturally gather, how they entertain, where they want privacy and how they move through the house during an ordinary day. The architecture grows from those behaviours. A workplace should not be approached differently.
 
 <br>
 
