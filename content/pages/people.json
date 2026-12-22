@@ -231,18 +231,6 @@
       "bio": "Sasha moved from Moscow to the Middle East in 2013, bringing with her a career built across several industries and an appetite for constant learning that has not slowed since.\n\nAs Executive Director, she has shaped Nellis into a studio where technical excellence is expected to serve something more than the bottom line — a place, as she puts it, where purpose comes before profit.\n\nHer favourite line, borrowed from Émile Zola, is that she came ‘to live out loud,’ and it is not hard to see that conviction in how she leads: with curiosity, with directness, and with a steady belief that architecture, done well, is a celebration of human potential."
     },
     {
-      "name": "Shaheen Ibrahim",
-      "slug": "shaheen-ibrahim",
-      "role": "Architect",
-      "photo": {
-        "src": "/wp-content/uploads/2025/01/Shaheen-Ibrahim-Architect.jpg",
-        "alt": "",
-        "width": 1366,
-        "height": 2048
-      },
-      "bio": "Shaheen brings a calm, patient presence to the studio, one built on a straightforward philosophy of hard work and steady dedication.\n\nBorn in India, he sees architecture as more than the design of buildings — as a way of turning a client's dream into something they can actually walk into and live within. He stays active outside the studio through sport and fitness, a discipline he credits for the clear head and balanced approach he brings back to his work each day."
-    },
-    {
       "name": "Siebert Labuschagne",
       "slug": "siebert-labuschagne",
       "role": "Interior Design & Architectural Technician",
@@ -253,6 +241,18 @@
         "height": 6123
       },
       "bio": "Siebert was born and raised in South Africa, a country he still calls home and one he describes as defined, above all, by diversity — of language, landscape, food, and culture.\n\nThat early exposure to difference shaped how he now thinks about designing for people whose needs are rarely identical. His career has taken him through every stage of a project, from early concept to detailed technical documentation, and it is this breadth that has taught him how much good architecture depends on structure, coordination, and clear communication.\n\nAway from the studio, photography and traditional carpentry sharpen the same eye he brings to his Revit models — an eye for clean composition, and an understanding, gained from building things by hand, of how a drawing eventually becomes a wall."
+    },
+    {
+      "name": "Shaheen Ibrahim",
+      "slug": "shaheen-ibrahim",
+      "role": "Architect",
+      "photo": {
+        "src": "/wp-content/uploads/2025/01/Shaheen-Ibrahim-Architect.jpg",
+        "alt": "",
+        "width": 1366,
+        "height": 2048
+      },
+      "bio": "Shaheen brings a calm, patient presence to the studio, one built on a straightforward philosophy of hard work and steady dedication.\n\nBorn in India, he sees architecture as more than the design of buildings — as a way of turning a client's dream into something they can actually walk into and live within. He stays active outside the studio through sport and fitness, a discipline he credits for the clear head and balanced approach he brings back to his work each day."
     },
     {
       "name": "Valentina Ezhova",
