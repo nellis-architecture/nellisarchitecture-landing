@@ -363,6 +363,26 @@ VIEWPORTS.forEach(([label, viewport]) => {
   });
 });
 
+[1440, 1700, 1920, 2560].forEach((width) => {
+  test(`pages: the open photo on /people/ does not cover the roles (${width})`, async () => {
+    const v = await visit('/people/', { width, height: 900 });
+    await check(v, `pages-people-photo-${width}`, async () => {
+      const item = v.page.locator('.accord__item').first();
+      await item.locator('.accord__itemHead').click();
+      const size = width > 1700 ? [412, 474] : [330, 380];
+      await v.page.waitForFunction(([w, h]) => {
+        const box = document.querySelector('.accord__itemImg').getBoundingClientRect();
+        return Math.round(box.width) === w && Math.round(box.height) === h;
+      }, size, { timeout: 5000 });
+      const [photo, ...roles] = await v.page.evaluate(() => [
+        document.querySelector('.accord__itemImg').getBoundingClientRect().left,
+        ...[...document.querySelectorAll('.accord__itemDol')]
+          .map((el) => el.getBoundingClientRect().right)]);
+      assert.ok(roles.length > 0 && roles.every((right) => right < photo), `${photo}: ${roles}`);
+    });
+  });
+});
+
 ['/', '/news/'].forEach((where) => {
   test(`pages: no Adobe Acrobat button on ${where}`, async () => {
     const v = await visit(where, DESKTOP);

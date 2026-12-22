@@ -68,7 +68,7 @@ const SLOTS = {
   portrait: '(max-width: 759px) calc(100vw - 32px), (max-width: 1179px) 520px, '
     + '(max-width: 1439px) 570px, (max-width: 1919px) 600px, 1020px',
   person: '(max-width: 759px) 30vw, (max-width: 980px) 20vw, (max-width: 1179px) 270px, '
-    + '(max-width: 1699px) 330px, 1000px',
+    + '(max-width: 1699px) 330px, 412px',
   post: '(max-width: 759px) calc(100vw - 32px), (max-width: 980px) calc(100vw - 272px), '
     + '(max-width: 1439px) calc(100vw - 502px), (max-width: 1700px) calc(100vw - 726px), '
     + '(max-width: 1919px) calc(100vw - 836px), calc(100vw - 902px)',
