@@ -9765,6 +9765,27 @@
     },
     "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAkAA4BaJZQAOAADcGmBBVqLYADid8H8PRRFb2WuIxizUq3GFPL/i95mdml+Hvwe0/luD1o4sWurPCLBlJBTR1bga0+NbwAAAA=="
   },
+  "wp-content/uploads/2026/12/Innesa-Prokhorenko-Studio-Host.jpg": {
+    "width": 1625,
+    "height": 2000,
+    "alpha": false,
+    "hash": "711825f6",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        1625
+      ],
+      "jpg": [
+        640,
+        1600,
+        1625
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JYwCdMoCGABo/tVBLlZkaFBDAAP7Tt7+z9Js4CQJcyXhyu43hitvju35wjowGashRh0NY2bK0U/Fjwvs8eVk+2Ziwavm0WCjaqC5McFeDrCQgPk3g8mpJUYprVOO+ShXWHTLfgKlJ/hxAAAA="
+  },
   "wp-content/uploads/news/12.jpg": {
     "width": 3136,
     "height": 2000,
@@ -9807,6 +9828,27 @@
     },
     "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQAAoAA4BaJYgCdAEYBf2QbAPw84AA/uHk61DkrL4csebbwSOm4HohoyULfSYVlG158K0seva16fw1gTeGnYzBv/RnqFM+ImE9uLePyeQi2AAA"
   },
+  "wp-content/uploads/news/architecture-firm-in-dubai-nellis-architecture.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "alpha": false,
+    "hash": "2d421de0",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAQCdASoQAAkAA4BaJQBOgMWlmOIqQAD+x0b5RLPtl4v629aCR6s0oVTgzC4LIVsrVQPKs6LqsYJIuA7pJ/N17SaEAevEfaFdsIZMAAA="
+  },
   "wp-content/uploads/news/aurea.jpg": {
     "width": 2400,
     "height": 3000,
@@ -9827,6 +9869,69 @@
       ]
     },
     "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBdgBA1//Pz6XPAIfDyQ0wAA/njCkHA3Aqd9Out9ecMzTRhe/HNS469CbNsTUsw6y+HawaCR8VKAvtcb34Sgmoqx/GVjpdMMLT9umB8ZK10GOX/EMmKfNHPECZK92rxjVZ0ecz/YYAAA"
+  },
+  "wp-content/uploads/news/common-mistakes-building-high-end-homes-dubai-nellis.jpg": {
+    "width": 2560,
+    "height": 1708,
+    "alpha": false,
+    "hash": "50cc62bb",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAQCdASoQAAsAA4BaJaQAD5FO6y2Kp8AA/veZzFVxmnyZGmP0BdL72XCkJfh2PFl+VIZ7aPJx8zkzBE62Q+Gj/hz3Rc+w3sXYPv3kzPb28Cq0dvyoxPvh6csppSR1KgAAAA=="
+  },
+  "wp-content/uploads/news/lee-nellis-portrait-nellis-architecture.jpg": {
+    "width": 2560,
+    "height": 1707,
+    "alpha": false,
+    "hash": "15007964",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABQAgCdASoQAAsAA4BaJYwC7AYuHqcpvnLonAAA/vhPz8xVge57NHt5OpWM+8afiCDCsf6qQfzN/g6DBHPlMXMemgNMrpP5M0VnYdTV4A6YZGkHT2+a9qevTEB5LP0hjdAAAhilkAAAAA=="
+  },
+  "wp-content/uploads/news/lumen-family-living-room-nellis-architecture.jpg": {
+    "width": 2560,
+    "height": 1440,
+    "alpha": false,
+    "hash": "afe8ff52",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAkAA4BaJQBOgCG+2pb4igAA/mge3OG7Hwlw+eV2AkdChuj3Uk6uKbZ/7FBGwDhreYlj6R4gC34LEpv37Ewn66Y1dO4RgAA="
   },
   "wp-content/uploads/news/openart-image_1783062879881_874764f6_1783062880328_0d6aef10-1-.jpg": {
     "width": 2528,
@@ -9953,6 +10058,27 @@
       ]
     },
     "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAQCdASoQAAkAA4BaJYgCdACW3c8gAPa+wexF1Yo34P+pWI/MP50FJUef9Vd/szkqj69NL8tNF4iBdFm7nOUcdnno1JvlYebwdZ1k79YAAA=="
+  },
+  "wp-content/uploads/news/why-international-clients-choose-dubai-nellis-architecture.jpg": {
+    "width": 2560,
+    "height": 1707,
+    "alpha": false,
+    "hash": "f17e2a60",
+    "widths": {
+      "avif": [
+        320,
+        640,
+        960,
+        1600,
+        2400
+      ],
+      "jpg": [
+        640,
+        1600,
+        2400
+      ]
+    },
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAsAA4BaJaQAD4/MULg2zqc0AAD+qyZjted6q+F+UFNE/fUHwoLh0qweDr52pWiAnussHicTxWgIOr6XZQOmw/1yU6PUN8/F57F1epwHvdtqm7wzP7N3rdqXvCer34AAAA=="
   },
   "wp-content/uploads/projects/bd02_2104.jpg": {
     "width": 4000,
