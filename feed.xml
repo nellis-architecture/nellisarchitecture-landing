@@ -5,8 +5,22 @@
   <atom:link href="https://nellisarchitecture.com/feed/" rel="self" type="application/rss+xml" />
   <link>https://nellisarchitecture.com/</link>
   <description></description>
-  <lastBuildDate>Fri, 27 Nov 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
   <language>en-US</language>
+  <item>
+    <title>Designing for Mixed-Use: Where Living, Working and Leisure Meet</title>
+    <link>https://nellisarchitecture.com/news/mixed-use-development-design/</link>
+    <guid isPermaLink="true">https://nellisarchitecture.com/news/mixed-use-development-design/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <description>What makes a mixed-use development work, from the mix of uses to shared buildings and busy ground floors, with lessons from City Walk and Leadenhall Market.</description>
+  </item>
+  <item>
+    <title>Carving Beauty from Complexity</title>
+    <link>https://nellisarchitecture.com/news/villa-layout-design-dubai/</link>
+    <guid isPermaLink="true">https://nellisarchitecture.com/news/villa-layout-design-dubai/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <description>How privacy, guests, prayer and a growing family shape a Dubai villa layout, and why practical questions often lead to the most considered architecture.</description>
+  </item>
   <item>
     <title>Beyond the Portfolio: Choosing the Right Interior Design Firm</title>
     <link>https://nellisarchitecture.com/news/top-interior-design-companies-dubai-guide/</link>
@@ -62,20 +76,6 @@
     <guid isPermaLink="true">https://nellisarchitecture.com/news/designing-oceanfront-homes-that-feel-private/</guid>
     <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
     <description>On Dubai's waterfront, privacy and view are usually treated as opposing demands. The most considered oceanfront homes are designed so that neither has to be sacrificed for the other.</description>
-  </item>
-  <item>
-    <title>Contemporary Luxury Architecture: What the World’s Best Homes Have in Common</title>
-    <link>https://nellisarchitecture.com/news/contemporary-luxury-architecture-what-the-worlds-best-homes-have-in-common/</link>
-    <guid isPermaLink="true">https://nellisarchitecture.com/news/contemporary-luxury-architecture-what-the-worlds-best-homes-have-in-common/</guid>
-    <pubDate>Tue, 28 Jul 2026 00:00:00 GMT</pubDate>
-    <description>The world's best luxury homes are not defined by scale or spectacle. Discover the shared principles of luxury home design behind Nellis Architecture's approach to timeless residential architecture.</description>
-  </item>
-  <item>
-    <title>Systems Thinking in Architecture: Designing Systems, Not Just Villas</title>
-    <link>https://nellisarchitecture.com/news/systems-thinking-in-architecture-sustainable-architecture-uae/</link>
-    <guid isPermaLink="true">https://nellisarchitecture.com/news/systems-thinking-in-architecture-sustainable-architecture-uae/</guid>
-    <pubDate>Thu, 09 Jul 2026 00:00:00 GMT</pubDate>
-    <description>The most enduring luxury homes in Dubai and the UAE are not designed room by room. They are designed as systems - where climate, technology, structure and daily life are resolved together from the beginning.</description>
   </item>
 </channel>
 </rss>
