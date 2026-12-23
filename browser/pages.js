@@ -404,6 +404,22 @@ VIEWPORTS.forEach(([label, viewport]) => {
   });
 });
 
+/* LND-150: every photo starts at the row of its person, so the arrow points into it. */
+[1200, 1440, 1920, 2560].forEach((width) => {
+  test(`pages: each open photo on /people/ is next to its person (${width})`, async () => {
+    const v = await visit('/people/', { width, height: 900 });
+    await check(v, `pages-people-row-${width}`, async () => {
+      const gaps = await v.page.evaluate(() => [...document.querySelectorAll('.accord__item')]
+        .map((item) => {
+          item.querySelector('.accord__itemHead').click();
+          return item.querySelector('.accord__itemImg').getBoundingClientRect().top
+            - item.getBoundingClientRect().top;
+        }));
+      assert.ok(gaps.length > 1 && gaps.every((gap) => Math.abs(gap) < 1), `${gaps}`);
+    });
+  });
+});
+
 ['/', '/news/'].forEach((where) => {
   test(`pages: no Adobe Acrobat button on ${where}`, async () => {
     const v = await visit(where, DESKTOP);
