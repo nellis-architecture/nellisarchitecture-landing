@@ -383,6 +383,27 @@ VIEWPORTS.forEach(([label, viewport]) => {
   });
 });
 
+[1440, 1920].forEach((width) => {
+  test(`pages: a photo on /people/ shows again after a close (${width})`, async () => {
+    const v = await visit('/people/', { width, height: 900 });
+    await check(v, `pages-people-reopen-${width}`, async () => {
+      const heads = v.page.locator('.accord__itemHead');
+      const settled = (index, open) => v.page.waitForFunction(([i, shown]) => {
+        const box = document.querySelectorAll('.accord__itemImg')[i].getBoundingClientRect();
+        return shown ? box.width >= 330 && box.height >= 380 : box.width === 0;
+      }, [index, open], { timeout: 5000 });
+      await heads.nth(0).click();
+      await settled(0, true);
+      await heads.nth(0).click();
+      await settled(0, false);
+      await heads.nth(0).click();
+      await settled(0, true);
+      await heads.nth(1).click();
+      await settled(1, true);
+    });
+  });
+});
+
 ['/', '/news/'].forEach((where) => {
   test(`pages: no Adobe Acrobat button on ${where}`, async () => {
     const v = await visit(where, DESKTOP);
