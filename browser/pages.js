@@ -420,6 +420,37 @@ VIEWPORTS.forEach(([label, viewport]) => {
   });
 });
 
+/* LND-151: a long role wraps on the right, next to a name on one line, also when the
+   open name is 1.3 times larger. */
+[1280, 1366, 1440, 1536, 1700, 1920].forEach((width) => {
+  test(`pages: the roles on /people/ stay on the right of the names (${width})`, async () => {
+    const v = await visit('/people/', { width, height: 900 });
+    await check(v, `pages-people-roles-${width}`, async () => {
+      await v.page.addStyleTag({ content: '.PeopleAccord * { transition: none !important; }' });
+      const bad = await v.page.evaluate(async () => {
+        await document.fonts.ready;
+        const boxes = (el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          return [...range.getClientRects()];
+        };
+        const heads = [...document.querySelectorAll('.accord__itemHead')];
+        return heads.flatMap((open) => {
+          open.click();
+          return heads.filter((head) => {
+            const name = boxes(head.querySelector('.accordName'));
+            const role = boxes(head.querySelector('.accord__itemDol'));
+            const { right } = head.getBoundingClientRect();
+            return name.length !== 1
+              || role.some((line) => right - line.right > 3 || line.left <= name[0].right);
+          }).map((head) => head.textContent.trim().replace(/\s+/g, ' '));
+        });
+      });
+      assert.deepEqual([...new Set(bad)], []);
+    });
+  });
+});
+
 ['/', '/news/'].forEach((where) => {
   test(`pages: no Adobe Acrobat button on ${where}`, async () => {
     const v = await visit(where, DESKTOP);
